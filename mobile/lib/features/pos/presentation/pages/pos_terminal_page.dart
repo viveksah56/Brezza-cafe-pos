@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/utils/money.dart';
@@ -38,7 +38,7 @@ class _PosTerminalPageState extends ConsumerState<PosTerminalPage> {
   @override
   Widget build(BuildContext context) {
     final asyncMenu = ref.watch(posMenuProvider);
-    final catalog = asyncMenu.valueOrNull ?? const <PosMenuItemModel>[];
+    final catalog = asyncMenu.value ?? const <PosMenuItemModel>[];
     final filtered = catalog
         .where((e) => e.isAvailable && e.nameEn.toLowerCase().contains(_search.toLowerCase()))
         .toList();

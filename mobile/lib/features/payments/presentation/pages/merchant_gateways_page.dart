@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../design_system/tokens/app_spacing.dart';
 import '../../../../design_system/widgets/app_button.dart';
@@ -83,7 +83,7 @@ class _MerchantGatewaysPageState extends ConsumerState<MerchantGatewaysPage> {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   DropdownButtonFormField<String>(
-                    value: _provider,
+                    initialValue: _provider,
                     decoration: const InputDecoration(labelText: 'Provider'),
                     items: const [
                       DropdownMenuItem(value: 'khalti', child: Text('Khalti ePayment')),
@@ -103,7 +103,7 @@ class _MerchantGatewaysPageState extends ConsumerState<MerchantGatewaysPage> {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   DropdownButtonFormField<String>(
-                    value: _environment,
+                    initialValue: _environment,
                     decoration: const InputDecoration(labelText: 'Environment'),
                     items: const [
                       DropdownMenuItem(value: 'sandbox', child: Text('Sandbox')),

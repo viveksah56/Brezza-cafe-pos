@@ -3,7 +3,7 @@ import 'package:brezza_pos_mobile/features/dashboard/data/repositories/dashboard
 import 'package:brezza_pos_mobile/features/dashboard/presentation/pages/owner_dashboard_page.dart';
 import 'package:brezza_pos_mobile/features/operations/data/repositories/operations_repository.dart';
 import 'package:brezza_pos_mobile/features/tables/presentation/pages/tables_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

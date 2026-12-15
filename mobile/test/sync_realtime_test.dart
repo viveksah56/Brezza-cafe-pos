@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('Cross-Platform SyncManager & RealtimeService', () {
     test('deduplicates repeated events and rejects out-of-order sequences', () {
-      final manager = SyncManager(queue: SyncQueue());
+      final manager = SyncManager(queue: const SyncQueue());
       const e1 = SyncDeltaEvent(
         eventId: 'evt-10',
         sequence: 10,
@@ -41,7 +41,7 @@ void main() {
     });
 
     test('computes bounded exponential reconnect backoff and tracks conflict states', () {
-      final manager = SyncManager(queue: SyncQueue(), maxBackoffSeconds: 30);
+      final manager = SyncManager(queue: const SyncQueue(), maxBackoffSeconds: 30);
       expect(manager.nextReconnectDelay(), const Duration(seconds: 1));
       manager.recordFailure();
       expect(manager.status, SyncStatus.syncFailed);
@@ -61,7 +61,7 @@ void main() {
     });
 
     test('RealtimeService dispatches deduplicated events and cleans up on dispose', () async {
-      final manager = SyncManager(queue: SyncQueue());
+      final manager = SyncManager(queue: const SyncQueue());
       final service = RealtimeService(
         syncManager: manager,
         pollInterval: const Duration(minutes: 5),

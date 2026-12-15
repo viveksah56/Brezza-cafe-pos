@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/providers/theme_provider.dart';
@@ -20,7 +20,7 @@ class OwnerDashboardPage extends ConsumerWidget {
     final isTablet = AppBreakpoints.isTabletOrLarger(MediaQuery.sizeOf(context).width);
     final padding = isTablet ? AppSpacing.pagePaddingTablet : AppSpacing.pagePaddingPhone;
 
-    final summary = overviewAsync.valueOrNull;
+    final summary = overviewAsync.value;
     final salesText = summary != null ? MoneyUtils.formatNpr(summary.todaySalesPaisa) : 'NPR —';
     final avgText = summary != null ? MoneyUtils.formatNpr(summary.averageBillPaisa) : 'NPR —';
     final cashText = summary != null ? MoneyUtils.formatNpr(summary.expectedCashPaisa) : 'NPR —';

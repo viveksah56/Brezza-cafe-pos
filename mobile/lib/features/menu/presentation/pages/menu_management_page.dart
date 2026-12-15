@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/utils/money.dart';
 import '../../../../design_system/theme/app_text_theme.dart';
@@ -36,7 +36,7 @@ class _MenuManagementPageState extends ConsumerState<MenuManagementPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              '${item.nameEn} marked ${nextValue ? "Available" : "86\'d (Unavailable)"}',
+              '${item.nameEn} marked ${nextValue ? "Available" : "86'd (Unavailable)"}',
             ),
           ),
         );

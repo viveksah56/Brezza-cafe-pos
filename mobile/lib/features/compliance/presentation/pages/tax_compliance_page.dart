@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/utils/money.dart';
@@ -56,8 +56,8 @@ class TaxCompliancePage extends ConsumerWidget {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    AppDetailRow(label: 'Tax Jurisdiction', value: 'Nepal (IRD)'),
-                    AppDetailRow(label: 'Standard VAT Rate', value: '13.00%'),
+                    const AppDetailRow(label: 'Tax Jurisdiction', value: 'Nepal (IRD)'),
+                    const AppDetailRow(label: 'Standard VAT Rate', value: '13.00%'),
                     AppDetailRow(label: 'Completed Invoices', value: '${report.orderCount}'),
                     AppDetailRow(
                       label: 'Gross Invoiced',

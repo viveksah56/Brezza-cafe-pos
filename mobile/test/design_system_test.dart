@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:brezza_pos_mobile/core/utils/money.dart';
 import 'package:brezza_pos_mobile/design_system/theme/app_theme.dart';
@@ -24,7 +24,7 @@ void main() {
         home: Scaffold(
           body: Column(
             children: [
-              AppMetricCard(title: "Today's Sales", value: 'NPR 12,500'),
+              const AppMetricCard(title: "Today's Sales", value: 'NPR 12,500'),
               AppButton(label: 'Collect Payment', onPressed: () {}),
             ],
           ),

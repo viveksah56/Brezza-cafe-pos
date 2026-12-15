@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Official immutable Brezza POS color tokens aligned with web globals.css & DESIGN.md.
 abstract final class AppColors {

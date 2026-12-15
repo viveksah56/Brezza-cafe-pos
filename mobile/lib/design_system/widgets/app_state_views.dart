@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../core/errors/error_normalizer.dart';
 import '../theme/app_theme_extension.dart';
 import '../tokens/app_spacing.dart';
@@ -157,8 +157,8 @@ class AppSkeletonList extends StatelessWidget {
     return ListView.separated(
       padding: const EdgeInsets.all(AppSpacing.lg),
       itemCount: itemCount,
-      separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
-      itemBuilder: (_, __) => Card(
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
+      itemBuilder: (_, _) => Card(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(

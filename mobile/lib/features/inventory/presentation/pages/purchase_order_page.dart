@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../design_system/tokens/app_spacing.dart';
 import '../../../../design_system/widgets/app_button.dart';
@@ -77,9 +77,9 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
     final asyncOutlets = ref.watch(outletsListProvider);
     final asyncOrders = ref.watch(purchaseOrdersListProvider);
 
-    final suppliers = asyncSuppliers.valueOrNull ?? const <SupplierRecord>[];
-    final ingredients = asyncIngredients.valueOrNull ?? const <IngredientRecord>[];
-    final outlets = asyncOutlets.valueOrNull ?? const <OutletSummaryRecord>[];
+    final suppliers = asyncSuppliers.value ?? const <SupplierRecord>[];
+    final ingredients = asyncIngredients.value ?? const <IngredientRecord>[];
+    final outlets = asyncOutlets.value ?? const <OutletSummaryRecord>[];
 
     _selectedSupplierId ??= suppliers.isNotEmpty ? suppliers.first.supplierId : null;
     _selectedIngredientId ??=

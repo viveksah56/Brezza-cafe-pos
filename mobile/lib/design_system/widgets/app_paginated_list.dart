@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/app_spacing.dart';
 
 class AppPaginatedList<T> extends StatelessWidget {
@@ -71,7 +71,7 @@ class AppPaginatedList<T> extends StatelessWidget {
         child: ListView.separated(
           padding: const EdgeInsets.all(AppSpacing.lg),
           itemCount: items.length + 1,
-          separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
+          separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
           itemBuilder: (ctx, idx) {
             if (idx == items.length) {
               if (isLoadingMore) {

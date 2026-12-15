@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import '../../design_system/widgets/app_adaptive_navigation.dart';
 import '../../features/admin/presentation/pages/platform_admin_page.dart';
@@ -74,11 +74,11 @@ const _destinations = [
 final GoRouter appRouter = GoRouter(
   initialLocation: '/login',
   routes: [
-    GoRoute(path: '/welcome', builder: (_, __) => const WelcomeOnboardingPage()),
-    GoRoute(path: '/login', builder: (_, __) => const LoginPage()),
-    GoRoute(path: '/register', builder: (_, __) => const RegisterPage()),
-    GoRoute(path: '/forgot-password', builder: (_, __) => const ForgotPasswordPage()),
-    GoRoute(path: '/pin-login', builder: (_, __) => const PinLoginPage()),
+    GoRoute(path: '/welcome', builder: (_, _) => const WelcomeOnboardingPage()),
+    GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
+    GoRoute(path: '/register', builder: (_, _) => const RegisterPage()),
+    GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordPage()),
+    GoRoute(path: '/pin-login', builder: (_, _) => const PinLoginPage()),
     ShellRoute(
       builder: (context, state, child) {
         final idx = _destinations.indexWhere((d) => state.uri.path.startsWith(d.route));
@@ -90,11 +90,11 @@ final GoRouter appRouter = GoRouter(
         );
       },
       routes: [
-        GoRoute(path: '/owner', builder: (_, __) => const OwnerDashboardPage()),
-        GoRoute(path: '/manager', builder: (_, __) => const ManagerWorkspacePage()),
-        GoRoute(path: '/cashier', builder: (_, __) => const CashierWorkspacePage()),
-        GoRoute(path: '/waiter', builder: (_, __) => const WaiterWorkspacePage()),
-        GoRoute(path: '/pos', builder: (_, __) => const PosTerminalPage()),
+        GoRoute(path: '/owner', builder: (_, _) => const OwnerDashboardPage()),
+        GoRoute(path: '/manager', builder: (_, _) => const ManagerWorkspacePage()),
+        GoRoute(path: '/cashier', builder: (_, _) => const CashierWorkspacePage()),
+        GoRoute(path: '/waiter', builder: (_, _) => const WaiterWorkspacePage()),
+        GoRoute(path: '/pos', builder: (_, _) => const PosTerminalPage()),
         GoRoute(
           path: '/payments',
           builder: (_, state) => PaymentTerminalPage(
@@ -103,44 +103,44 @@ final GoRouter appRouter = GoRouter(
         ),
         GoRoute(
           path: '/payments/operations',
-          builder: (_, __) => const PaymentOperationsPage(),
+          builder: (_, _) => const PaymentOperationsPage(),
         ),
-        GoRoute(path: '/kds', builder: (_, __) => const KdsPage()),
-        GoRoute(path: '/tables', builder: (_, __) => const TablesPage()),
-        GoRoute(path: '/orders', builder: (_, __) => const OrderHistoryPage()),
-        GoRoute(path: '/menu', builder: (_, __) => const MenuManagementPage()),
-        GoRoute(path: '/inventory', builder: (_, __) => const InventoryStockPage()),
-        GoRoute(path: '/purchase-orders', builder: (_, __) => const PurchaseOrderPage()),
-        GoRoute(path: '/expenses', builder: (_, __) => const ExpenseTrackingPage()),
-        GoRoute(path: '/finance', builder: (_, __) => const FinanceOverviewPage()),
-        GoRoute(path: '/tax-compliance', builder: (_, __) => const TaxCompliancePage()),
-        GoRoute(path: '/multi-outlet', builder: (_, __) => const MultiOutletPage()),
-        GoRoute(path: '/staff', builder: (_, __) => const StaffRolesPage()),
-        GoRoute(path: '/customers', builder: (_, __) => const CustomersLoyaltyPage()),
-        GoRoute(path: '/udharo', builder: (_, __) => const UdharoLedgerPage()),
-        GoRoute(path: '/shifts', builder: (_, __) => const ShiftManagementPage()),
-        GoRoute(path: '/reports', builder: (_, __) => const ReportsAnalyticsPage()),
-        GoRoute(path: '/audit', builder: (_, __) => const AuditSecurityPage()),
-        GoRoute(path: '/subscription', builder: (_, __) => const SubscriptionPage()),
-        GoRoute(path: '/sync', builder: (_, __) => const SyncDevicesPage()),
-        GoRoute(path: '/admin', builder: (_, __) => const PlatformAdminPage()),
+        GoRoute(path: '/kds', builder: (_, _) => const KdsPage()),
+        GoRoute(path: '/tables', builder: (_, _) => const TablesPage()),
+        GoRoute(path: '/orders', builder: (_, _) => const OrderHistoryPage()),
+        GoRoute(path: '/menu', builder: (_, _) => const MenuManagementPage()),
+        GoRoute(path: '/inventory', builder: (_, _) => const InventoryStockPage()),
+        GoRoute(path: '/purchase-orders', builder: (_, _) => const PurchaseOrderPage()),
+        GoRoute(path: '/expenses', builder: (_, _) => const ExpenseTrackingPage()),
+        GoRoute(path: '/finance', builder: (_, _) => const FinanceOverviewPage()),
+        GoRoute(path: '/tax-compliance', builder: (_, _) => const TaxCompliancePage()),
+        GoRoute(path: '/multi-outlet', builder: (_, _) => const MultiOutletPage()),
+        GoRoute(path: '/staff', builder: (_, _) => const StaffRolesPage()),
+        GoRoute(path: '/customers', builder: (_, _) => const CustomersLoyaltyPage()),
+        GoRoute(path: '/udharo', builder: (_, _) => const UdharoLedgerPage()),
+        GoRoute(path: '/shifts', builder: (_, _) => const ShiftManagementPage()),
+        GoRoute(path: '/reports', builder: (_, _) => const ReportsAnalyticsPage()),
+        GoRoute(path: '/audit', builder: (_, _) => const AuditSecurityPage()),
+        GoRoute(path: '/subscription', builder: (_, _) => const SubscriptionPage()),
+        GoRoute(path: '/sync', builder: (_, _) => const SyncDevicesPage()),
+        GoRoute(path: '/admin', builder: (_, _) => const PlatformAdminPage()),
         GoRoute(
           path: '/notifications',
-          builder: (_, __) => const NotificationsInboxPage(),
+          builder: (_, _) => const NotificationsInboxPage(),
         ),
         GoRoute(
           path: '/settings/system',
-          builder: (_, __) => const EffectiveSettingsPage(),
+          builder: (_, _) => const EffectiveSettingsPage(),
         ),
         GoRoute(
           path: '/settings/branding',
-          builder: (_, __) => const BrandingSettingsPage(),
+          builder: (_, _) => const BrandingSettingsPage(),
         ),
         GoRoute(
           path: '/settings/payments',
-          builder: (_, __) => const MerchantGatewaysPage(),
+          builder: (_, _) => const MerchantGatewaysPage(),
         ),
-        GoRoute(path: '/settings', builder: (_, __) => const SettingsMorePage()),
+        GoRoute(path: '/settings', builder: (_, _) => const SettingsMorePage()),
       ],
     ),
   ],

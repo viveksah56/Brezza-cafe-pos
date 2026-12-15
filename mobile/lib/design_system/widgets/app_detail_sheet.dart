@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/app_spacing.dart';
 import 'app_status_badge.dart';
 

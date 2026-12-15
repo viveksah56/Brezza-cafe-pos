@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/enums/app_enums.dart';
@@ -66,8 +66,8 @@ class _WelcomeOnboardingPageState extends State<WelcomeOnboardingPage> {
             Step(
               title: const Text('Business & Outlet Info'),
               isActive: _step >= 1,
-              content: Column(
-                children: const [
+              content: const Column(
+                children: [
                   TextField(decoration: InputDecoration(labelText: 'Café Legal Name')),
                   SizedBox(height: AppSpacing.md),
                   TextField(decoration: InputDecoration(labelText: 'PAN / VAT Number')),
@@ -79,17 +79,21 @@ class _WelcomeOnboardingPageState extends State<WelcomeOnboardingPage> {
             Step(
               title: const Text('Choose Plan'),
               isActive: _step >= 2,
-              content: Column(
-                children: [
-                  for (final plan in SubscriptionPlanTier.values)
-                    RadioListTile<SubscriptionPlanTier>(
-                      value: plan,
-                      groupValue: _selectedPlan,
-                      onChanged: (v) => setState(() => _selectedPlan = v!),
-                      title: Text(plan.label),
-                      subtitle: Text(plan.priceLabel),
-                    ),
-                ],
+              content: RadioGroup<SubscriptionPlanTier>(
+                groupValue: _selectedPlan,
+                onChanged: (v) {
+                  if (v != null) setState(() => _selectedPlan = v);
+                },
+                child: Column(
+                  children: [
+                    for (final plan in SubscriptionPlanTier.values)
+                      RadioListTile<SubscriptionPlanTier>(
+                        value: plan,
+                        title: Text(plan.label),
+                        subtitle: Text(plan.priceLabel),
+                      ),
+                  ],
+                ),
               ),
             ),
             Step(

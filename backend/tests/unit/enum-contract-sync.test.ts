@@ -31,6 +31,18 @@ function readFrontendDomainEnums(): Record<string, string[]> {
   return out;
 }
 
+function readMobileDomainEnums(): Record<string, string[]> {
+  const dartPath = path.resolve(process.cwd(), "../mobile/lib/core/enums/domain_enums.dart");
+  const src = fs.readFileSync(dartPath, "utf8");
+  const out: Record<string, string[]> = {};
+  for (const match of src.matchAll(/^enum\s+(\w+)\s*\{([\s\S]*?);/gm)) {
+    const body = match[2];
+    const values = [...body.matchAll(/\w+\(\s*'([^']+)'/g)].map((m) => m[1]);
+    out[match[1]] = values;
+  }
+  return out;
+}
+
 describe("BREZZA-ENUM-STANDARD-001: Prisma <-> Frontend Enum & Constant Synchronization", () => {
   it("verifies exact value parity between Prisma schema enums and frontend/src/lib/enums/domain.enum.ts", () => {
     const prismaEnums = readPrismaEnums();
@@ -74,6 +86,39 @@ describe("BREZZA-ENUM-STANDARD-001: Prisma <-> Frontend Enum & Constant Synchron
         [...feEnums[feName]].sort(),
         [...prismaEnums[prismaName]].sort(),
         `Enum mismatch between Prisma.${prismaName} and Frontend.${feName}`,
+      );
+    }
+
+    // 3-way parity: Frontend <-> Flutter Mobile (domain_enums.dart)
+    const mobileEnums = readMobileDomainEnums();
+    const mobileSyncNames = [
+      "UserRole",
+      "UserStatus",
+      "TenantStatus",
+      "OrderType",
+      "OrderStatus",
+      "KitchenTicketStatus",
+      "TableStatus",
+      "PosPaymentMethod",
+      "PaymentProvider",
+      "PaymentIntentStatus",
+      "RefundStatus",
+      "SubscriptionStatus",
+      "BillingInterval",
+      "ExpenseStatus",
+      "PurchaseOrderStatus",
+      "StockTransferStatus",
+      "LifecycleState",
+      "SuspensionReason",
+      "PublicRestrictionCode",
+    ];
+    for (const enumName of mobileSyncNames) {
+      assert.ok(feEnums[enumName], `Missing Frontend enum ${enumName}`);
+      assert.ok(mobileEnums[enumName], `Missing Flutter Mobile enum ${enumName}`);
+      assert.deepEqual(
+        [...mobileEnums[enumName]].sort(),
+        [...feEnums[enumName]].sort(),
+        `3-way enum mismatch between Frontend.${enumName} and Mobile.${enumName}`,
       );
     }
   });

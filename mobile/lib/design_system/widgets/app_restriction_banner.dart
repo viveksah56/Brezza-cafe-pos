@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/enums/domain_enums.dart';
 
 /// BREZZA-BUSINESS-LOGIC-FINAL-001 §10
 /// Displays public-safe effective-access restriction notices in Flutter mobile
@@ -13,31 +14,24 @@ class AppRestrictionBanner extends StatelessWidget {
     this.onSupportTap,
   });
 
-  final String reasonCode;
+  final PublicRestrictionCode reasonCode;
   final String message;
   final bool canRenewSubscription;
   final VoidCallback? onRenewTap;
   final VoidCallback? onSupportTap;
 
   bool get _isSecurityOrArchived =>
-      reasonCode == 'SECURITY_REVIEW_REQUIRED' ||
-      reasonCode == 'ACCOUNT_ARCHIVED';
+      reasonCode == PublicRestrictionCode.securityReviewRequired ||
+      reasonCode == PublicRestrictionCode.accountArchived;
 
-  String get _title => switch (reasonCode) {
-        'ACCOUNT_SUSPENDED' => 'Workspace Suspended',
-        'BRANCH_SUSPENDED' => 'Branch Suspended',
-        'SUBSCRIPTION_EXPIRED' => 'Subscription Expired',
-        'FEATURE_RESTRICTED' => 'Feature Restricted',
-        'PAYMENT_PROVIDER_UNAVAILABLE' => 'Payment Provider Unavailable',
-        'SECURITY_REVIEW_REQUIRED' => 'Security Review Required',
-        'ACCOUNT_ARCHIVED' => 'Workspace Archived',
-        'MEMBERSHIP_RESTRICTED' => 'Membership Restricted',
-        _ => 'Access Restricted',
-      };
+  String get _title =>
+      reasonCode.title.isNotEmpty ? reasonCode.title : 'Access Restricted';
 
   @override
   Widget build(BuildContext context) {
-    if (reasonCode == 'NONE') return const SizedBox.shrink();
+    if (reasonCode == PublicRestrictionCode.none) {
+      return const SizedBox.shrink();
+    }
     final scheme = Theme.of(context).colorScheme;
     final bg = _isSecurityOrArchived
         ? scheme.errorContainer

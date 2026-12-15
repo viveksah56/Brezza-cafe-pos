@@ -1,3 +1,5 @@
+export 'domain_enums.dart';
+
 enum OutboxEventStatus {
   queued('queued'),
   sending('sending'),

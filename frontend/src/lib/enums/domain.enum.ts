@@ -311,3 +311,52 @@ export const ReleaseDecision = {
 } as const;
 export type ReleaseDecision =
   (typeof ReleaseDecision)[keyof typeof ReleaseDecision];
+
+export const LifecycleState = {
+  ACTIVE: "ACTIVE",
+  RESTRICTED: "RESTRICTED",
+  SUSPENDED: "SUSPENDED",
+  BLOCKED: "BLOCKED",
+  ARCHIVED: "ARCHIVED",
+} as const;
+export type LifecycleState =
+  (typeof LifecycleState)[keyof typeof LifecycleState];
+
+export const LifecycleTargetType = {
+  TENANT: "TENANT",
+  OUTLET: "OUTLET",
+  USER: "USER",
+  MEMBERSHIP: "MEMBERSHIP",
+  DEVICE: "DEVICE",
+  FEATURE: "FEATURE",
+  PAYMENT_PROVIDER: "PAYMENT_PROVIDER",
+} as const;
+export type LifecycleTargetType =
+  (typeof LifecycleTargetType)[keyof typeof LifecycleTargetType];
+
+export const SuspensionReason = {
+  NONPAYMENT: "NONPAYMENT",
+  SECURITY_INCIDENT: "SECURITY_INCIDENT",
+  SUSPECTED_FRAUD: "SUSPECTED_FRAUD",
+  MERCHANT_CLOSURE: "MERCHANT_CLOSURE",
+  POLICY_VIOLATION: "POLICY_VIOLATION",
+  LEGAL_RESTRICTION: "LEGAL_RESTRICTION",
+  MAINTENANCE: "MAINTENANCE",
+  BRANCH_CLOSURE: "BRANCH_CLOSURE",
+} as const;
+export type SuspensionReason =
+  (typeof SuspensionReason)[keyof typeof SuspensionReason];
+
+export const PublicRestrictionCode = {
+  NONE: "NONE",
+  ACCOUNT_SUSPENDED: "ACCOUNT_SUSPENDED",
+  BRANCH_SUSPENDED: "BRANCH_SUSPENDED",
+  SUBSCRIPTION_EXPIRED: "SUBSCRIPTION_EXPIRED",
+  FEATURE_RESTRICTED: "FEATURE_RESTRICTED",
+  PAYMENT_PROVIDER_UNAVAILABLE: "PAYMENT_PROVIDER_UNAVAILABLE",
+  SECURITY_REVIEW_REQUIRED: "SECURITY_REVIEW_REQUIRED",
+  ACCOUNT_ARCHIVED: "ACCOUNT_ARCHIVED",
+  MEMBERSHIP_RESTRICTED: "MEMBERSHIP_RESTRICTED",
+} as const;
+export type PublicRestrictionCode =
+  (typeof PublicRestrictionCode)[keyof typeof PublicRestrictionCode];

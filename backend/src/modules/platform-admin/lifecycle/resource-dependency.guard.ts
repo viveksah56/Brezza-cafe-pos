@@ -7,21 +7,34 @@
  * operational or financial obligations exist.
  */
 
+export const ManagedResourceType = {
+  MENU_CATEGORY: "MENU_CATEGORY",
+  MENU_ITEM: "MENU_ITEM",
+  PRODUCT_VARIANT: "PRODUCT_VARIANT",
+  RECIPE: "RECIPE",
+  SUPPLIER: "SUPPLIER",
+  CUSTOMER: "CUSTOMER",
+  STAFF: "STAFF",
+  TABLE: "TABLE",
+  KITCHEN_STATION: "KITCHEN_STATION",
+  PAYMENT_ACCOUNT: "PAYMENT_ACCOUNT",
+  REGISTER: "REGISTER",
+  OUTLET: "OUTLET",
+  SUBSCRIPTION_PLAN: "SUBSCRIPTION_PLAN",
+  TAX_CONFIG: "TAX_CONFIG",
+} as const;
+
 export type ManagedResourceType =
-  | "MENU_CATEGORY"
-  | "MENU_ITEM"
-  | "PRODUCT_VARIANT"
-  | "RECIPE"
-  | "SUPPLIER"
-  | "CUSTOMER"
-  | "STAFF"
-  | "TABLE"
-  | "KITCHEN_STATION"
-  | "PAYMENT_ACCOUNT"
-  | "REGISTER"
-  | "OUTLET"
-  | "SUBSCRIPTION_PLAN"
-  | "TAX_CONFIG";
+  (typeof ManagedResourceType)[keyof typeof ManagedResourceType];
+
+export const ResourceRecommendedAction = {
+  HARD_DELETE: "HARD_DELETE",
+  ARCHIVE_OR_DEACTIVATE: "ARCHIVE_OR_DEACTIVATE",
+  BLOCKED: "BLOCKED",
+} as const;
+
+export type ResourceRecommendedAction =
+  (typeof ResourceRecommendedAction)[keyof typeof ResourceRecommendedAction];
 
 export interface ResourceDependencySnapshot {
   resourceType: ManagedResourceType;
@@ -33,7 +46,7 @@ export interface ResourceDependencySnapshot {
 export interface ResourceDispositionDecision {
   allowHardDelete: boolean;
   allowArchiveOrDeactivate: boolean;
-  recommendedAction: "HARD_DELETE" | "ARCHIVE_OR_DEACTIVATE" | "BLOCKED";
+  recommendedAction: ResourceRecommendedAction;
   errorCode: string;
   reason: string;
 }

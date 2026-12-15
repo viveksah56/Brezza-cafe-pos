@@ -8,33 +8,41 @@
 import { AlertTriangle, CreditCard, LifeBuoy, ShieldAlert } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { EffectiveAccessClientSnapshot } from "@/features/platform-admin/api/admin-lifecycle.api";
+import { PublicRestrictionCode } from "@/lib/enums/domain.enum";
 
 interface LifecycleRestrictionBannerProps {
   access: EffectiveAccessClientSnapshot | null | undefined;
 }
 
-const TITLES: Record<EffectiveAccessClientSnapshot["publicReasonCode"], string> = {
-  NONE: "",
-  ACCOUNT_SUSPENDED: "Workspace Suspended",
-  BRANCH_SUSPENDED: "Branch Suspended",
-  SUBSCRIPTION_EXPIRED: "Subscription Expired — Read-Only Mode",
-  FEATURE_RESTRICTED: "Feature Restricted",
-  PAYMENT_PROVIDER_UNAVAILABLE: "Payment Provider Unavailable",
-  SECURITY_REVIEW_REQUIRED: "Security Review Required",
-  ACCOUNT_ARCHIVED: "Workspace Archived",
-  MEMBERSHIP_RESTRICTED: "Workspace Membership Restricted",
+const TITLES: Record<PublicRestrictionCode, string> = {
+  [PublicRestrictionCode.NONE]: "",
+  [PublicRestrictionCode.ACCOUNT_SUSPENDED]: "Workspace Suspended",
+  [PublicRestrictionCode.BRANCH_SUSPENDED]: "Branch Suspended",
+  [PublicRestrictionCode.SUBSCRIPTION_EXPIRED]:
+    "Subscription Expired — Read-Only Mode",
+  [PublicRestrictionCode.FEATURE_RESTRICTED]: "Feature Restricted",
+  [PublicRestrictionCode.PAYMENT_PROVIDER_UNAVAILABLE]:
+    "Payment Provider Unavailable",
+  [PublicRestrictionCode.SECURITY_REVIEW_REQUIRED]: "Security Review Required",
+  [PublicRestrictionCode.ACCOUNT_ARCHIVED]: "Workspace Archived",
+  [PublicRestrictionCode.MEMBERSHIP_RESTRICTED]:
+    "Workspace Membership Restricted",
 };
 
 export function LifecycleRestrictionBanner({
   access,
 }: LifecycleRestrictionBannerProps) {
-  if (!access || access.canWritePos || access.publicReasonCode === "NONE") {
+  if (
+    !access ||
+    access.canWritePos ||
+    access.publicReasonCode === PublicRestrictionCode.NONE
+  ) {
     return null;
   }
 
   const isSecurity =
-    access.publicReasonCode === "SECURITY_REVIEW_REQUIRED" ||
-    access.publicReasonCode === "ACCOUNT_ARCHIVED";
+    access.publicReasonCode === PublicRestrictionCode.SECURITY_REVIEW_REQUIRED ||
+    access.publicReasonCode === PublicRestrictionCode.ACCOUNT_ARCHIVED;
 
   return (
     <div

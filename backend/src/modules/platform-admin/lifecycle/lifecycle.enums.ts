@@ -73,19 +73,25 @@ export const AccessOperation = {
 export type AccessOperation =
   (typeof AccessOperation)[keyof typeof AccessOperation];
 
+export const PublicRestrictionCode = {
+  NONE: "NONE",
+  ACCOUNT_SUSPENDED: "ACCOUNT_SUSPENDED",
+  BRANCH_SUSPENDED: "BRANCH_SUSPENDED",
+  SUBSCRIPTION_EXPIRED: "SUBSCRIPTION_EXPIRED",
+  FEATURE_RESTRICTED: "FEATURE_RESTRICTED",
+  PAYMENT_PROVIDER_UNAVAILABLE: "PAYMENT_PROVIDER_UNAVAILABLE",
+  SECURITY_REVIEW_REQUIRED: "SECURITY_REVIEW_REQUIRED",
+  ACCOUNT_ARCHIVED: "ACCOUNT_ARCHIVED",
+  MEMBERSHIP_RESTRICTED: "MEMBERSHIP_RESTRICTED",
+} as const;
+
+export type PublicRestrictionCode =
+  (typeof PublicRestrictionCode)[keyof typeof PublicRestrictionCode];
+
 export interface LifecyclePolicyRecord {
   state: LifecycleState;
   reason: SuspensionReason | null;
-  publicReasonCode:
-    | "NONE"
-    | "ACCOUNT_SUSPENDED"
-    | "BRANCH_SUSPENDED"
-    | "SUBSCRIPTION_EXPIRED"
-    | "FEATURE_RESTRICTED"
-    | "PAYMENT_PROVIDER_UNAVAILABLE"
-    | "SECURITY_REVIEW_REQUIRED"
-    | "ACCOUNT_ARCHIVED"
-    | "MEMBERSHIP_RESTRICTED";
+  publicReasonCode: PublicRestrictionCode;
   /** Public-safe guidance shown to tenant users; never contains confidential investigation details. */
   publicMessage: string;
   /** Internal platform-admin reason/notes (redacted from tenant-facing responses). */

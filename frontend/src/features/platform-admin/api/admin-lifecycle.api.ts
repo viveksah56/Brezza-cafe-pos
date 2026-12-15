@@ -4,23 +4,19 @@
  */
 
 import { httpClient } from "@/lib/api/http-client";
+import type {
+  LifecycleState,
+  LifecycleTargetType,
+  PublicRestrictionCode,
+  SuspensionReason,
+} from "@/lib/enums/domain.enum";
 
-export type LifecycleState =
-  | "ACTIVE"
-  | "RESTRICTED"
-  | "SUSPENDED"
-  | "BLOCKED"
-  | "ARCHIVED";
-
-export type SuspensionReason =
-  | "NONPAYMENT"
-  | "SECURITY_INCIDENT"
-  | "SUSPECTED_FRAUD"
-  | "MERCHANT_CLOSURE"
-  | "POLICY_VIOLATION"
-  | "LEGAL_RESTRICTION"
-  | "MAINTENANCE"
-  | "BRANCH_CLOSURE";
+export type {
+  LifecycleState,
+  LifecycleTargetType,
+  PublicRestrictionCode,
+  SuspensionReason,
+};
 
 export interface EffectiveAccessClientSnapshot {
   tenantSlug: string;
@@ -30,16 +26,7 @@ export interface EffectiveAccessClientSnapshot {
   subscriptionStatus: string;
   canWritePos: boolean;
   blockingGate: string;
-  publicReasonCode:
-    | "NONE"
-    | "ACCOUNT_SUSPENDED"
-    | "BRANCH_SUSPENDED"
-    | "SUBSCRIPTION_EXPIRED"
-    | "FEATURE_RESTRICTED"
-    | "PAYMENT_PROVIDER_UNAVAILABLE"
-    | "SECURITY_REVIEW_REQUIRED"
-    | "ACCOUNT_ARCHIVED"
-    | "MEMBERSHIP_RESTRICTED";
+  publicReasonCode: PublicRestrictionCode;
   publicMessage: string;
   allowedOperations: string[];
   canRenewSubscription: boolean;
@@ -111,7 +98,10 @@ export async function getAdminCafeLifecycle(
 export async function previewAdminLifecycleImpact(
   slug: string,
   payload: {
-    targetType: "TENANT" | "OUTLET" | "USER" | "MEMBERSHIP";
+    targetType: Extract<
+      LifecycleTargetType,
+      "TENANT" | "OUTLET" | "USER" | "MEMBERSHIP"
+    >;
     targetSlug?: string;
     targetState: LifecycleState;
   },

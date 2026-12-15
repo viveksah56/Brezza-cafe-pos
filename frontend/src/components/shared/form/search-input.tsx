@@ -43,7 +43,13 @@ export function SearchInput({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (composingRef.current) return;
+    if (
+      composingRef.current ||
+      event.nativeEvent.isComposing ||
+      event.keyCode === 229
+    ) {
+      return;
+    }
     if (event.key === "Escape" && value) {
       event.preventDefault();
       handleClear();

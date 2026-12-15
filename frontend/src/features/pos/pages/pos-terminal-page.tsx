@@ -213,7 +213,7 @@ export function PosTerminalPage() {
           quantity: 1,
         })),
     );
-    const key = `${item.itemId}:${variantId ?? "base"}:${modifierIds.slice().sort().join(",")}`;
+    const key = `${item.itemId}:${variantId ?? "base"}:${modifierIds.toSorted().join(",")}`;
     const unitPricePaisa = variant
       ? variant.effectivePricePaisa
       : item.effectivePricePaisa;

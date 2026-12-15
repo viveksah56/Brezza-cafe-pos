@@ -130,7 +130,7 @@ export function DataTable<TData>({
     const col = colIndex >= 0 ? columns[colIndex] : undefined;
     if (!col) return data;
 
-    return [...data].sort((a, b) => {
+    return data.toSorted((a, b) => {
       const av = getSortValue(a, col);
       const bv = getSortValue(b, col);
       if (av === bv) return 0;

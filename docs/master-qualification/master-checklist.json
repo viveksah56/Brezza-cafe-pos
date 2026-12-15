@@ -1,0 +1,121 @@
+{
+  "program": "BREZZA-MASTER-CHECKLIST-001",
+  "auditDate": "2026-12-15",
+  "gitCommit": "NOT_A_GIT_REPO",
+  "repositoryBaseline": {
+    "masterRequirements": 184,
+    "frontendRoutes": 186,
+    "backendModules": 28,
+    "backendRouteFiles": 22,
+    "backendEndpoints": 269,
+    "prismaModels": 98,
+    "prismaMigrations": 8,
+    "backendTestFiles": 27,
+    "frontendE2eSpecs": 15,
+    "sharedFrontendComponents": 49,
+    "foodSvgIllustrations": 26,
+    "contrastChecksPassed": 138
+  },
+  "categories": [
+    {
+      "id": "CAT-01",
+      "name": "Architecture and code quality",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-02",
+      "name": "Authentication and security",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-03",
+      "name": "Database and tenant isolation",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-04",
+      "name": "Platform administration and SaaS",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL",
+      "externalBlocker": "EXT-06"
+    },
+    {
+      "id": "CAT-05",
+      "name": "Owner, manager and Multi-Outlet",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-06",
+      "name": "POS and order management",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-07",
+      "name": "Kitchen and waiter operations",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-08",
+      "name": "Menu, inventory and purchasing",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-09",
+      "name": "Payments and checkout",
+      "status": "PARTIAL",
+      "environment": "LOCAL_AND_MOCK",
+      "externalBlocker": "EXT-05"
+    },
+    {
+      "id": "CAT-10",
+      "name": "Customers, loyalty and Udharo",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-11",
+      "name": "Finance and reporting",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-12",
+      "name": "Global UI/UX and reusable components",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-13",
+      "name": "Performance and testing",
+      "status": "COMPLETE_VERIFIED",
+      "environment": "LOCAL"
+    },
+    {
+      "id": "CAT-14",
+      "name": "Production infrastructure",
+      "status": "PARTIAL",
+      "environment": "LOCAL",
+      "externalBlocker": "EXT-01..EXT-04"
+    },
+    {
+      "id": "CAT-15",
+      "name": "Pilot, legal and commercial launch",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "LOCAL",
+      "externalBlocker": "EXT-07..EXT-08"
+    }
+  ],
+  "individualStatusCounts": {
+    "LOCAL_VERIFIED": 159,
+    "EXTERNAL_BLOCKER": 24,
+    "MOCK_VERIFIED": 9,
+    "DEFERRED": 2
+  }
+}

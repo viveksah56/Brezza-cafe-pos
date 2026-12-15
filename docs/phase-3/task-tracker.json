@@ -1,0 +1,30 @@
+{
+  "phase": "Phase 3: Complete POS, Payments, Kitchen, Shifts and Receipts",
+  "project": "ChiyaPOS (Brezza_Cafe_Pos_System)",
+  "generatedAt": "2026-12-07T05:11:00+05:45",
+  "totalTasks": 19,
+  "verifiedCount": 14,
+  "partialCount": 3,
+  "blockedExternalCount": 2,
+  "tasks": [
+    { "id": "PAY-001", "status": "VERIFIED" },
+    { "id": "PAY-002", "status": "VERIFIED" },
+    { "id": "PAY-003", "status": "VERIFIED" },
+    { "id": "PAY-004", "status": "BLOCKED_EXTERNAL", "blocker": "Official Fonepay dynamic QR enrollment/credentials unavailable" },
+    { "id": "PAY-005", "status": "PARTIAL", "note": "Adapter implemented; requires official Khalti sandbox/live key verification" },
+    { "id": "PAY-006", "status": "PARTIAL", "note": "HMAC-SHA256 & rupee formatting unit-verified; requires live/sandbox network run" },
+    { "id": "PAY-007", "status": "BLOCKED_EXTERNAL", "blocker": "Official NCHL NEPALPAY sandbox enrollment unavailable" },
+    { "id": "PAY-008", "status": "VERIFIED" },
+    { "id": "PAY-010", "status": "VERIFIED" },
+    { "id": "PAY-011", "status": "VERIFIED" },
+    { "id": "POS-006", "status": "VERIFIED" },
+    { "id": "POS-007", "status": "VERIFIED" },
+    { "id": "KOT-001", "status": "VERIFIED" },
+    { "id": "TABLE-001", "status": "VERIFIED" },
+    { "id": "SHIFT-001", "status": "VERIFIED" },
+    { "id": "PRINT-001", "status": "PARTIAL", "blocker": "Physical ESC/POS printer hardware unavailable (BLOCKED_EXTERNAL)" },
+    { "id": "PRINT-002", "status": "VERIFIED" },
+    { "id": "REPORT-001", "status": "VERIFIED" },
+    { "id": "QA-P3-001", "status": "VERIFIED" }
+  ]
+}

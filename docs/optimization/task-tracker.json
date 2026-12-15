@@ -1,0 +1,31 @@
+{
+  "phase": "OPT-001-020",
+  "generatedAt": "2026-12-07T11:20:00+05:45",
+  "bundle": {
+    "posTerminalGzipBeforeKb": 41.97,
+    "posTerminalGzipAfterKb": 10.95,
+    "indexGzipBeforeKb": 42.98,
+    "indexGzipAfterKb": 27.15,
+    "totalInitialPosGzipKb": 198.34,
+    "budgetKb": 300
+  },
+  "apiLatencyMs": {
+    "healthP95": 0.95,
+    "hqSummaryP95": 18.20,
+    "customersP95": 4.69,
+    "syncBootstrapP95": 3.63
+  },
+  "dbExplainMs": {
+    "cafeOrdersIndexScan": 0.062,
+    "menuItemsIndexScan": 0.027
+  },
+  "regressionSuites": {
+    "test:phase1": "4/4 PASS",
+    "test:phase2": "6/6 PASS",
+    "test:phase3": "3/3 PASS",
+    "test:phase5": "3/3 PASS",
+    "test:phase6": "3/3 PASS",
+    "frontend:build": "PASS",
+    "frontend:lint": "PASS"
+  }
+}

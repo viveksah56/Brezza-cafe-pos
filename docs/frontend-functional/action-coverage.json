@@ -1,0 +1,123 @@
+{
+  "auditId": "BREZZA-FRONTEND-FUNCTIONAL-001",
+  "executedAt": "2026-12-14T17:24:55.598Z",
+  "sourceFingerprint": "a884bfc0c259f8c34482bad18f039f3bd1b7e7b7a6f1371aa2912bb4d82d332a",
+  "totalFeatureFiles": 72,
+  "totalInteractiveButtons": 399,
+  "totalForms": 36,
+  "emptyNoOpHandlers": 0,
+  "consoleLogOnlyHandlers": 0,
+  "nativeBrowserDialogs": 0,
+  "byFeature": {
+    "accountant": {
+      "files": 1,
+      "buttons": 5,
+      "forms": 0
+    },
+    "audit": {
+      "files": 2,
+      "buttons": 10,
+      "forms": 0
+    },
+    "auth": {
+      "files": 7,
+      "buttons": 11,
+      "forms": 5
+    },
+    "cashier": {
+      "files": 2,
+      "buttons": 14,
+      "forms": 0
+    },
+    "customers": {
+      "files": 1,
+      "buttons": 12,
+      "forms": 0
+    },
+    "expenses": {
+      "files": 1,
+      "buttons": 10,
+      "forms": 0
+    },
+    "finance": {
+      "files": 1,
+      "buttons": 1,
+      "forms": 0
+    },
+    "inventory": {
+      "files": 2,
+      "buttons": 22,
+      "forms": 8
+    },
+    "manager": {
+      "files": 3,
+      "buttons": 19,
+      "forms": 0
+    },
+    "marketing": {
+      "files": 5,
+      "buttons": 25,
+      "forms": 1
+    },
+    "menu": {
+      "files": 1,
+      "buttons": 12,
+      "forms": 0
+    },
+    "multi-outlet": {
+      "files": 1,
+      "buttons": 13,
+      "forms": 0
+    },
+    "payments": {
+      "files": 10,
+      "buttons": 28,
+      "forms": 0
+    },
+    "platform-admin": {
+      "files": 17,
+      "buttons": 93,
+      "forms": 17
+    },
+    "pos": {
+      "files": 9,
+      "buttons": 97,
+      "forms": 0
+    },
+    "printing": {
+      "files": 1,
+      "buttons": 3,
+      "forms": 0
+    },
+    "receipts": {
+      "files": 1,
+      "buttons": 3,
+      "forms": 0
+    },
+    "reports": {
+      "files": 1,
+      "buttons": 0,
+      "forms": 0
+    },
+    "setup": {
+      "files": 1,
+      "buttons": 3,
+      "forms": 3
+    },
+    "staff": {
+      "files": 3,
+      "buttons": 12,
+      "forms": 2
+    },
+    "sync": {
+      "files": 1,
+      "buttons": 1,
+      "forms": 0
+    },
+    "waiter": {
+      "files": 1,
+      "buttons": 5,
+      "forms": 0
+    }
+  }
+}

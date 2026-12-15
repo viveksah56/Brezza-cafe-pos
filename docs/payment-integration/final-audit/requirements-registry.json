@@ -1,0 +1,18 @@
+{
+  "program": "BREZZA-PAYMENT-FINAL-AUDIT-001",
+  "auditDate": "2026-12-14",
+  "requirements": [
+    { "id": "BREZZA-PAYMENT-001", "status": "LOCAL_VERIFIED", "scope": "Canonical payment orchestration, provider registry, circuit breaker, fallback policy" },
+    { "id": "BREZZA-PAY-PHASE-01..02", "status": "LOCAL_VERIFIED", "scope": "AES-256-GCM AAD credentials, idempotency, FOR UPDATE reservations, durable recovery worker" },
+    { "id": "BREZZA-PAY-PHASE-03", "status": "MOCK_VERIFIED", "scope": "Cash (LOCAL_VERIFIED) + Fonepay Dynamic QR (EXTERNAL_BLOCKER for live UAT)" },
+    { "id": "BREZZA-PAY-PHASE-04", "status": "MOCK_VERIFIED", "scope": "eSewa ePay v2 + Khalti KPG-2 (EXTERNAL_BLOCKER for live UAT)" },
+    { "id": "BREZZA-PAY-PHASE-05", "status": "LOCAL_VERIFIED", "scope": "Manual payment evidence policy (LOCAL_VERIFIED) + NEPALPAY fail-closed boundary (EXTERNAL_BLOCKER)" },
+    { "id": "BREZZA-PAY-PHASE-06", "status": "LOCAL_VERIFIED", "scope": "Full/partial refunds, disputes, chargebacks, settlement matching, excess collection liabilities" },
+    { "id": "BREZZA-PAY-PHASE-07", "status": "LOCAL_VERIFIED", "scope": "Payment audit, deterministic fixtures A-D, concurrency & security qualification" },
+    { "id": "BREZZA-PAYMENT-UI-001", "status": "LOCAL_VERIFIED", "scope": "Unified /payments/* workspace, server-side pagination (default 20), Table/Cards/List views, PaymentDetailSheet, PaymentRecoveryPanel" },
+    { "id": "BREZZA-CHECKOUT-001", "status": "LOCAL_VERIFIED", "scope": "Full-height right-side Checkout Sheet (40:60), Equal/Custom/Percentage split bills, partial split payments, full-page Receipt Sheet, F8/F9 shortcuts" },
+    { "id": "BREZZA-MERCHANT-001", "status": "LOCAL_VERIFIED", "scope": "Schema-driven ProviderCredentialForm, outlet override hierarchy, DELETE /:id/override restore default, read-only server callback URL" },
+    { "id": "BREZZA-PAYMENT-UAT-001", "status": "MOCK_VERIFIED", "scope": "26/26 unit/contract + 3/3 integration PASS; /payments/uat/status dashboard; live external sandboxes EXTERNAL_BLOCKER" },
+    { "id": "BREZZA-PAYMENT-OPS-001", "status": "LOCAL_VERIFIED", "scope": "/payments/operations telemetry, deduplicated alerts, live recovery sweep endpoint; hosted Sentry/Redis EXTERNAL_BLOCKER" }
+  ]
+}

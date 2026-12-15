@@ -1,0 +1,32 @@
+{
+  "qualificationId": "BREZZA-MANAGER-001",
+  "generatedAt": "2026-12-13T21:25:00Z",
+  "summary": {
+    "total": 20,
+    "COMPLETE_VERIFIED": 14,
+    "PARTIAL": 5,
+    "EXTERNAL_BLOCKER": 1
+  },
+  "tasks": [
+    { "id": "MGR-001", "name": "Existing manager workspace audit", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-002", "name": "Navigation and dashboard", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-003", "name": "Live operational oversight", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-004", "name": "Staff and attendance", "status": "PARTIAL", "note": "Staff directory & roles live on /staff; clock-in/schedules pending" },
+    { "id": "MGR-005", "name": "Shift and register oversight", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-006", "name": "Cash reconciliation", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-007", "name": "Central approval engine", "status": "PARTIAL", "note": "Expense & PO approvals in Approval Centre; refund/discount via dedicated endpoints" },
+    { "id": "MGR-008", "name": "Approval execution integrity", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-009", "name": "Inventory oversight", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-010", "name": "Purchases and replenishment", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-011", "name": "Payment exceptions and expenses", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-012", "name": "Outlet reporting", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-013", "name": "RBAC and outlet isolation", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-014", "name": "API and domain integration", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-015", "name": "Real-time and offline recovery", "status": "PARTIAL", "note": "30s auto-sync + freshness indicator; Socket.IO push planned" },
+    { "id": "MGR-016", "name": "Responsive design and accessibility", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-017", "name": "Frontend and backend optimization", "status": "PARTIAL", "note": "Local benchmark verified; staging k6 & Lighthouse pending" },
+    { "id": "MGR-018", "name": "Interactive preview", "status": "COMPLETE_VERIFIED" },
+    { "id": "MGR-019", "name": "Multi-role workflow testing", "status": "PARTIAL", "note": "All 6 Chromium role E2E suites pass; multi-session concurrent Playwright pending" },
+    { "id": "MGR-020", "name": "Final qualification", "status": "EXTERNAL_BLOCKER", "note": "Local GO; production gated on PROD-QUALIFICATION-001" }
+  ]
+}

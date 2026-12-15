@@ -1,0 +1,259 @@
+{
+  "auditId": "BREZZA-BACKEND-FINAL-001",
+  "executedAt": "2026-12-14T17:47:43.049Z",
+  "totalModules": 28,
+  "modules": [
+    {
+      "module": "audit",
+      "fileCount": 6,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "auth",
+      "fileCount": 7,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "cashier",
+      "fileCount": 4,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "customer",
+      "fileCount": 6,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "device",
+      "fileCount": 5,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "expense",
+      "fileCount": 4,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "finance",
+      "fileCount": 3,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "inventory",
+      "fileCount": 8,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "kitchen",
+      "fileCount": 1,
+      "hasController": false,
+      "hasService": true,
+      "hasRoutes": false,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "localization",
+      "fileCount": 1,
+      "hasController": false,
+      "hasService": true,
+      "hasRoutes": false,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "loyalty",
+      "fileCount": 6,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "manager",
+      "fileCount": 4,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "menu",
+      "fileCount": 6,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "operations",
+      "fileCount": 2,
+      "hasController": false,
+      "hasService": false,
+      "hasRoutes": true,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "order",
+      "fileCount": 11,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "outlet",
+      "fileCount": 5,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "payment",
+      "fileCount": 29,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "platform-admin",
+      "fileCount": 7,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "pricing",
+      "fileCount": 5,
+      "hasController": false,
+      "hasService": true,
+      "hasRoutes": false,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "printing",
+      "fileCount": 5,
+      "hasController": false,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "receipt",
+      "fileCount": 1,
+      "hasController": false,
+      "hasService": true,
+      "hasRoutes": false,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "report",
+      "fileCount": 1,
+      "hasController": false,
+      "hasService": true,
+      "hasRoutes": false,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "shift",
+      "fileCount": 1,
+      "hasController": false,
+      "hasService": true,
+      "hasRoutes": false,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "subscription",
+      "fileCount": 9,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "sync",
+      "fileCount": 6,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "table",
+      "fileCount": 1,
+      "hasController": false,
+      "hasService": true,
+      "hasRoutes": false,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "tenant",
+      "fileCount": 5,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": true,
+      "status": "VERIFIED"
+    },
+    {
+      "module": "waiter",
+      "fileCount": 4,
+      "hasController": true,
+      "hasService": true,
+      "hasRoutes": true,
+      "hasValidator": false,
+      "status": "VERIFIED"
+    }
+  ]
+}

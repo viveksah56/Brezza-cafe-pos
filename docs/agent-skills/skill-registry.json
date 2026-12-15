@@ -1,0 +1,81 @@
+{
+  "initiative": "SKILLS-MASTER-001",
+  "environment": {
+    "node": "v26.12.1",
+    "npm": "12.2.1",
+    "python": "3.9.6",
+    "agyCli": "not_installed_on_path"
+  },
+  "skills": [
+    {
+      "name": "agy-fast",
+      "source": "agy-fast",
+      "version": "0.3.4",
+      "scope": ["global"],
+      "location": "~/.gemini/config/plugins/agy-fast",
+      "status": "verified"
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "source": "vercel-labs/agent-skills",
+      "scope": ["global", "project"],
+      "location": ".agents/skills/vercel-react-best-practices",
+      "status": "verified"
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "vercel-labs/agent-skills",
+      "scope": ["global", "project"],
+      "location": ".agents/skills/web-design-guidelines",
+      "status": "verified"
+    },
+    {
+      "name": "frontend-design",
+      "source": "anthropics/skills",
+      "scope": ["global", "project"],
+      "location": ".agents/skills/frontend-design",
+      "status": "verified"
+    },
+    {
+      "name": "webapp-testing",
+      "source": "anthropics/skills",
+      "scope": ["global", "project"],
+      "location": ".agents/skills/webapp-testing",
+      "status": "verified"
+    },
+    {
+      "name": "impeccable",
+      "source": "impeccable",
+      "version": "0.1.36",
+      "scope": ["global", "project"],
+      "location": "~/.gemini/config/skills/impeccable",
+      "status": "verified"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "scope": ["global", "project"],
+      "location": ".agents/skills/ui-ux-pro-max",
+      "status": "verified"
+    },
+    {
+      "name": "sentry-instrument",
+      "source": "getsentry/plugin-antigravity",
+      "scope": ["global", "project"],
+      "location": ".agents/skills/sentry-instrument",
+      "status": "verified_skill_only_no_sdk"
+    },
+    {
+      "name": "stitch-skills (16 skills)",
+      "source": "google-labs-code/stitch-skills",
+      "scope": ["global", "project"],
+      "location": ".agents/skills/*",
+      "status": "verified"
+    }
+  ],
+  "mcpServers": {
+    "configuredInMcpConfig": ["next-devtools", "stitch"],
+    "desktopActive": ["agy-fast_fast", "figma_figma", "next-devtools", "stitch"],
+    "sentryMcp": "not_configured"
+  }
+}

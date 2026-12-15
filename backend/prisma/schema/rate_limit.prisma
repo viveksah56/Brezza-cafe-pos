@@ -1,0 +1,10 @@
+model RateLimitBucket {
+  bucketKey   String   @id @map("bucket_key")
+  hits        Int      @default(0)
+  windowStart DateTime @map("window_start") @db.Timestamptz(6)
+  expiresAt   DateTime @map("expires_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([expiresAt])
+  @@map("rate_limit_buckets")
+}

@@ -1,0 +1,59 @@
+enum ExpenseStatus {
+  draft
+  approved
+  rejected
+  paid
+  reversed
+}
+
+model ExpenseCategory {
+  categoryId  String    @id @default(uuid()) @map("category_id") @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  name        String    @db.VarChar(80)
+  description String?   @db.VarChar(255)
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  tenant      Tenant    @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  expenses    Expense[]
+
+  @@unique([tenantId, name])
+  @@unique([tenantId, categoryId])
+  @@index([tenantId, isActive])
+  @@map("expense_categories")
+}
+
+model Expense {
+  expenseId       String        @id @default(uuid()) @map("expense_id") @db.Uuid
+  slug            String        @unique @db.VarChar(120)
+  tenantId        String        @map("tenant_id") @db.Uuid
+  outletId        String        @map("outlet_id") @db.Uuid
+  categoryId      String        @map("category_id") @db.Uuid
+  description     String        @db.VarChar(255)
+  amountPaisa     BigInt        @map("amount_paisa")
+  expenseDate     DateTime      @map("expense_date")
+  paymentMethod   String        @default("cash") @map("payment_method") @db.VarChar(40)
+  payee           String?       @db.VarChar(120)
+  notes           String?       @db.VarChar(500)
+  status          ExpenseStatus @default(draft)
+  createdById     String        @map("created_by_id") @db.Uuid
+  approvedById    String?       @map("approved_by_id") @db.Uuid
+  approvedAt      DateTime?     @map("approved_at")
+  paidAt          DateTime?     @map("paid_at")
+  reversedAt      DateTime?     @map("reversed_at")
+  reversalReason  String?       @map("reversal_reason") @db.VarChar(255)
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  tenant          Tenant          @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet          Outlet          @relation(fields: [outletId], references: [outletId], onDelete: Restrict)
+  category        ExpenseCategory @relation(fields: [tenantId, categoryId], references: [tenantId, categoryId], onDelete: Restrict)
+  createdBy       User            @relation("ExpenseCreator", fields: [createdById], references: [userId], onDelete: Restrict)
+  approvedBy      User?           @relation("ExpenseApprover", fields: [approvedById], references: [userId], onDelete: SetNull)
+
+  @@unique([tenantId, expenseId])
+  @@index([tenantId, outletId, expenseDate])
+  @@index([tenantId, status])
+  @@map("expenses")
+}

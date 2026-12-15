@@ -1,0 +1,29 @@
+{
+  "qualificationId": "BREZZA-WAITER-001",
+  "generatedAt": "2026-12-13T21:22:00Z",
+  "summary": {
+    "total": 50,
+    "COMPLETE_VERIFIED": 34,
+    "PARTIAL": 12,
+    "DEFERRED": 2,
+    "EXTERNAL_BLOCKER": 2
+  },
+  "highlights": {
+    "verifiedCore": [
+      "WTR-001..004 (Audit, Design System, 5-tab Mobile Bottom Nav, Waiter Dashboard)",
+      "WTR-006..009 (Table Map, Statuses, Filtering, Seating)",
+      "WTR-012..024 (Catalog, Search, Modifiers, Cart, Pricing, Submit, KDS Routing, Ready Queue, Serve)",
+      "WTR-028..030 (Bill Request, Cashier Handover, Table Clearing)",
+      "WTR-037..044, WTR-047..050 (Offline Guard, Notifications, RBAC, RLS, Responsive, A11y, E2E & Live Preview)"
+    ],
+    "partial": [
+      "WTR-005 (Floors/sections config)",
+      "WTR-010 (Dedicated DiningSession entity)",
+      "WTR-025..026 (Table transfer & merge UI)",
+      "WTR-033..036 (Waiter analytics & Socket.IO push)",
+      "WTR-045..046 (Lighthouse & staging k6)"
+    ],
+    "deferred": ["WTR-031 (Reservations)", "Native Android/iOS"],
+    "externalBlockers": ["Hosted staging/prod infra & TLS", "Physical printers & legal sign-off"]
+  }
+}

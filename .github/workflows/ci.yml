@@ -1,0 +1,72 @@
+name: ChiyaPOS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Frontend Lint, Build & AAA Contrast
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: node scripts/check-contrast.mjs
+
+  backend:
+    name: Backend Typecheck, Build & Integration Suite
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: cafe_pos_phase1_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d cafe_pos_phase1_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://postgres:postgres_ci_password@localhost:5432/cafe_pos_phase1_test
+      JWT_ACCESS_SECRET: ci-only-access-secret-minimum-32-characters
+      JWT_REFRESH_SECRET: ci-only-refresh-secret-minimum-32-characters
+      MERCHANT_SECRET_KEY: ci-only-merchant-secret-minimum-32-chars
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npx prisma migrate deploy
+      - run: npm run db:seed
+      - run: npx tsx --test tests/unit/pagination.test.ts tests/unit/search.test.ts
+      - run: npm run test:phase1
+      - run: npm run test:phase2
+      - run: npm run test:phase3
+      - run: npm run test:phase5
+      - run: npm run test:phase6
+      - run: npm run test:phase7

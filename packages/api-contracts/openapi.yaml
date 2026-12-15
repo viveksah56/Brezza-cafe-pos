@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info:
+  title: Brezza Café POS API
+  version: 2.6.0
+  description: Shared multi-tenant SaaS API for React Web and Flutter Mobile clients. All monetary values use integer paisa.
+servers:
+  - url: http://localhost:8000/api/v1
+paths:
+  /health:
+    get:
+      summary: Liveness check
+      responses:
+        "200":
+          description: Service alive
+  /auth/login:
+    post:
+      summary: Email/password authentication
+      responses:
+        "200":
+          description: Standardized { data, status, meta } auth envelope
+  /auth/pin-login:
+    post:
+      summary: Staff PIN unlock for registered terminal
+  /auth/refresh:
+    post:
+      summary: Refresh token rotation
+  /dashboard:
+    get:
+      summary: Owner/Manager operational dashboard KPIs
+  /menu:
+    get:
+      summary: Tenant-scoped menu categories, items, variants, and modifiers
+  /pos/orders:
+    get:
+      summary: List outlet orders
+    post:
+      summary: Create server-priced order (idempotent)
+  /pos/tables:
+    get:
+      summary: Outlet tables and occupancy state
+  /pos/kds:
+    get:
+      summary: Kitchen display queue
+  /payments/intents:
+    post:
+      summary: Create payment intent (cash / fonepay / esewa / khalti / nepalpay)
+  /inventory/balances:
+    get:
+      summary: Outlet stock balances and low-stock alerts
+  /customers:
+    get:
+      summary: Customer directory, loyalty, and Udharo credit summary
+  /reports/daily-summary:
+    get:
+      summary: Daily sales, VAT, and payment breakdown
+  /sync/push:
+    post:
+      summary: Push offline outbox events with durable idempotency
+  /sync/pull:
+    get:
+      summary: Pull incremental catalog and order state deltas
+  /admin/overview:
+    get:
+      summary: Platform Admin SaaS metrics

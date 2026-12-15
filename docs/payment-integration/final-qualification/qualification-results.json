@@ -1,0 +1,30 @@
+{
+  "phase": "BREZZA-PAY-PHASE-07",
+  "generatedAt": "2026-12-14T04:18:00+05:45",
+  "testsExecuted": {
+    "paymentUnitSuites": { "suites": 6, "pass": 26, "fail": 0 },
+    "phase3PostgresIntegration": { "pass": 3, "fail": 0 },
+    "phase7SecurityRls": { "pass": 8, "fail": 0 },
+    "backendProdAuditVulns": 0,
+    "frontendContrastChecks": { "pass": 138, "fail": 0 }
+  },
+  "liveBenchmarksMs": {
+    "/api/v1/payments/methods": { "p50": 11.43, "p95": 31.89, "p99": 36.72, "budgetP95": 200 },
+    "/api/v1/payments/health": { "p50": 8.83, "p95": 18.07, "p99": 18.81, "budgetP95": 200 },
+    "/api/v1/reconciliation/runs": { "p50": 8.93, "p95": 11.54, "p99": 11.73, "budgetP95": 1000 }
+  },
+  "releaseDecisions": {
+    "cashOnlyPos": { "local": "GO", "production": "CONDITIONAL_GO" },
+    "offlineCash": { "local": "GO", "production": "CONDITIONAL_GO" },
+    "staticQr": { "local": "GO", "production": "CONDITIONAL_GO" },
+    "bankTransfers": { "local": "GO", "production": "CONDITIONAL_GO" },
+    "externalCardTerminals": { "local": "GO", "production": "CONDITIONAL_GO" },
+    "refundsInternal": { "local": "GO", "production": "CONDITIONAL_GO" },
+    "settlementReconciliation": { "local": "GO", "production": "CONDITIONAL_GO" },
+    "fonepay": { "local": "NOT_VERIFIED", "production": "NO_GO", "blocker": "EXTERNAL_BLOCKER" },
+    "esewa": { "local": "NOT_VERIFIED", "production": "NO_GO", "blocker": "EXTERNAL_BLOCKER" },
+    "khalti": { "local": "NOT_VERIFIED", "production": "NO_GO", "blocker": "EXTERNAL_BLOCKER" },
+    "nepalpayQr": { "local": "NOT_VERIFIED", "production": "NO_GO", "blocker": "EXTERNAL_BLOCKER" },
+    "saasSubscriptionPayments": { "local": "NO_GO", "production": "NO_GO", "blocker": "EXTERNAL_BLOCKER" }
+  }
+}

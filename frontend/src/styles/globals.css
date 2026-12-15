@@ -1,0 +1,19 @@
+/* Brezza POS | Tailwind CSS v4 + shadcn/ui | CSS-first theme */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 120rem;
+}
+
+
+@import "./tokens.css";
+@import "./typography.css";
+@import "./components.css";
+@import "./print.css";

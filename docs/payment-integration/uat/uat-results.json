@@ -1,0 +1,67 @@
+{
+  "program": "BREZZA-PAYMENT-UAT-001",
+  "verifiedAt": "2026-12-14",
+  "executedSuites": {
+    "unitContractFaultFixtures": {
+      "command": "cd backend && npx tsx --test tests/unit/payment/*.test.ts",
+      "passed": 26,
+      "failed": 0,
+      "durationMs": 242
+    },
+    "phase3Integration": {
+      "command": "cd backend && npm run test:phase3",
+      "passed": 3,
+      "failed": 0,
+      "durationMs": 822
+    },
+    "liveSandboxProbes": {
+      "esewaStatusProbe": "TIMEOUT_8000MS_EXTERNAL_BLOCKER",
+      "khaltiLookupProbe": "TIMEOUT_8000MS_EXTERNAL_BLOCKER"
+    }
+  },
+  "gateways": [
+    {
+      "provider": "cash",
+      "mockStatus": "MOCK_VERIFIED",
+      "sandboxStatus": "SANDBOX_VERIFIED",
+      "productionStatus": "PRODUCTION_AUTHORIZED"
+    },
+    {
+      "provider": "manual_card",
+      "mockStatus": "MOCK_VERIFIED",
+      "sandboxStatus": "SANDBOX_VERIFIED",
+      "productionStatus": "PRODUCTION_AUTHORIZED"
+    },
+    {
+      "provider": "esewa",
+      "mockStatus": "MOCK_VERIFIED",
+      "sandboxStatus": "EXTERNAL_BLOCKER",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "provider": "khalti",
+      "mockStatus": "MOCK_VERIFIED",
+      "sandboxStatus": "EXTERNAL_BLOCKER",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "provider": "fonepay",
+      "mockStatus": "MOCK_VERIFIED",
+      "sandboxStatus": "EXTERNAL_BLOCKER",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "provider": "nepalpay",
+      "mockStatus": "MOCK_VERIFIED",
+      "sandboxStatus": "EXTERNAL_BLOCKER",
+      "productionStatus": "NOT_VERIFIED"
+    }
+  ],
+  "remainingBlockers": [
+    "Authorized Khalti sandbox/live merchant secret key and public HTTPS return URL",
+    "Official Fonepay Dynamic QR merchant UAT contract and credentials",
+    "Official NCHL / acquiring bank NEPALPAY QR technical specification and UAT credentials",
+    "Outbound network reachability to rc.esewa.com.np and dev.khalti.com from deployed staging host",
+    "Independent production authorization and live merchant enrollment before enabling live digital gateways"
+  ]
+}

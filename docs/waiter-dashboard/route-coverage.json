@@ -1,0 +1,12 @@
+{
+  "auditId": "BREZZA-WAITER-MASTER-001",
+  "waiterAccessibleRoutesCount": 6,
+  "routes": [
+    { "path": "/", "component": "LoginPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pin-login", "component": "PinLoginPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/waiter", "component": "WaiterDashboardPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/dashboard/waiter", "component": "WaiterDashboardPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pos/tables", "component": "TablesPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pos/orders/:orderId", "component": "OrderDetailPage", "status": "COMPLETE_VERIFIED" }
+  ]
+}

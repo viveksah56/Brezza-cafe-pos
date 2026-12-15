@@ -1,0 +1,35 @@
+{
+  "qualificationId": "BREZZA-FINAL-001",
+  "generatedAt": "2026-12-13T21:45:00Z",
+  "summary": {
+    "totalMasterTasks": 30,
+    "COMPLETE_VERIFIED": 19,
+    "PARTIAL": 7,
+    "EXTERNAL_BLOCKER": 4
+  },
+  "consolidatedModules": [
+    { "id": "PROD-QUALIFICATION-001", "doc": "docs/production-qualification/00-executive-summary.md", "localStatus": "GO", "hostedStatus": "NO_GO" },
+    { "id": "REDESIGN-PHASE-16", "doc": "docs/post-redesign/19-final-verification-report.md", "localStatus": "GO", "hostedStatus": "CONDITIONAL_GO" },
+    { "id": "BREZZA-CASHIER-001", "doc": "docs/cashier-workspace/00-executive-summary.md", "localStatus": "GO", "hostedStatus": "NO_GO" },
+    { "id": "BREZZA-KDS-001", "doc": "docs/kitchen-display/00-executive-summary.md", "localStatus": "GO", "hostedStatus": "NO_GO" },
+    { "id": "BREZZA-WAITER-001", "doc": "docs/waiter-workspace/00-executive-summary.md", "localStatus": "GO", "hostedStatus": "NO_GO" },
+    { "id": "BREZZA-MANAGER-001", "doc": "docs/manager-workspace/implementation-report.md", "localStatus": "GO", "hostedStatus": "NO_GO" },
+    { "id": "BREZZA-INVENTORY-001", "doc": "docs/inventory-purchasing/implementation-report.md", "localStatus": "GO", "hostedStatus": "NO_GO" },
+    { "id": "BREZZA-HQ-001", "doc": "docs/hq-workspace/implementation-report.md", "localStatus": "GO", "hostedStatus": "NO_GO" },
+    { "id": "BREZZA-CRM-001", "doc": "docs/customer-relationship/implementation-report.md", "localStatus": "GO", "hostedStatus": "NO_GO" },
+    { "id": "BREZZA-FINANCE-001", "doc": "docs/finance-reporting/implementation-report.md", "localStatus": "GO", "hostedStatus": "NO_GO" },
+    { "id": "BREZZA-WEBSITE-001", "doc": "docs/public-website/implementation-report.md", "localStatus": "GO", "hostedStatus": "NO_GO" }
+  ],
+  "remainingLocalTasks": [
+    "POST-006 (P0 Security): Replace/upgrade exceljs@4.4.0 to clear 2 high transitive unzipper vulnerabilities",
+    "POST-007 (P2): Run Firefox/WebKit Playwright against vite preview/Nginx build",
+    "POST-008 (P2): Prune unused next/next-intl dependencies from frontend/package.json and run Lighthouse CI",
+    "REALTIME-001 (P2): Layer Socket.IO push events onto KDS/Waiter/Manager polling"
+  ],
+  "externalBlockers": [
+    "Hosted cloud server + Docker runtime + managed PostgreSQL 18 with PITR (<15m RPO) + off-host backup bucket",
+    "Approved domain, DNS, TLS certificates, Sentry DSN & alert routing",
+    "Live/sandbox merchant keys (Khalti, eSewa, Fonepay, NEPALPAY, platform SaaS billing) + SMTP email provider",
+    "Physical 58mm/80mm ESC/POS printer hardware testing, Nepal legal/IRD/NRB sign-off, and pilot café consent"
+  ]
+}

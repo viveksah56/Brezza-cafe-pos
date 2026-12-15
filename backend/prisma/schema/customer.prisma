@@ -1,0 +1,142 @@
+enum CustomerStatus {
+  active
+  archived
+  pseudonymized
+}
+
+enum ConsentPurpose {
+  transactional
+  marketing_sms
+  marketing_email
+  loyalty_program
+}
+
+enum CreditEntryType {
+  charge
+  repayment
+  refund
+  write_off
+  adjustment
+}
+
+model Customer {
+  customerId   String         @id @default(uuid()) @map("customer_id") @db.Uuid
+  tenantId     String         @map("tenant_id") @db.Uuid
+  slug         String
+  name         String
+  nameNe       String?        @map("name_ne")
+  phone        String?
+  email        String?
+  notes        String?
+  status       CustomerStatus @default(active)
+  version      Int            @default(1)
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant        Tenant                  @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  consents      CustomerConsent[]
+  feedbacks     CustomerFeedback[]
+  creditAccount CustomerCreditAccount?
+  loyaltyAcct   LoyaltyAccount?
+
+  @@unique([tenantId, slug])
+  @@index([tenantId, phone])
+  @@index([tenantId, status])
+  @@map("customers")
+}
+
+model CustomerConsent {
+  consentId     String         @id @default(uuid()) @map("consent_id") @db.Uuid
+  tenantId      String         @map("tenant_id") @db.Uuid
+  customerId    String         @map("customer_id") @db.Uuid
+  purpose       ConsentPurpose
+  granted       Boolean
+  noticeVersion String         @default("v1") @map("notice_version")
+  source        String         @default("pos_web")
+  actorUserId   String?        @map("actor_user_id") @db.Uuid
+  revokedAt     DateTime?      @map("revoked_at") @db.Timestamptz(6)
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant   Tenant   @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  customer Customer @relation(fields: [customerId], references: [customerId], onDelete: Cascade)
+
+  @@index([tenantId, customerId, purpose])
+  @@map("customer_consents")
+}
+
+model CustomerFeedback {
+  feedbackId String   @id @default(uuid()) @map("feedback_id") @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  customerId String   @map("customer_id") @db.Uuid
+  outletId   String?  @map("outlet_id") @db.Uuid
+  orderId    String?  @map("order_id") @db.Uuid
+  rating     Int
+  comment    String?
+  isVisible  Boolean  @default(true) @map("is_visible")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant   Tenant   @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  customer Customer @relation(fields: [customerId], references: [customerId], onDelete: Cascade)
+
+  @@index([tenantId, customerId, createdAt])
+  @@map("customer_feedbacks")
+}
+
+model CustomerCreditAccount {
+  creditAccountId  String   @id @default(uuid()) @map("credit_account_id") @db.Uuid
+  tenantId         String   @map("tenant_id") @db.Uuid
+  customerId       String   @unique @map("customer_id") @db.Uuid
+  creditLimitPaisa BigInt   @default(0) @map("credit_limit_paisa")
+  outstandingPaisa BigInt   @default(0) @map("outstanding_paisa")
+  isFrozen         Boolean  @default(false) @map("is_frozen")
+  version          Int      @default(1)
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant   Tenant                      @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  customer Customer                    @relation(fields: [customerId], references: [customerId], onDelete: Cascade)
+  entries  CustomerCreditLedgerEntry[]
+
+  @@index([tenantId, outstandingPaisa])
+  @@map("customer_credit_accounts")
+}
+
+model CustomerCreditLedgerEntry {
+  entryId         String          @id @default(uuid()) @map("entry_id") @db.Uuid
+  tenantId        String          @map("tenant_id") @db.Uuid
+  creditAccountId String          @map("credit_account_id") @db.Uuid
+  outletId        String?         @map("outlet_id") @db.Uuid
+  entryType       CreditEntryType @map("entry_type")
+  amountPaisa     BigInt          @map("amount_paisa")
+  remainingPaisa  BigInt          @default(0) @map("remaining_paisa")
+  sourceRef       String?         @map("source_ref")
+  operationKey    String          @map("operation_key")
+  reason          String?
+  actorUserId     String?         @map("actor_user_id") @db.Uuid
+  dueAt           DateTime?       @map("due_at") @db.Timestamptz(6)
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant        Tenant                      @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  creditAccount CustomerCreditAccount       @relation(fields: [creditAccountId], references: [creditAccountId], onDelete: Cascade)
+  allocations   CreditRepaymentAllocation[] @relation("RepaymentSource")
+  appliedTo     CreditRepaymentAllocation[] @relation("ChargeTarget")
+
+  @@unique([tenantId, operationKey])
+  @@index([tenantId, creditAccountId, createdAt])
+  @@map("customer_credit_ledger_entries")
+}
+
+model CreditRepaymentAllocation {
+  allocationId String   @id @default(uuid()) @map("allocation_id") @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  repaymentId  String   @map("repayment_id") @db.Uuid
+  chargeId     String   @map("charge_id") @db.Uuid
+  amountPaisa  BigInt   @map("amount_paisa")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant    Tenant                    @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  repayment CustomerCreditLedgerEntry @relation("RepaymentSource", fields: [repaymentId], references: [entryId], onDelete: Cascade)
+  charge    CustomerCreditLedgerEntry @relation("ChargeTarget", fields: [chargeId], references: [entryId], onDelete: Cascade)
+
+  @@index([tenantId, repaymentId])
+  @@map("credit_repayment_allocations")
+}

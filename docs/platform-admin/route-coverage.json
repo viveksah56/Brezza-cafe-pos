@@ -1,0 +1,28 @@
+{
+  "auditId": "BREZZA-PLATFORM-ADMIN-MASTER-002",
+  "implementedRoutesCount": 12,
+  "routes": [
+    { "path": "/admin", "component": "PlatformOverviewPage", "status": "COMPLETED" },
+    { "path": "/admin/cafes", "component": "CafesSubscriptionsPage", "status": "COMPLETED" },
+    { "path": "/admin/cafes/:slug", "component": "CafeDetailPage", "status": "COMPLETED" },
+    { "path": "/admin/devices", "component": "DevicesSyncPage", "status": "COMPLETED" },
+    { "path": "/admin/plans", "component": "PlansFeaturesPage", "status": "COMPLETED" },
+    { "path": "/admin/billing", "component": "SaasBillingPage", "status": "COMPLETED" },
+    { "path": "/admin/billing/invoices/:invoiceId", "component": "SaasInvoiceDetailPage", "status": "COMPLETED" },
+    { "path": "/admin/support", "component": "SupportPage", "status": "COMPLETED" },
+    { "path": "/admin/monitoring", "component": "MonitoringPage", "status": "COMPLETED" },
+    { "path": "/admin/activity", "component": "AdminActivityPage", "status": "COMPLETED" },
+    { "path": "/admin/users", "component": "AdminUsersPage", "status": "COMPLETED" },
+    { "path": "/admin/settings", "component": "PlatformSettingsPage", "status": "COMPLETED" }
+  ],
+  "consolidatedOrPartial": [
+    { "area": "Feature Registry & Overrides", "location": "/admin/plans (Feature Registry tab) & /admin/cafes/:slug", "status": "PARTIAL" },
+    { "area": "Subscriptions & Renewals", "location": "/admin/cafes, /admin/cafes/:slug, /admin/billing", "status": "PARTIAL" }
+  ],
+  "missingFutureScope": [
+    "PLAT-022 Promotions & discount codes",
+    "PLAT-028 Platform announcements UI",
+    "PLAT-029 Dynamic email provider & templates UI",
+    "Granular platform sub-roles beyond platform_admin"
+  ]
+}

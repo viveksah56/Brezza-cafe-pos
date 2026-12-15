@@ -1,0 +1,34 @@
+{
+  "qualificationId": "BREZZA-CRM-001",
+  "generatedAt": "2026-12-13T21:33:00Z",
+  "summary": {
+    "total": 22,
+    "COMPLETE_VERIFIED": 15,
+    "PARTIAL": 4,
+    "EXTERNAL_BLOCKER": 3
+  },
+  "tasks": [
+    { "id": "CRM-001", "name": "Existing CRM audit", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-002", "name": "Dashboard and navigation", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-003", "name": "Customer identity and profiles", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-004", "name": "Search and duplicate management", "status": "PARTIAL", "note": "Debounced server search live; duplicate profile merge workflow pending" },
+    { "id": "CRM-005", "name": "Customer segmentation", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-006", "name": "Consent and communication preferences", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-007", "name": "Loyalty program configuration", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-008", "name": "Points ledger and earning", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-009", "name": "Tiers and rewards", "status": "PARTIAL", "note": "Points earn/redeem/adjust live; configurable tier reward catalog pending" },
+    { "id": "CRM-010", "name": "Redemption and refund handling", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-011", "name": "Udharo credit accounts", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-012", "name": "Credit issuance and limits", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-013", "name": "Repayments and allocation", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-014", "name": "Receivable ageing and statements", "status": "PARTIAL", "note": "Credit ledger & balances live; 30/60/90-day ageing report pending" },
+    { "id": "CRM-015", "name": "Campaign creation and scheduling", "status": "EXTERNAL_BLOCKER", "note": "Requires SMS/Email/WhatsApp provider integration" },
+    { "id": "CRM-016", "name": "Delivery tracking and opt-out", "status": "EXTERNAL_BLOCKER", "note": "Opt-out consent persisted; outbound provider delivery tracking pending" },
+    { "id": "CRM-017", "name": "Customer feedback", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-018", "name": "POS, Multi-Outlet and finance integration", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-019", "name": "Privacy, RBAC and tenant isolation", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-020", "name": "Shared performance and accessibility verification", "status": "PARTIAL", "note": "320px–1440px & axe verified; Lighthouse & staging k6 pending" },
+    { "id": "CRM-021", "name": "Interactive browser preview", "status": "COMPLETE_VERIFIED" },
+    { "id": "CRM-022", "name": "End-to-end workflow qualification", "status": "EXTERNAL_BLOCKER", "note": "Local GO; production gated on PROD-QUALIFICATION-001" }
+  ]
+}

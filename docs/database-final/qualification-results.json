@@ -1,0 +1,38 @@
+{
+  "auditId": "BREZZA-DATABASE-FINAL-001",
+  "executedAt": "2026-12-14T18:00:23.524Z",
+  "schemaFingerprint": "d3cc19639fd032964dbbf259c6c02ce1164b3e0505052e609ed5788f20677ae9",
+  "sourceFingerprint": "263a39e0b553745430379c55036c34eb7c53855a3108e14f7fde1df91cb6d2e9",
+  "postgresVersion": "PostgreSQL 18.6 (Homebrew, aarch64-apple-darwin)",
+  "prismaVersion": "^7.10.1",
+  "baseline": {
+    "models": 98,
+    "migrations": 8,
+    "tables": 99,
+    "indexes": 307,
+    "forceRlsTables": 89,
+    "rlsPolicies": 89,
+    "foreignKeys": 263,
+    "uniqueConstraints": 40,
+    "checkConstraints": 23,
+    "cacheHitPct": 99.83,
+    "deadlocks": 0
+  },
+  "backupRestoreDrill": {
+    "cipher": "aes-256-cbc-pbkdf2-100000+hmac-sha256-etm",
+    "archiveSizeBytes": 485408,
+    "archivePerms": "0600",
+    "wrongKeyRejected": true,
+    "tamperingRejected": true,
+    "restoreDurationSec": 1,
+    "restoredForceRlsTables": 89,
+    "pitrStatus": "NOT_VERIFIED (requires hosted WAL archiving infrastructure)"
+  },
+  "releaseDecisions": {
+    "localDatabase": "GO",
+    "stagingDatabase": "NOT_VERIFIED",
+    "productionDatabase": "CONDITIONAL_GO",
+    "financialIntegrity": "GO",
+    "disasterRecovery": "CONDITIONAL_GO"
+  }
+}

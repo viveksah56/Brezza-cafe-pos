@@ -1,0 +1,244 @@
+enum UnitDimension {
+  mass
+  volume
+  count
+}
+
+enum BaseUnit {
+  g
+  ml
+  piece
+}
+
+enum RecipeVersionStatus {
+  draft
+  published
+  archived
+}
+
+enum StockMovementType {
+  opening
+  receive
+  consumption
+  adjustment
+  count_variance
+  waste
+  transfer_out
+  transfer_in
+  supplier_return
+  reversal
+}
+
+enum InventoryEffectKind {
+  consumption
+  waste
+  reversal
+}
+
+enum InventoryEffectStatus {
+  posted
+  pending
+  failed
+}
+
+enum InventoryAlertStatus {
+  open
+  acknowledged
+  resolved
+}
+
+model Ingredient {
+  ingredientId          String        @id @default(uuid()) @map("ingredient_id") @db.Uuid
+  tenantId              String        @map("tenant_id") @db.Uuid
+  code                  String
+  nameEn                String        @map("name_en")
+  nameNe                String?       @map("name_ne")
+  dimension             UnitDimension
+  baseUnit              BaseUnit      @map("base_unit")
+  reorderThresholdMilli BigInt        @default(0) @map("reorder_threshold_milli")
+  isActive              Boolean       @default(true) @map("is_active")
+  isArchived            Boolean       @default(false) @map("is_archived")
+  version               BigInt        @default(1)
+  createdAt             DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant         Tenant              @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  conversions    UnitConversion[]
+  recipeLines    RecipeLine[]
+  stockBalances  StockBalance[]
+  stockMovements StockMovement[]
+  poLines        PurchaseOrderLine[]
+  receiptLines   GoodsReceiptLine[]
+  countLines     StockCountLine[]
+  adjustments    StockAdjustment[]
+  wasteRecords   WasteRecord[]
+  transferLines  StockTransferLine[]
+  alerts         InventoryAlert[]
+
+  @@unique([tenantId, code])
+  @@unique([tenantId, ingredientId])
+  @@index([tenantId, isArchived, isActive])
+  @@map("ingredients")
+}
+
+model UnitConversion {
+  conversionId String  @id @default(uuid()) @map("conversion_id") @db.Uuid
+  tenantId     String  @map("tenant_id") @db.Uuid
+  ingredientId String  @map("ingredient_id") @db.Uuid
+  packName     String  @map("pack_name")
+  toBaseMilli  BigInt  @map("to_base_milli")
+  isActive     Boolean @default(true) @map("is_active")
+
+  tenant     Tenant     @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Cascade)
+
+  @@unique([tenantId, ingredientId, packName])
+  @@map("unit_conversions")
+}
+
+model Recipe {
+  recipeId        String   @id @default(uuid()) @map("recipe_id") @db.Uuid
+  tenantId        String   @map("tenant_id") @db.Uuid
+  menuItemId      String   @map("menu_item_id") @db.Uuid
+  variantId       String?  @map("variant_id") @db.Uuid
+  name            String
+  activeVersionId String?  @map("active_version_id") @db.Uuid
+  isTracked       Boolean  @default(true) @map("is_tracked")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant   Tenant          @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  menuItem MenuItem        @relation(fields: [tenantId, menuItemId], references: [tenantId, itemId], onDelete: Cascade)
+  versions RecipeVersion[]
+
+  @@unique([tenantId, menuItemId, variantId])
+  @@unique([tenantId, recipeId])
+  @@map("recipes")
+}
+
+model RecipeVersion {
+  recipeVersionId String              @id @default(uuid()) @map("recipe_version_id") @db.Uuid
+  tenantId        String              @map("tenant_id") @db.Uuid
+  recipeId        String              @map("recipe_id") @db.Uuid
+  versionNumber   Int                 @map("version_number")
+  status          RecipeVersionStatus @default(draft)
+  yieldMilli      BigInt              @default(1000) @map("yield_milli")
+  notes           String?
+  publishedAt     DateTime?           @map("published_at") @db.Timestamptz(6)
+  createdAt       DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant       @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  recipe Recipe       @relation(fields: [tenantId, recipeId], references: [tenantId, recipeId], onDelete: Cascade)
+  lines  RecipeLine[]
+
+  @@unique([recipeId, versionNumber])
+  @@unique([tenantId, recipeVersionId])
+  @@map("recipe_versions")
+}
+
+model RecipeLine {
+  recipeLineId    String  @id @default(uuid()) @map("recipe_line_id") @db.Uuid
+  tenantId        String  @map("tenant_id") @db.Uuid
+  recipeVersionId String  @map("recipe_version_id") @db.Uuid
+  ingredientId    String  @map("ingredient_id") @db.Uuid
+  modifierId      String? @map("modifier_id") @db.Uuid
+  quantityMilli   BigInt  @map("quantity_milli")
+  isAddition      Boolean @default(true) @map("is_addition")
+
+  tenant        Tenant        @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  recipeVersion RecipeVersion @relation(fields: [tenantId, recipeVersionId], references: [tenantId, recipeVersionId], onDelete: Cascade)
+  ingredient    Ingredient    @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Restrict)
+
+  @@index([tenantId, recipeVersionId])
+  @@map("recipe_lines")
+}
+
+model StockBalance {
+  balanceId       String   @id @default(uuid()) @map("balance_id") @db.Uuid
+  tenantId        String   @map("tenant_id") @db.Uuid
+  outletId        String   @map("outlet_id") @db.Uuid
+  ingredientId    String   @map("ingredient_id") @db.Uuid
+  onHandMilli     BigInt   @default(0) @map("on_hand_milli")
+  stockValuePaisa BigInt   @default(0) @map("stock_value_paisa")
+  version         BigInt   @default(1)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant     Tenant     @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet     Outlet     @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Restrict)
+
+  @@unique([tenantId, outletId, ingredientId])
+  @@map("stock_balances")
+}
+
+model StockMovement {
+  movementId           String            @id @default(uuid()) @map("movement_id") @db.Uuid
+  tenantId             String            @map("tenant_id") @db.Uuid
+  outletId             String            @map("outlet_id") @db.Uuid
+  ingredientId         String            @map("ingredient_id") @db.Uuid
+  movementType         StockMovementType @map("movement_type")
+  quantityDeltaMilli   BigInt            @map("quantity_delta_milli")
+  valueDeltaPaisa      BigInt            @map("value_delta_paisa")
+  unitCostPaisaPerUnit BigInt            @default(0) @map("unit_cost_paisa_per_unit")
+  sourceType           String            @map("source_type")
+  sourceId             String            @map("source_id")
+  effectKey            String            @map("effect_key")
+  reason               String?
+  actorId              String?           @map("actor_id") @db.Uuid
+  reversalOfId         String?           @map("reversal_of_id") @db.Uuid
+  occurredAt           DateTime          @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  postedAt             DateTime          @default(now()) @map("posted_at") @db.Timestamptz(6)
+
+  tenant     Tenant     @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet     Outlet     @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Restrict)
+
+  @@unique([tenantId, effectKey])
+  @@index([tenantId, outletId, ingredientId, postedAt])
+  @@index([tenantId, postedAt])
+  @@index([tenantId, sourceType, sourceId])
+  @@map("stock_movements")
+}
+
+model InventoryEffect {
+  effectId      String                @id @default(uuid()) @map("effect_id") @db.Uuid
+  tenantId      String                @map("tenant_id") @db.Uuid
+  outletId      String                @map("outlet_id") @db.Uuid
+  orderId       String                @map("order_id") @db.Uuid
+  orderItemId   String?               @map("order_item_id") @db.Uuid
+  orderRevision BigInt                @map("order_revision")
+  effectKind    InventoryEffectKind   @map("effect_kind")
+  effectKey     String                @map("effect_key")
+  status        InventoryEffectStatus @default(posted)
+  details       Json                  @default("{}")
+  createdAt     DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet Outlet @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+
+  @@unique([tenantId, effectKey])
+  @@index([tenantId, orderId])
+  @@map("inventory_effects")
+}
+
+model InventoryAlert {
+  alertId          String               @id @default(uuid()) @map("alert_id") @db.Uuid
+  tenantId         String               @map("tenant_id") @db.Uuid
+  outletId         String               @map("outlet_id") @db.Uuid
+  ingredientId     String               @map("ingredient_id") @db.Uuid
+  status           InventoryAlertStatus @default(open)
+  onHandMilli      BigInt               @map("on_hand_milli")
+  thresholdMilli   BigInt               @map("threshold_milli")
+  acknowledgedById String?              @map("acknowledged_by_id") @db.Uuid
+  acknowledgedAt   DateTime?            @map("acknowledged_at") @db.Timestamptz(6)
+  resolvedAt       DateTime?            @map("resolved_at") @db.Timestamptz(6)
+  createdAt        DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant     Tenant     @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet     Outlet     @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Restrict)
+
+  @@index([tenantId, outletId, status])
+  @@map("inventory_alerts")
+}

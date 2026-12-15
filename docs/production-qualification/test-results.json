@@ -1,0 +1,84 @@
+{
+  "qualificationId": "PROD-QUALIFICATION-001",
+  "executedAt": "2026-12-13T20:56:00Z",
+  "environment": "local-macos-node26-pg18",
+  "tests": [
+    {
+      "id": "T-FE-BUILD",
+      "requirement": "PROD-005 / PROD-039",
+      "command": "cd frontend && npm run build",
+      "result": "PASS",
+      "details": "tsc -b && vite build succeeded in 364ms after fixing accountant-dashboard-page.tsx operatingExpensesPaisa."
+    },
+    {
+      "id": "T-BE-BUILD",
+      "requirement": "PROD-006 / PROD-039",
+      "command": "cd backend && npm run typecheck && npm run build",
+      "result": "PASS",
+      "details": "tsc --noEmit, prisma generate (7.10.1), tsc, tsc-alias passed with 0 errors."
+    },
+    {
+      "id": "T-ENV-REJECT",
+      "requirement": "PROD-003 / PROD-004",
+      "command": "env -i NODE_ENV=production DATABASE_URL=...chiyapos_runtime_local_pw... CORS_ORIGIN='*' JWT_ACCESS_SECRET=short JWT_REFRESH_SECRET=short node backend/dist/src/config/env.js",
+      "result": "PASS",
+      "details": "Exited with code 1 and 6 Zod validation issues (short secrets, duplicate secrets, wildcard CORS, missing MERCHANT_SECRET_KEY, default DB password)."
+    },
+    {
+      "id": "T-HEALTH-HEADERS",
+      "requirement": "PROD-015 / PROD-019 / PROD-020",
+      "command": "./scripts/health-check/verify-health.sh http://127.0.0.1:8000 --backend-only",
+      "result": "PASS",
+      "details": "/api/v1/health/{live,startup,ready} and /health/{live,startup,ready} returned 200; X-Request-Id, Cache-Control: no-store, X-Content-Type-Options: nosniff verified; POST /api/v1/auth/refresh empty body returned 401."
+    },
+    {
+      "id": "T-BACKUP-RESTORE",
+      "requirement": "PROD-023 / PROD-025",
+      "command": "infra/backup/backup-postgres.sh + infra/backup/restore-drill.sh -> chiyapos_restore_drill_tmp",
+      "result": "PASS",
+      "details": "29,276,864-byte AES-256-CBC PBKDF2-100k backup in 2s; SHA-256 OK; isolated restore in 3s; 100% parity (7 migrations, 105 tenants, 187 outlets, 20,113 orders, 18,011 payments, 1,289 inventory_effects, 5,395 udharo ledger entries, 100,628 audit logs, 89 FORCE RLS tables)."
+    },
+    {
+      "id": "T-BE-UNIT",
+      "requirement": "PROD-039",
+      "command": "cd backend && npx tsx --test tests/unit/pagination.test.ts tests/unit/search.test.ts",
+      "result": "PASS",
+      "details": "6/6 tests passed after updating stale pagination metadata assertion."
+    },
+    {
+      "id": "T-BE-PHASE7",
+      "requirement": "PROD-011 / PROD-015 / PROD-019",
+      "command": "cd backend && npm run test:phase7",
+      "result": "PASS",
+      "details": "8/8 tests passed (health, readiness, Helmet, CORS, 401 authN, chiyapos_runtime non-superuser + FORCE RLS, unsafe flags disabled, 503 draining)."
+    },
+    {
+      "id": "T-BE-PHASE1-3",
+      "requirement": "PROD-011 / PROD-028 / PROD-039",
+      "command": "cd backend && npm run test:phase1 && npm run test:phase3",
+      "result": "PASS",
+      "details": "Phase 1 RLS/RBAC/auth and Phase 3 payments/splits/refunds/shifts/KOT/receipts passed with 0 failures."
+    },
+    {
+      "id": "T-LOCAL-BENCH",
+      "requirement": "PROD-032",
+      "command": "CONCURRENCY=20 REQUESTS=200 node scripts/load-test/run-local-benchmark.mjs",
+      "result": "PASS",
+      "details": "health/live: 4137.7 RPS, p50=2.18ms, p95=12.60ms, p99=13.74ms, 0% err; health/ready: 6913.9 RPS, p50=1.17ms, p95=16.47ms, p99=25.05ms, 0% err."
+    },
+    {
+      "id": "T-SECURITY-AUDIT",
+      "requirement": "PROD-033",
+      "command": "npm audit --omit=dev --audit-level=high (frontend & backend) + secret regex scan",
+      "result": "PARTIAL_FAIL",
+      "details": "Frontend: 0 vulns; Secret scan: NO_SECRETS_FOUND; Backend: 8 vulns (6 moderate, 2 high) transitive under exceljs@4.4.0 (unzipper Zip Slip GHSA-2756-j7rr-9464)."
+    },
+    {
+      "id": "T-DOCKER-BUILD",
+      "requirement": "PROD-005 / PROD-006 / PROD-007",
+      "command": "docker compose -f compose.production.yml config --quiet",
+      "result": "BLOCKED",
+      "details": "docker CLI not installed on local macOS host; automated in .github/workflows/security.yml."
+    }
+  ]
+}

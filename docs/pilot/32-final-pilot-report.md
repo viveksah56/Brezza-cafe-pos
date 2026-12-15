@@ -1,0 +1,7 @@
+# BREZZA-PILOT-001 — Final Pilot Qualification Report
+
+## Summary
+- **Internal Synthetic Operational Simulation:** **GO** — All backend phases (`phase1` 4/4, `phase2` 6/6, `phase3` 3/3, `phase5` 3/3, `phase6` 3/3, `phase7` 8/8, `subscription-master` 3/3, `list-optimization` 2/2 = **32/32 passed, 0 failed**), DB seed reconciliation (`17,993` paid orders = `2,653,562,304` paisa, `reconciled: true`), design contrast (`138/138`), token sync (`44/44`), and Playwright E2E + live billing invoice/PDF/Excel verification passed.
+- **Real-Money Café Pilot:** **NOT_VERIFIED / CONDITIONAL_GO** — `0` real cafés recruited yet (`EXT-PILOT-001`), and live deployment/hardware prerequisites (`INFRA-001`, `EXT-001`, `EXT-002`, `EXT-003`) are external to this host.
+
+See [00-executive-summary.md](file:///Users/bibeksah/Documents/bibek-project/cafe-pos/docs/pilot/00-executive-summary.md), [01-pilot-entry-requirements.md](file:///Users/bibeksah/Documents/bibek-project/cafe-pos/docs/pilot/01-pilot-entry-requirements.md), [16-financial-reconciliation.md](file:///Users/bibeksah/Documents/bibek-project/cafe-pos/docs/pilot/16-financial-reconciliation.md), [26-acceptance-scorecard.md](file:///Users/bibeksah/Documents/bibek-project/cafe-pos/docs/pilot/26-acceptance-scorecard.md), [28-remaining-tasks.md](file:///Users/bibeksah/Documents/bibek-project/cafe-pos/docs/pilot/28-remaining-tasks.md), and [31-release-recommendation.md](file:///Users/bibeksah/Documents/bibek-project/cafe-pos/docs/pilot/31-release-recommendation.md).

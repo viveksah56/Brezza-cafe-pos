@@ -1,0 +1,92 @@
+enum LoyaltyEntryType {
+  earned
+  redeemed
+  expired
+  reversed
+  adjusted
+}
+
+enum LoyaltyReservationStatus {
+  reserved
+  committed
+  released
+  expired
+}
+
+model LoyaltyProgramVersion {
+  programVersionId    String   @id @default(uuid()) @map("program_version_id") @db.Uuid
+  tenantId            String   @map("tenant_id") @db.Uuid
+  version             Int      @default(1)
+  isActive            Boolean  @default(true) @map("is_active")
+  earnRatePointsPer100 Int     @default(10) @map("earn_rate_points_per_100")
+  minSpendPaisa       BigInt   @default(10000) @map("min_spend_paisa")
+  pointValuePaisa     BigInt   @default(100) @map("point_value_paisa")
+  minRedeemPoints     BigInt   @default(50) @map("min_redeem_points")
+  maxRedeemPct        Int      @default(50) @map("max_redeem_pct")
+  expiryDays          Int      @default(365) @map("expiry_days")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  @@unique([tenantId, version])
+  @@index([tenantId, isActive])
+  @@map("loyalty_program_versions")
+}
+
+model LoyaltyAccount {
+  loyaltyAccountId String   @id @default(uuid()) @map("loyalty_account_id") @db.Uuid
+  tenantId         String   @map("tenant_id") @db.Uuid
+  customerId       String   @unique @map("customer_id") @db.Uuid
+  availablePoints  BigInt   @default(0) @map("available_points")
+  reservedPoints   BigInt   @default(0) @map("reserved_points")
+  lifetimeEarned   BigInt   @default(0) @map("lifetime_earned")
+  version          Int      @default(1)
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant       Tenant               @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  customer     Customer             @relation(fields: [customerId], references: [customerId], onDelete: Cascade)
+  entries      LoyaltyLedgerEntry[]
+  reservations LoyaltyReservation[]
+
+  @@index([tenantId, availablePoints])
+  @@map("loyalty_accounts")
+}
+
+model LoyaltyLedgerEntry {
+  entryId          String           @id @default(uuid()) @map("entry_id") @db.Uuid
+  tenantId         String           @map("tenant_id") @db.Uuid
+  loyaltyAccountId String           @map("loyalty_account_id") @db.Uuid
+  entryType        LoyaltyEntryType @map("entry_type")
+  points           BigInt
+  sourceRef        String?          @map("source_ref")
+  operationKey     String           @map("operation_key")
+  programVersion   Int              @default(1) @map("program_version")
+  reason           String?
+  actorUserId      String?          @map("actor_user_id") @db.Uuid
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant         Tenant         @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  loyaltyAccount LoyaltyAccount @relation(fields: [loyaltyAccountId], references: [loyaltyAccountId], onDelete: Cascade)
+
+  @@unique([tenantId, operationKey])
+  @@index([tenantId, loyaltyAccountId, createdAt])
+  @@map("loyalty_ledger_entries")
+}
+
+model LoyaltyReservation {
+  reservationId    String                   @id @default(uuid()) @map("reservation_id") @db.Uuid
+  tenantId         String                   @map("tenant_id") @db.Uuid
+  loyaltyAccountId String                   @map("loyalty_account_id") @db.Uuid
+  orderRef         String                   @map("order_ref")
+  points           BigInt
+  status           LoyaltyReservationStatus @default(reserved)
+  expiresAt        DateTime                 @map("expires_at") @db.Timestamptz(6)
+  createdAt        DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant         Tenant         @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  loyaltyAccount LoyaltyAccount @relation(fields: [loyaltyAccountId], references: [loyaltyAccountId], onDelete: Cascade)
+
+  @@unique([tenantId, orderRef])
+  @@index([tenantId, status])
+  @@map("loyalty_reservations")
+}

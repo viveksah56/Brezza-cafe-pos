@@ -1,0 +1,12 @@
+{
+  "initiative": "BREZZA-DESIGN-QA-001",
+  "updatedAt": "2026-12-08",
+  "status": "completed",
+  "tasks": [
+    { "id": "BRZ-QA-001..003", "title": "Palette integrity, legacy cleanup, contrast (138/138) & toast Brezza alignment", "status": "done" },
+    { "id": "BRZ-QA-004..013", "title": "Typography, spacing, shared components, sidebar key fix & shell review", "status": "done" },
+    { "id": "BRZ-QA-014..021", "title": "Owner, Platform Admin, Manager, Staff, POS, Checkout & KDS live verification", "status": "done" },
+    { "id": "BRZ-QA-022..024", "title": "14-viewport responsive audit (320px overflow fixed), WCAG 2.2 AA axe-core (0 violations) & Nepali typography", "status": "done" },
+    { "id": "BRZ-QA-025..030", "title": "FE/BE regression (Phase 1-7 + 17 Chromium E2E), performance & final qualification", "status": "done" }
+  ]
+}

@@ -1,0 +1,1332 @@
+{
+  "generatedAt": "2026-12-14",
+  "totalRouteFiles": 21,
+  "totalDiscoveredEndpoints": 265,
+  "endpoints": [
+    {
+      "file": "backend/src/modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/events"
+    },
+    {
+      "file": "backend/src/modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/events/:slug"
+    },
+    {
+      "file": "backend/src/modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/orders/:orderSlug/timeline"
+    },
+    {
+      "file": "backend/src/modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/exceptions"
+    },
+    {
+      "file": "backend/src/modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/rules"
+    },
+    {
+      "file": "backend/src/modules/audit/routes/audit.routes.ts",
+      "method": "PUT",
+      "path": "/rules/:slug"
+    },
+    {
+      "file": "backend/src/modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/alerts"
+    },
+    {
+      "file": "backend/src/modules/audit/routes/audit.routes.ts",
+      "method": "PATCH",
+      "path": "/alerts/:slug"
+    },
+    {
+      "file": "backend/src/modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/verify"
+    },
+    {
+      "file": "backend/src/modules/audit/routes/audit.routes.ts",
+      "method": "POST",
+      "path": "/exports"
+    },
+    {
+      "file": "backend/src/modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/register"
+    },
+    {
+      "file": "backend/src/modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/login"
+    },
+    {
+      "file": "backend/src/modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/forgot-password"
+    },
+    {
+      "file": "backend/src/modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/reset-password"
+    },
+    {
+      "file": "backend/src/modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/pin-login"
+    },
+    {
+      "file": "backend/src/modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/refresh"
+    },
+    {
+      "file": "backend/src/modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/logout"
+    },
+    {
+      "file": "backend/src/modules/auth/routes/auth.routes.ts",
+      "method": "GET",
+      "path": "/me"
+    },
+    {
+      "file": "backend/src/modules/cashier/cashier.routes.ts",
+      "method": "GET",
+      "path": "/dashboard"
+    },
+    {
+      "file": "backend/src/modules/cashier/cashier.routes.ts",
+      "method": "GET",
+      "path": "/register"
+    },
+    {
+      "file": "backend/src/modules/cashier/cashier.routes.ts",
+      "method": "GET",
+      "path": "/export/shift.pdf"
+    },
+    {
+      "file": "backend/src/modules/cashier/cashier.routes.ts",
+      "method": "GET",
+      "path": "/export/shift.xlsx"
+    },
+    {
+      "file": "backend/src/modules/customer/routes/customer.routes.ts",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "file": "backend/src/modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/"
+    },
+    {
+      "file": "backend/src/modules/customer/routes/customer.routes.ts",
+      "method": "GET",
+      "path": "/:id"
+    },
+    {
+      "file": "backend/src/modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/:id/consents"
+    },
+    {
+      "file": "backend/src/modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/:id/feedback"
+    },
+    {
+      "file": "backend/src/modules/customer/routes/customer.routes.ts",
+      "method": "PATCH",
+      "path": "/:id/credit-policy"
+    },
+    {
+      "file": "backend/src/modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/:id/credit-charges"
+    },
+    {
+      "file": "backend/src/modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/:id/credit-repayments"
+    },
+    {
+      "file": "backend/src/modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/:id/credit-writeoff"
+    },
+    {
+      "file": "backend/src/modules/device/routes/device.routes.ts",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "file": "backend/src/modules/device/routes/device.routes.ts",
+      "method": "POST",
+      "path": "/register"
+    },
+    {
+      "file": "backend/src/modules/device/routes/device.routes.ts",
+      "method": "DELETE",
+      "path": "/:slug"
+    },
+    {
+      "file": "backend/src/modules/device/routes/device.routes.ts",
+      "method": "POST",
+      "path": "/:slug/push-token"
+    },
+    {
+      "file": "backend/src/modules/expense/routes/expense.routes.ts",
+      "method": "GET",
+      "path": "/categories"
+    },
+    {
+      "file": "backend/src/modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/categories"
+    },
+    {
+      "file": "backend/src/modules/expense/routes/expense.routes.ts",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "file": "backend/src/modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/"
+    },
+    {
+      "file": "backend/src/modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/:slug/approve"
+    },
+    {
+      "file": "backend/src/modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/:slug/reject"
+    },
+    {
+      "file": "backend/src/modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/:slug/pay"
+    },
+    {
+      "file": "backend/src/modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/:slug/reverse"
+    },
+    {
+      "file": "backend/src/modules/finance/routes/finance.routes.ts",
+      "method": "GET",
+      "path": "/overview"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/dashboard/summary"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/opening-stock"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/ingredients"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/ingredients"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "PATCH",
+      "path": "/ingredients/:id"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/recipes"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/recipes"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/recipes/:id/publish"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/balances"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/movements"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/suppliers"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/suppliers"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/purchase-orders"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/purchase-orders"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/purchase-orders/:id/approve"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/purchase-orders/:id/receipts"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/purchase-orders/:id/grn.pdf"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/adjustments"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/adjustments"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/counts"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/counts"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/counts/:id/post"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/transfers"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/transfers"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/transfers/:id/dispatch"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/transfers/:id/receive"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/waste"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/waste"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/alerts"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/alerts/:id/acknowledge"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/inventory"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/inventory/export.xlsx"
+    },
+    {
+      "file": "backend/src/modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/profitability"
+    },
+    {
+      "file": "backend/src/modules/loyalty/routes/loyalty.routes.ts",
+      "method": "GET",
+      "path": "/program"
+    },
+    {
+      "file": "backend/src/modules/loyalty/routes/loyalty.routes.ts",
+      "method": "PATCH",
+      "path": "/program"
+    },
+    {
+      "file": "backend/src/modules/loyalty/routes/loyalty.routes.ts",
+      "method": "POST",
+      "path": "/customers/:id/earn"
+    },
+    {
+      "file": "backend/src/modules/loyalty/routes/loyalty.routes.ts",
+      "method": "POST",
+      "path": "/customers/:id/redeem"
+    },
+    {
+      "file": "backend/src/modules/loyalty/routes/loyalty.routes.ts",
+      "method": "POST",
+      "path": "/customers/:id/reverse"
+    },
+    {
+      "file": "backend/src/modules/loyalty/routes/loyalty.routes.ts",
+      "method": "POST",
+      "path": "/customers/:id/adjust"
+    },
+    {
+      "file": "backend/src/modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/dashboard"
+    },
+    {
+      "file": "backend/src/modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/outlets"
+    },
+    {
+      "file": "backend/src/modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/operations"
+    },
+    {
+      "file": "backend/src/modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/approvals"
+    },
+    {
+      "file": "backend/src/modules/manager/manager.routes.ts",
+      "method": "POST",
+      "path": "/approvals/:type/:id/decision"
+    },
+    {
+      "file": "backend/src/modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/export/operations.pdf"
+    },
+    {
+      "file": "backend/src/modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/export/operations.xlsx"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "GET",
+      "path": "/categories"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/categories"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "PATCH",
+      "path": "/categories/:id"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "GET",
+      "path": "/items"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/items"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "GET",
+      "path": "/items/:id"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "PATCH",
+      "path": "/items/:id"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/items/:id/archive"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/items/:id/variants"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "PUT",
+      "path": "/items/:id/outlet-overrides/:outletId"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "GET",
+      "path": "/modifier-groups"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/modifier-groups"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "PATCH",
+      "path": "/modifier-groups/:id"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/modifier-groups/:id/modifiers"
+    },
+    {
+      "file": "backend/src/modules/menu/routes/menu.routes.ts",
+      "method": "PUT",
+      "path": "/items/:id/modifier-groups"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/shifts/open"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/shifts/:id/cash-movements"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/shifts/:id/summary"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/shifts/:id/close"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/kitchen/orders/:id/tickets"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/kitchen/tickets"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "PATCH",
+      "path": "/kitchen/tickets/:id/status"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/tables/:id/transfer"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/tables/:id/merge"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/orders/:id/receipt"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/receipts/:id/reprint"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/reports/sales"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/reports/payments"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/reports/shifts"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/orders/:id/document"
+    },
+    {
+      "file": "backend/src/modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/reports/export"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/dashboard"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/catalog"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/quote"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/orders"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/orders/:id"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "PATCH",
+      "path": "/orders/:id"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/hold"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/resume"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/confirm"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/cancel"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/void"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:slug/pay"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:slug/refund"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/kds"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "PATCH",
+      "path": "/kds/:slug/status"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/tables"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/tables"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/shift"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/shift/open"
+    },
+    {
+      "file": "backend/src/modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/shift/close"
+    },
+    {
+      "file": "backend/src/modules/outlet/routes/outlet.routes.ts",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "file": "backend/src/modules/outlet/routes/outlet.routes.ts",
+      "method": "GET",
+      "path": "/multi-outlet-summary"
+    },
+    {
+      "file": "backend/src/modules/outlet/routes/outlet.routes.ts",
+      "method": "POST",
+      "path": "/"
+    },
+    {
+      "file": "backend/src/modules/outlet/routes/outlet.routes.ts",
+      "method": "PATCH",
+      "path": "/:slug"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-notifications/:provider/:correlation"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/methods"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/health"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/uat/status"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/operations"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payments/operations/recovery-sweep"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/workspace/summary"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/transactions"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/pending"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/refunds"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payment-configs"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-configs"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-configs/:id/test"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-configs/:id/activate"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "DELETE",
+      "path": "/payment-configs/:id/override"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/bills/split"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/orders/:id/bills"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/bills/:id/payment-intents"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-intents/:id/verify"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-intents/:id/cancel"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/orders/:id/payments"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payments/:id/refunds"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/refunds/:id/approve"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/refunds/:id"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/reconciliation/runs"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/reconciliation/runs"
+    },
+    {
+      "file": "backend/src/modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/reconciliation/items/:id/resolve"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/overview"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/monitoring"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/cafes"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/cafes"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/cafes/:slug"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/cafes/:slug/branches"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/cafes/:slug/resend-invite"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/cafes/:slug/subscription"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/cafes/:slug/payments"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/cafes/:slug/payments"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/plans"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/plans"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/plans/:planId"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/support"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/support"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/support/:slug/session"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/users"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/users"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/users/:slug/status"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/settings"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/settings"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/activity"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/devices"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/devices/:slug"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/devices/:slug/revoke"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/promotions"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/promotions"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/promotions/:id/toggle"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/announcements"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/announcements"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/announcements/:id/publish"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/email-config"
+    },
+    {
+      "file": "backend/src/modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/email-config"
+    },
+    {
+      "file": "backend/src/modules/printing/printing.routes.ts",
+      "method": "GET",
+      "path": "/printing/capabilities"
+    },
+    {
+      "file": "backend/src/modules/printing/printing.routes.ts",
+      "method": "GET",
+      "path": "/printing/jobs"
+    },
+    {
+      "file": "backend/src/modules/printing/printing.routes.ts",
+      "method": "POST",
+      "path": "/printing/jobs/:id/reprint"
+    },
+    {
+      "file": "backend/src/modules/printing/printing.routes.ts",
+      "method": "POST",
+      "path": "/printing/routing/resolve"
+    },
+    {
+      "file": "backend/src/modules/printing/printing.routes.ts",
+      "method": "POST",
+      "path": "/printing/escpos/preview"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/entitlements"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/usage"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/plans"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/change/quote"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/change"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/cancel"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/invoices"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/support-grants"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/support-grants"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/support-grants/:id/revoke"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/plans"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/plans"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "PATCH",
+      "path": "/plans/:id/draft"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/plans/:id/publish"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/plans/:id/clone"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/plans/:id/archive"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/features"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/subscriptions"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/subscriptions/assign"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/tenants/:tenantId/entitlements"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/tenants/:tenantId/overrides"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/tenants/:tenantId/overrides/:overrideId/revoke"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/subscriptions/:id/suspend"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/subscriptions/:id/reactivate"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices/export.xlsx"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices/export.pdf"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices/:id"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices/:id/receipt.pdf"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices/:id/report.xlsx"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/billing/invoices/:id/verify-payment"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/analytics/subscriptions"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/support/grants"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/support/grants"
+    },
+    {
+      "file": "backend/src/modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/support/grants/:id/revoke"
+    },
+    {
+      "file": "backend/src/modules/sync/routes/sync.routes.ts",
+      "method": "POST",
+      "path": "/devices/:id/offline-lease"
+    },
+    {
+      "file": "backend/src/modules/sync/routes/sync.routes.ts",
+      "method": "GET",
+      "path": "/bootstrap"
+    },
+    {
+      "file": "backend/src/modules/sync/routes/sync.routes.ts",
+      "method": "POST",
+      "path": "/push"
+    },
+    {
+      "file": "backend/src/modules/sync/routes/sync.routes.ts",
+      "method": "GET",
+      "path": "/pull"
+    },
+    {
+      "file": "backend/src/modules/sync/routes/sync.routes.ts",
+      "method": "POST",
+      "path": "/heartbeat"
+    },
+    {
+      "file": "backend/src/modules/sync/routes/sync.routes.ts",
+      "method": "GET",
+      "path": "/status"
+    },
+    {
+      "file": "backend/src/modules/sync/routes/sync.routes.ts",
+      "method": "GET",
+      "path": "/conflicts"
+    },
+    {
+      "file": "backend/src/modules/sync/routes/sync.routes.ts",
+      "method": "POST",
+      "path": "/conflicts/:id/resolve"
+    },
+    {
+      "file": "backend/src/modules/tenant/routes/tenant.routes.ts",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "file": "backend/src/modules/tenant/routes/tenant.routes.ts",
+      "method": "PATCH",
+      "path": "/"
+    },
+    {
+      "file": "backend/src/modules/tenant/routes/tenant.routes.ts",
+      "method": "GET",
+      "path": "/staff"
+    },
+    {
+      "file": "backend/src/modules/tenant/routes/tenant.routes.ts",
+      "method": "POST",
+      "path": "/staff"
+    },
+    {
+      "file": "backend/src/modules/tenant/routes/tenant.routes.ts",
+      "method": "POST",
+      "path": "/staff/:slug/reset-pin"
+    },
+    {
+      "file": "backend/src/modules/tenant/routes/tenant.routes.ts",
+      "method": "PATCH",
+      "path": "/staff/:slug/status"
+    },
+    {
+      "file": "backend/src/modules/tenant/routes/tenant.routes.ts",
+      "method": "PATCH",
+      "path": "/staff/:slug/outlet"
+    },
+    {
+      "file": "backend/src/modules/waiter/waiter.routes.ts",
+      "method": "GET",
+      "path": "/dashboard"
+    },
+    {
+      "file": "backend/src/modules/waiter/waiter.routes.ts",
+      "method": "POST",
+      "path": "/tickets/:ticketId/serve"
+    },
+    {
+      "file": "backend/src/modules/waiter/waiter.routes.ts",
+      "method": "POST",
+      "path": "/orders/:orderId/request-bill"
+    }
+  ]
+}

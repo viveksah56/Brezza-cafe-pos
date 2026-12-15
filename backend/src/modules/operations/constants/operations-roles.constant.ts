@@ -1,0 +1,71 @@
+import { Role } from "@/modules/auth/enums/role.enum.js";
+
+export const OPERATIONS_ROLES = {
+  SHIFT_WRITE: [
+    Role.OWNER,
+    Role.ADMIN,
+    Role.MANAGER,
+    Role.BRANCH_MANAGER,
+    Role.CASHIER,
+  ] as const,
+  SHIFT_SUMMARY: [
+    Role.OWNER,
+    Role.ADMIN,
+    Role.MANAGER,
+    Role.BRANCH_MANAGER,
+    Role.CASHIER,
+    Role.ACCOUNTANT,
+  ] as const,
+  KITCHEN_TICKET_CREATE: [
+    Role.OWNER,
+    Role.ADMIN,
+    Role.MANAGER,
+    Role.BRANCH_MANAGER,
+    Role.CASHIER,
+    Role.WAITER,
+  ] as const,
+  KITCHEN_ACCESS: [
+    Role.OWNER,
+    Role.ADMIN,
+    Role.MANAGER,
+    Role.BRANCH_MANAGER,
+    Role.CASHIER,
+    Role.BARISTA,
+  ] as const,
+  TABLE_TRANSFER: [
+    Role.OWNER,
+    Role.ADMIN,
+    Role.MANAGER,
+    Role.BRANCH_MANAGER,
+    Role.CASHIER,
+    Role.WAITER,
+  ] as const,
+  TABLE_MERGE: [
+    Role.OWNER,
+    Role.ADMIN,
+    Role.MANAGER,
+    Role.BRANCH_MANAGER,
+  ] as const,
+  RECEIPT_READ: [
+    Role.OWNER,
+    Role.ADMIN,
+    Role.MANAGER,
+    Role.BRANCH_MANAGER,
+    Role.CASHIER,
+    Role.ACCOUNTANT,
+  ] as const,
+  RECEIPT_REPRINT: [
+    Role.OWNER,
+    Role.ADMIN,
+    Role.MANAGER,
+    Role.BRANCH_MANAGER,
+    Role.CASHIER,
+  ] as const,
+  REPORTS_READ: [
+    Role.OWNER,
+    Role.ADMIN,
+    Role.MANAGER,
+    Role.BRANCH_MANAGER,
+    Role.ACCOUNTANT,
+  ] as const,
+} as const;

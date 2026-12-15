@@ -1,0 +1,30 @@
+{
+  "appTitle": "Brezza — Café POS",
+  "nav": {
+    "dashboard": "Dashboard",
+    "pos": "POS Terminal",
+    "customers": "Customers & Udharo",
+    "multiOutlet": "Multi-Outlet",
+    "audit": "Audit & Security"
+  },
+  "pos": {
+    "newOrder": "New Order",
+    "totalSales": "Total Sales",
+    "cashPayment": "Cash Payment",
+    "pendingPayment": "Pending Payment",
+    "provisionalReceipt": "Provisional Offline Receipt",
+    "offlineCashOnly": "Offline (Cash Only)"
+  },
+  "sync": {
+    "online": "Online",
+    "offline": "Internet unavailable",
+    "completed": "Synchronization completed",
+    "syncNow": "Sync Now"
+  },
+  "crm": {
+    "customer": "Customer",
+    "creditBalance": "Credit Balance (Udharo)",
+    "loyaltyPoints": "Loyalty Points",
+    "recordSettlement": "Record Udharo Settlement"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "initiative": "REMAINING-TASK-AUDIT-001",
+  "remainingTasks": [
+    {
+      "taskId": "OWNER-032",
+      "module": "Performance",
+      "requirement": "Execute k6 load & concurrency suite (tests/load/) against containerized stack",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "effort": "S",
+      "note": "Scripts authored in tests/load/; runtime execution requires docker and k6 installed on host"
+    },
+    {
+      "taskId": "INFRA-003",
+      "module": "Observability",
+      "requirement": "Sentry DSN, PII scrubbing & Sentry MCP configuration",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "effort": "S",
+      "note": "sentry-instrument skill installed; SDK/DSN intentionally deferred until staging/production DSN is provided"
+    }
+  ]
+}

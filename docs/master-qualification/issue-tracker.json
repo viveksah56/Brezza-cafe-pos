@@ -1,0 +1,33 @@
+{
+  "auditDate": "2026-12-14",
+  "openInternalP0": 0,
+  "openInternalP1": 0,
+  "openInternalP2": 0,
+  "openExternalBlockers": 8,
+  "closedDuringExecution": [
+    {
+      "id": "BUG-PIN-001",
+      "priority": "P1",
+      "status": "CLOSED",
+      "title": "generateSlug() used base64url (which randomly emitted '_' and '--'), causing 422 VALIDATION_ERROR on POST /api/v1/auth/pin-login. Fixed generateSlug() to hex tokens and widened pinLoginSchema slugSchema for legacy underscore slugs; verified with 1,000-sample unit test (slug.test.ts)."
+    },
+    {
+      "id": "INC-011",
+      "priority": "P2",
+      "status": "CLOSED",
+      "title": "Replaced next-themes SSR <script> injection with native React 19 ThemeProvider aliased in frontend/vite.config.ts (zero React 19 console warnings)."
+    },
+    {
+      "id": "A11Y-TOAST-001",
+      "priority": "P2",
+      "status": "CLOSED",
+      "title": "Raised --toast-muted opacity from 0.75 to 0.86 in frontend/src/index.css, fixing 4.48:1 -> >5.6:1 WCAG AA contrast on error toasts (notifications-toast.spec.ts 0 Axe violations)."
+    },
+    {
+      "id": "CO-LABEL-001",
+      "priority": "P2",
+      "status": "CLOSED",
+      "title": "Restored 'Settle NPR ...' label on CheckoutPaymentDialog primary button and updated E2E selectors in fe-integration.spec.ts and deep-dialogs-and-negative.spec.ts."
+    }
+  ]
+}

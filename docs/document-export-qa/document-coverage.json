@@ -1,0 +1,15 @@
+{
+  "qaId": "BREZZA-DOCUMENT-QA-001",
+  "pdfTemplatesVerified": 2,
+  "excelTemplatesVerified": 2,
+  "samplesGenerated": [
+    "docs/document-export-qa/samples/subscriptions/subscription-invoice-A4.pdf",
+    "docs/document-export-qa/samples/subscriptions/subscription-invoice-A5.pdf",
+    "docs/document-export-qa/samples/subscriptions/subscription-invoice-80mm.pdf",
+    "docs/document-export-qa/samples/subscriptions/subscription-invoice-58mm.pdf",
+    "docs/document-export-qa/samples/subscriptions/subscription-register-120.pdf",
+    "docs/document-export-qa/samples/subscriptions/subscription-invoice.xlsx",
+    "docs/document-export-qa/samples/subscriptions/subscription-register-1000.xlsx"
+  ],
+  "externalBlockers": ["EXT-001", "EXT-002"]
+}

@@ -1,0 +1,320 @@
+{
+  "executedAt": "2026-12-14T18:41:01.105Z",
+  "viewportChecks": [
+    {
+      "route": "/owner",
+      "viewport": "320x568",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "360x800",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "390x844",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "430x932",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "640x960",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "768x1024",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "820x1180",
+      "scrollWidth": 820,
+      "innerWidth": 820,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "1024x768",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "1280x720",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "1366x768",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "1440x900",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "1536x864",
+      "scrollWidth": 1536,
+      "innerWidth": 1536,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "1920x1080",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflowPx": 0,
+      "pass": true
+    },
+    {
+      "route": "/owner",
+      "viewport": "2560x1440",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "overflowPx": 0,
+      "pass": true
+    }
+  ],
+  "sheetChecks": [
+    {
+      "viewport": "desktop-1440",
+      "expectedWidth": 720,
+      "actualWidth": 720,
+      "pass": true
+    },
+    {
+      "viewport": "tablet-768",
+      "expectedWidth": 576,
+      "actualWidth": 576,
+      "pass": true
+    },
+    {
+      "viewport": "mobile-390",
+      "expectedWidth": 390,
+      "actualWidth": 390,
+      "pass": true
+    }
+  ],
+  "a11yChecks": [
+    {
+      "route": "/owner",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/owner",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/pos/terminal",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/pos/terminal",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/pos/tables",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/pos/tables",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/kds",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/kds",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/orders",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/orders",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/menu",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/menu",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/inventory/stock",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/inventory/stock",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/customers",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/customers",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/finance",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/finance",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/payments",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/payments",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/settings/payments",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/settings/payments",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/multi-outlet",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/multi-outlet",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/manager/operations",
+      "theme": "light",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/manager/operations",
+      "theme": "dark",
+      "violationCount": 0,
+      "violations": []
+    }
+  ],
+  "textResize200Check": {
+    "route": "/owner",
+    "overflowPx": 0,
+    "pass": true
+  },
+  "screenshots": [
+    "after/landing-desktop-light.png",
+    "after/owner-desktop-light.png",
+    "after/owner-desktop-dark.png",
+    "after/pos-terminal-desktop-light.png",
+    "after/pos-terminal-desktop-dark.png",
+    "after/pos-tables-desktop-light.png",
+    "after/pos-tables-desktop-dark.png",
+    "after/kds-desktop-light.png",
+    "after/kds-desktop-dark.png",
+    "after/payments-desktop-light.png",
+    "after/payments-desktop-dark.png",
+    "after/settings-payments-desktop-light.png",
+    "after/settings-payments-desktop-dark.png",
+    "after/manager-operations-desktop-light.png",
+    "after/manager-operations-desktop-dark.png",
+    "after/pos-terminal-mobile-light.png",
+    "after/payments-mobile-light.png"
+  ],
+  "pageErrors": []
+}

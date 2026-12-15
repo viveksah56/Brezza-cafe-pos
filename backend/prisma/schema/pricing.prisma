@@ -1,0 +1,47 @@
+enum TaxMode {
+  exclusive
+  inclusive
+}
+
+model OutletPricingConfig {
+  configId             String   @id @default(uuid()) @map("config_id") @db.Uuid
+  tenantId             String   @map("tenant_id") @db.Uuid
+  outletId             String   @unique @map("outlet_id") @db.Uuid
+  taxMode              TaxMode  @default(exclusive) @map("tax_mode")
+  vatBp                Int      @default(1300) @map("vat_bp")
+  serviceChargeBp      Int      @default(0) @map("service_charge_bp")
+  serviceChargeTaxable Boolean  @default(true) @map("service_charge_taxable")
+  roundingUnitPaisa    Int      @default(1) @map("rounding_unit_paisa")
+  effectiveVersion     BigInt   @default(1) @map("effective_version")
+  updatedById          String?  @map("updated_by_id") @db.Uuid
+  effectiveAt          DateTime @default(now()) @map("effective_at") @db.Timestamptz(6)
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet Outlet @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+
+  @@unique([tenantId, outletId])
+  @@map("outlet_pricing_configs")
+}
+
+model PriceQuote {
+  quoteId            String    @id @default(uuid()) @map("quote_id") @db.Uuid
+  tenantId           String    @map("tenant_id") @db.Uuid
+  outletId           String    @map("outlet_id") @db.Uuid
+  actorId            String    @map("actor_id") @db.Uuid
+  deviceId           String?   @map("device_id") @db.Uuid
+  requestHash        String    @map("request_hash")
+  catalogVersionHash String    @map("catalog_version_hash")
+  pricingSnapshot    Json      @map("pricing_snapshot")
+  totalPaisa         BigInt    @map("total_paisa")
+  expiresAt          DateTime  @map("expires_at") @db.Timestamptz(6)
+  consumedAt         DateTime? @map("consumed_at") @db.Timestamptz(6)
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet Outlet @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+
+  @@index([tenantId, outletId, expiresAt])
+  @@map("price_quotes")
+}

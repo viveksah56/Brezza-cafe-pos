@@ -1,0 +1,37 @@
+{
+  "workstream": "BREZZA-PILOT-001",
+  "generatedAt": "2026-12-14T04:22:00+05:45",
+  "actualParticipants": 0,
+  "liveOperatingDays": 0,
+  "liveTransactions": 0,
+  "decisions": {
+    "syntheticDryRun": "GO",
+    "pilotEntry": "NO_GO",
+    "pilotExitAndExpansion": "NOT_VERIFIED"
+  },
+  "workflows": [
+    { "id": "PILOT-WF-01", "name": "Merchant onboarding and opening balances", "syntheticStatus": "verified", "livePilotStatus": "blocked_external" },
+    { "id": "PILOT-WF-02", "name": "Staff training and authorization", "syntheticStatus": "guide_ready", "livePilotStatus": "blocked_external" },
+    { "id": "PILOT-WF-03", "name": "Register opening and first sale", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-04", "name": "Dine-in order, kitchen preparation and service", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-05", "name": "Cash and verified digital checkout", "syntheticStatus": "verified_cash_only", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-06", "name": "Split payments", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-07", "name": "Authorized refund and approval", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-08", "name": "Offline operation and safe recovery", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-09", "name": "Recipe consumption and purchasing", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-10", "name": "Wastage and stock reconciliation", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-11", "name": "Loyalty and Udharo", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-12", "name": "Daily closing and cash variance", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-13", "name": "Digital settlement reconciliation", "syntheticStatus": "verified_policy_only", "livePilotStatus": "blocked_external" },
+    { "id": "PILOT-WF-14", "name": "Owner reports and export", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-15", "name": "Incident recovery and regression", "syntheticStatus": "verified", "livePilotStatus": "not_verified" },
+    { "id": "PILOT-WF-16", "name": "Merchant acceptance", "syntheticStatus": "not_applicable", "livePilotStatus": "blocked_external" }
+  ],
+  "externalBlockers": [
+    "Hosted production server, DNS, HTTPS/TLS, and target-environment restore drill",
+    "Physical hardware qualification (58mm/80mm thermal printer, cash drawer, POS tablet)",
+    "Enrolled pilot café merchant agreement, owner consent, and staff practical training",
+    "Applicable Nepal legal/IRD billing confirmation",
+    "Live digital payment gateway credentials (deferred from cash-only Stage 1 pilot)"
+  ]
+}

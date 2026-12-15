@@ -1,0 +1,613 @@
+{
+  "source": "frontend/src/index.css",
+  "generatedAt": "2026-12-07T04:21:04.137Z",
+  "light": {
+    "--background": {
+      "value": "oklch(1.0000000 0.0000000 0.00000)",
+      "hex": "#FFFFFF"
+    },
+    "--foreground": {
+      "value": "oklch(0.2164790 0.0049825 248.05832)",
+      "hex": "#181A1C"
+    },
+    "--card": {
+      "value": "var(--background)",
+      "hex": "#FFFFFF"
+    },
+    "--card-foreground": {
+      "value": "var(--foreground)",
+      "hex": "#181A1C"
+    },
+    "--popover": {
+      "value": "var(--background)",
+      "hex": "#FFFFFF"
+    },
+    "--popover-foreground": {
+      "value": "var(--foreground)",
+      "hex": "#181A1C"
+    },
+    "--primary": {
+      "value": "oklch(0.5560000 0.2080000 31.80000)",
+      "hex": "#D63614"
+    },
+    "--primary-foreground": {
+      "value": "oklch(1.0000000 0.0000000 0.00000)",
+      "hex": "#FFFFFF"
+    },
+    "--primary-soft": {
+      "value": "oklch(0.9614818 0.0192869 33.36480)",
+      "hex": "#FFEEEA"
+    },
+    "--primary-soft-foreground": {
+      "value": "var(--primary-ink)",
+      "hex": "#9E2B13"
+    },
+    "--primary-ink": {
+      "value": "oklch(0.4665778 0.1549912 33.29521)",
+      "hex": "#9E2B13"
+    },
+    "--secondary": {
+      "value": "oklch(0.6035729 0.1399262 247.88161)",
+      "hex": "#2C86D0"
+    },
+    "--secondary-hover": {
+      "value": "oklch(0.6634385 0.1330517 247.31880)",
+      "hex": "#4699E0"
+    },
+    "--secondary-foreground": {
+      "value": "oklch(0.1776378 0.0000000 0.00000)",
+      "hex": "#111111"
+    },
+    "--tertiary": {
+      "value": "oklch(0.6718352 0.1234799 178.17173)",
+      "hex": "#00AE96"
+    },
+    "--tertiary-foreground": {
+      "value": "oklch(0.1776378 0.0000000 0.00000)",
+      "hex": "#111111"
+    },
+    "--muted": {
+      "value": "oklch(0.9691955 0.0034258 247.85826)",
+      "hex": "#F3F5F7"
+    },
+    "--muted-foreground": {
+      "value": "oklch(0.4489392 0.0104994 264.46257)",
+      "hex": "#52555B"
+    },
+    "--accent": {
+      "value": "var(--primary-soft)",
+      "hex": "#FFEEEA"
+    },
+    "--accent-foreground": {
+      "value": "var(--primary-soft-foreground)",
+      "hex": "#9E2B13"
+    },
+    "--inverse": {
+      "value": "oklch(0.2337398 0.0048882 248.03719)",
+      "hex": "#1C1E20"
+    },
+    "--inverse-foreground": {
+      "value": "var(--background)",
+      "hex": "#FFFFFF"
+    },
+    "--border": {
+      "value": "oklch(0.9181910 0.0046037 258.32544)",
+      "hex": "#E2E4E7"
+    },
+    "--input": {
+      "value": "oklch(0.6258328 0.0082770 260.73067)",
+      "hex": "#85888D"
+    },
+    "--ring": {
+      "value": "var(--foreground)",
+      "hex": "#181A1C"
+    },
+    "--destructive-ink": {
+      "value": "var(--destructive-soft-foreground)",
+      "hex": "#A32128"
+    },
+    "--success": {
+      "value": "oklch(0.6020393 0.1597158 150.00682)",
+      "hex": "#159A49"
+    },
+    "--success-foreground": {
+      "value": "oklch(0.1776378 0.0000000 0.00000)",
+      "hex": "#111111"
+    },
+    "--success-soft": {
+      "value": "oklch(0.9625159 0.0197737 159.75526)",
+      "hex": "#E8F7EE"
+    },
+    "--success-soft-foreground": {
+      "value": "oklch(0.4470670 0.1088416 152.40350)",
+      "hex": "#116535"
+    },
+    "--warning": {
+      "value": "oklch(0.6551764 0.1437322 68.05018)",
+      "hex": "#C97D00"
+    },
+    "--warning-foreground": {
+      "value": "oklch(0.1776378 0.0000000 0.00000)",
+      "hex": "#111111"
+    },
+    "--warning-soft": {
+      "value": "oklch(0.9724184 0.0295747 85.56390)",
+      "hex": "#FFF5E0"
+    },
+    "--warning-soft-foreground": {
+      "value": "oklch(0.4374464 0.0971825 66.28395)",
+      "hex": "#754500"
+    },
+    "--destructive": {
+      "value": "oklch(0.5685807 0.1996300 25.01307)",
+      "hex": "#D32F34"
+    },
+    "--destructive-foreground": {
+      "value": "oklch(1.0000000 0.0000000 0.00000)",
+      "hex": "#FFFFFF"
+    },
+    "--destructive-soft": {
+      "value": "oklch(0.9565624 0.0184871 17.48087)",
+      "hex": "#FDECEC"
+    },
+    "--destructive-soft-foreground": {
+      "value": "oklch(0.4687758 0.1653035 24.01319)",
+      "hex": "#A32128"
+    },
+    "--primary-hover": {
+      "value": "oklch(0.5150000 0.2050000 31.20000)",
+      "hex": "#C42E0F"
+    },
+    "--primary-active": {
+      "value": "oklch(0.4750000 0.1980000 30.80000)",
+      "hex": "#B0270B"
+    },
+    "--secondary-ink": {
+      "value": "oklch(0.4821297 0.1229982 246.83566)",
+      "hex": "#08629F"
+    },
+    "--secondary-soft": {
+      "value": "oklch(0.9622784 0.0161252 245.08384)",
+      "hex": "#EAF4FD"
+    },
+    "--tertiary-ink": {
+      "value": "oklch(0.4762548 0.0859926 180.72785)",
+      "hex": "#006C5F"
+    },
+    "--tertiary-soft": {
+      "value": "oklch(0.9630528 0.0219780 179.20255)",
+      "hex": "#E4F8F3"
+    },
+    "--destructive-hover": {
+      "value": "oklch(0.5202910 0.1870323 25.05771)",
+      "hex": "#BD252B"
+    },
+    "--chart-teal": {
+      "value": "oklch(0.5517530 0.1015521 177.98347)",
+      "hex": "#008572"
+    },
+    "--success-ink": {
+      "value": "var(--success-soft-foreground)",
+      "hex": "#A0EBBA"
+    },
+    "--warning-ink": {
+      "value": "var(--warning-soft-foreground)",
+      "hex": "#FFD893"
+    },
+    "--secondary-soft-foreground": {
+      "value": "var(--secondary-ink)",
+      "hex": "#9BD0FA"
+    },
+    "--tertiary-soft-foreground": {
+      "value": "var(--tertiary-ink)",
+      "hex": "#83E6D5"
+    },
+    "--border-strong": {
+      "value": "var(--input)",
+      "hex": "#7D858D"
+    },
+    "--chart-1": {
+      "value": "var(--primary)",
+      "hex": "#FF795D"
+    },
+    "--chart-2": {
+      "value": "var(--secondary)",
+      "hex": "#72B9F1"
+    },
+    "--chart-3": {
+      "value": "var(--chart-teal)",
+      "hex": "#49CFB9"
+    },
+    "--chart-4": {
+      "value": "var(--warning)",
+      "hex": "#F1B760"
+    },
+    "--chart-5": {
+      "value": "var(--muted-foreground)",
+      "hex": "#AEB4BA"
+    },
+    "--sidebar": {
+      "value": "var(--card)",
+      "hex": "#1C1F22"
+    },
+    "--sidebar-foreground": {
+      "value": "var(--card-foreground)",
+      "hex": "#F5F4F2"
+    },
+    "--sidebar-primary": {
+      "value": "var(--primary)",
+      "hex": "#FF795D"
+    },
+    "--sidebar-primary-foreground": {
+      "value": "var(--primary-foreground)",
+      "hex": "#111111"
+    },
+    "--sidebar-accent": {
+      "value": "var(--accent)",
+      "hex": "#48271F"
+    },
+    "--sidebar-accent-foreground": {
+      "value": "var(--accent-foreground)",
+      "hex": "#FF9A84"
+    },
+    "--sidebar-border": {
+      "value": "var(--border)",
+      "hex": "#363B40"
+    },
+    "--sidebar-ring": {
+      "value": "var(--ring)",
+      "hex": "#F5F4F2"
+    },
+    "--radius": {
+      "value": "0.75rem",
+      "hex": null
+    },
+    "--breeze-font": {
+      "value": "\"Figtree Variable\", \"Noto Sans Devanagari Variable\", ui-sans-serif, system-ui, sans-serif",
+      "hex": null
+    },
+    "--breeze-display-size": {
+      "value": "1.75rem",
+      "hex": null
+    },
+    "--breeze-display-leading": {
+      "value": "2.125rem",
+      "hex": null
+    },
+    "--breeze-display-tracking": {
+      "value": "-0.03125rem",
+      "hex": null
+    },
+    "--breeze-page-gutter": {
+      "value": "1rem",
+      "hex": null
+    },
+    "--breeze-content-max": {
+      "value": "90rem",
+      "hex": null
+    },
+    "--breeze-tab-height": {
+      "value": "4rem",
+      "hex": null
+    },
+    "--breeze-state-duration": {
+      "value": "120ms",
+      "hex": null
+    },
+    "--breeze-enter-duration": {
+      "value": "220ms",
+      "hex": null
+    },
+    "--breeze-exit-duration": {
+      "value": "150ms",
+      "hex": null
+    }
+  },
+  "dark": {
+    "--background": {
+      "value": "oklch(0.1988686 0.0050889 248.08407)",
+      "hex": "#141618"
+    },
+    "--foreground": {
+      "value": "oklch(0.9673609 0.0028687 84.55901)",
+      "hex": "#F5F4F2"
+    },
+    "--card": {
+      "value": "oklch(0.2374236 0.0073007 248.13547)",
+      "hex": "#1C1F22"
+    },
+    "--card-foreground": {
+      "value": "var(--foreground)",
+      "hex": "#F5F4F2"
+    },
+    "--popover": {
+      "value": "oklch(0.2744726 0.0093858 248.16966)",
+      "hex": "#24282C"
+    },
+    "--popover-foreground": {
+      "value": "var(--foreground)",
+      "hex": "#F5F4F2"
+    },
+    "--primary": {
+      "value": "oklch(0.7281629 0.1693990 33.27614)",
+      "hex": "#FF795D"
+    },
+    "--primary-foreground": {
+      "value": "oklch(0.1776378 0.0000000 0.00000)",
+      "hex": "#111111"
+    },
+    "--primary-soft": {
+      "value": "oklch(0.3136969 0.0520907 34.49222)",
+      "hex": "#48271F"
+    },
+    "--primary-soft-foreground": {
+      "value": "var(--primary-ink)",
+      "hex": "#FF9A84"
+    },
+    "--primary-ink": {
+      "value": "oklch(0.7855857 0.1258818 33.11973)",
+      "hex": "#FF9A84"
+    },
+    "--secondary": {
+      "value": "oklch(0.7609056 0.1080731 243.67921)",
+      "hex": "#72B9F1"
+    },
+    "--secondary-hover": {
+      "value": "oklch(0.8076069 0.0911600 241.39033)",
+      "hex": "#8AC8F6"
+    },
+    "--secondary-foreground": {
+      "value": "oklch(0.1776378 0.0000000 0.00000)",
+      "hex": "#111111"
+    },
+    "--tertiary": {
+      "value": "oklch(0.7762429 0.1197632 179.98601)",
+      "hex": "#49CFB9"
+    },
+    "--tertiary-foreground": {
+      "value": "oklch(0.1776378 0.0000000 0.00000)",
+      "hex": "#111111"
+    },
+    "--muted": {
+      "value": "oklch(0.2744726 0.0093858 248.16966)",
+      "hex": "#24282C"
+    },
+    "--muted-foreground": {
+      "value": "oklch(0.7669913 0.0108971 247.96920)",
+      "hex": "#AEB4BA"
+    },
+    "--accent": {
+      "value": "var(--primary-soft)",
+      "hex": "#48271F"
+    },
+    "--accent-foreground": {
+      "value": "var(--primary-soft-foreground)",
+      "hex": "#FF9A84"
+    },
+    "--inverse": {
+      "value": "var(--foreground)",
+      "hex": "#F5F4F2"
+    },
+    "--inverse-foreground": {
+      "value": "oklch(0.2164790 0.0049825 248.05832)",
+      "hex": "#181A1C"
+    },
+    "--border": {
+      "value": "oklch(0.3495051 0.0110462 248.14397)",
+      "hex": "#363B40"
+    },
+    "--input": {
+      "value": "oklch(0.6127014 0.0153645 248.07895)",
+      "hex": "#7D858D"
+    },
+    "--ring": {
+      "value": "var(--foreground)",
+      "hex": "#F5F4F2"
+    },
+    "--destructive-ink": {
+      "value": "var(--destructive-soft-foreground)",
+      "hex": "#FFAAAE"
+    },
+    "--success": {
+      "value": "oklch(0.7599588 0.1492476 153.27539)",
+      "hex": "#58CC83"
+    },
+    "--success-foreground": {
+      "value": "oklch(0.1776378 0.0000000 0.00000)",
+      "hex": "#111111"
+    },
+    "--success-soft": {
+      "value": "oklch(0.3028832 0.0410782 161.66463)",
+      "hex": "#1A3528"
+    },
+    "--success-soft-foreground": {
+      "value": "oklch(0.8778661 0.1008820 155.13390)",
+      "hex": "#A0EBBA"
+    },
+    "--warning": {
+      "value": "oklch(0.8157362 0.1239779 75.57775)",
+      "hex": "#F1B760"
+    },
+    "--warning-foreground": {
+      "value": "oklch(0.1776378 0.0000000 0.00000)",
+      "hex": "#111111"
+    },
+    "--warning-soft": {
+      "value": "oklch(0.3048246 0.0401804 74.62819)",
+      "hex": "#3B2C17"
+    },
+    "--warning-soft-foreground": {
+      "value": "oklch(0.9000644 0.0969111 81.24133)",
+      "hex": "#FFD893"
+    },
+    "--destructive": {
+      "value": "oklch(0.7259626 0.1698203 20.52969)",
+      "hex": "#FF7478"
+    },
+    "--destructive-foreground": {
+      "value": "oklch(0.2192966 0.0364089 14.69468)",
+      "hex": "#291315"
+    },
+    "--destructive-soft": {
+      "value": "oklch(0.2871398 0.0403459 9.92422)",
+      "hex": "#3C2226"
+    },
+    "--destructive-soft-foreground": {
+      "value": "oklch(0.8217509 0.1004346 16.40206)",
+      "hex": "#FFAAAE"
+    },
+    "--primary-hover": {
+      "value": "oklch(0.7582957 0.1459496 33.27370)",
+      "hex": "#FF8B72"
+    },
+    "--primary-active": {
+      "value": "oklch(0.7084091 0.1855865 33.25284)",
+      "hex": "#FF6C4E"
+    },
+    "--secondary-ink": {
+      "value": "oklch(0.8356364 0.0808033 242.77657)",
+      "hex": "#9BD0FA"
+    },
+    "--secondary-soft": {
+      "value": "oklch(0.3170102 0.0512399 248.76282)",
+      "hex": "#1C344B"
+    },
+    "--tertiary-ink": {
+      "value": "oklch(0.8594477 0.0970764 181.58590)",
+      "hex": "#83E6D5"
+    },
+    "--tertiary-soft": {
+      "value": "oklch(0.3233409 0.0437421 181.28983)",
+      "hex": "#163B35"
+    },
+    "--destructive-hover": {
+      "value": "oklch(0.7763483 0.1315174 18.80136)",
+      "hex": "#FF9295"
+    },
+    "--chart-teal": {
+      "value": "oklch(0.7762429 0.1197632 179.98601)",
+      "hex": "#49CFB9"
+    },
+    "--success-ink": {
+      "value": "var(--success-soft-foreground)",
+      "hex": "#A0EBBA"
+    },
+    "--warning-ink": {
+      "value": "var(--warning-soft-foreground)",
+      "hex": "#FFD893"
+    },
+    "--secondary-soft-foreground": {
+      "value": "var(--secondary-ink)",
+      "hex": "#9BD0FA"
+    },
+    "--tertiary-soft-foreground": {
+      "value": "var(--tertiary-ink)",
+      "hex": "#83E6D5"
+    },
+    "--border-strong": {
+      "value": "var(--input)",
+      "hex": "#7D858D"
+    },
+    "--chart-1": {
+      "value": "var(--primary)",
+      "hex": "#FF795D"
+    },
+    "--chart-2": {
+      "value": "var(--secondary)",
+      "hex": "#72B9F1"
+    },
+    "--chart-3": {
+      "value": "var(--chart-teal)",
+      "hex": "#49CFB9"
+    },
+    "--chart-4": {
+      "value": "var(--warning)",
+      "hex": "#F1B760"
+    },
+    "--chart-5": {
+      "value": "var(--muted-foreground)",
+      "hex": "#AEB4BA"
+    },
+    "--sidebar": {
+      "value": "var(--card)",
+      "hex": "#1C1F22"
+    },
+    "--sidebar-foreground": {
+      "value": "var(--card-foreground)",
+      "hex": "#F5F4F2"
+    },
+    "--sidebar-primary": {
+      "value": "var(--primary)",
+      "hex": "#FF795D"
+    },
+    "--sidebar-primary-foreground": {
+      "value": "var(--primary-foreground)",
+      "hex": "#111111"
+    },
+    "--sidebar-accent": {
+      "value": "var(--accent)",
+      "hex": "#48271F"
+    },
+    "--sidebar-accent-foreground": {
+      "value": "var(--accent-foreground)",
+      "hex": "#FF9A84"
+    },
+    "--sidebar-border": {
+      "value": "var(--border)",
+      "hex": "#363B40"
+    },
+    "--sidebar-ring": {
+      "value": "var(--ring)",
+      "hex": "#F5F4F2"
+    },
+    "--radius": {
+      "value": "0.75rem",
+      "hex": null
+    },
+    "--breeze-font": {
+      "value": "\"Figtree Variable\", \"Noto Sans Devanagari Variable\", ui-sans-serif, system-ui, sans-serif",
+      "hex": null
+    },
+    "--breeze-display-size": {
+      "value": "1.75rem",
+      "hex": null
+    },
+    "--breeze-display-leading": {
+      "value": "2.125rem",
+      "hex": null
+    },
+    "--breeze-display-tracking": {
+      "value": "-0.03125rem",
+      "hex": null
+    },
+    "--breeze-page-gutter": {
+      "value": "1rem",
+      "hex": null
+    },
+    "--breeze-content-max": {
+      "value": "90rem",
+      "hex": null
+    },
+    "--breeze-tab-height": {
+      "value": "4rem",
+      "hex": null
+    },
+    "--breeze-state-duration": {
+      "value": "120ms",
+      "hex": null
+    },
+    "--breeze-enter-duration": {
+      "value": "220ms",
+      "hex": null
+    },
+    "--breeze-exit-duration": {
+      "value": "150ms",
+      "hex": null
+    }
+  },
+  "contrastSummary": {
+    "totalChecked": 80,
+    "passed": 80,
+    "failed": 0
+  }
+}

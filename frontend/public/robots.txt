@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /home
+Allow: /features
+Allow: /pricing
+Allow: /demo
+Allow: /book-demo
+Allow: /help
+Allow: /about
+Allow: /contact
+Allow: /status
+Allow: /privacy
+Allow: /terms
+
+Disallow: /admin
+Disallow: /owner
+Disallow: /manager
+Disallow: /cashier
+Disallow: /waiter
+Disallow: /pos
+Disallow: /accountant
+Disallow: /finance
+Disallow: /inventory
+Disallow: /multi-outlet
+Disallow: /hq
+Disallow: /staff
+Disallow: /audit
+Disallow: /setup
+Disallow: /api/
+
+Sitemap: /sitemap.xml

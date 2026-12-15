@@ -1,0 +1,8 @@
+# OWNER-MASTER-001 — Executive Summary (`00-executive-summary.md`)
+
+## Scope & Implementation
+- **Owner Sidebar Navigation (`OWNER-002`):** Restructured in `frontend/src/app/config/navigation.ts` into `Overview`, `Café Operations`, `Products & Inventory`, `Customers & Finance` (including `Expenses` `/expenses` and `Financial Overview` `/finance`), and `Administration`.
+- **Owner Dashboard & Analytics (`OWNER-003`, `OWNER-004`):** Fixed Top Items aggregation from authoritative Phase 2 `orderItems`, added Asia/Kathmandu `dateRange` & `outletSlug` filtering, `recentOrders`, `lowStockCount`, and `outstandingUdharoNpr`.
+- **Expenses Ledger & Approvals (`OWNER-018`):** Added `ExpenseCategory` and `Expense` Prisma models (`20261207120540_phase8_expenses` with `FORCE ROW LEVEL SECURITY`), `backend/src/modules/expense/`, and `/expenses` (`ExpensesPage` with `DataTable`, `TableActionButton`, category management, draft -> approve/reject -> pay -> reverse lifecycle, and audit logging).
+- **Financial Overview / P&L (`OWNER-019`):** Added `backend/src/modules/finance/` (`GET /api/v1/finance/overview`) and `/finance` (`FinanceOverviewPage` computing integer-paisa Net Sales ex-tax, COGS when recorded, Gross Profit, Operating Expenses, Estimated Operating Profit, Cash/Digital/Udharo collections, and expense category breakdown).
+- **Remaining / External / Deferred:** `OWNER-032` (`k6` load testing unavailable locally); live payment gateways, physical 58mm/80mm thermal printers, hosted DNS/TLS, staging DB restore, and legal/pilot sign-off remain `EXTERNAL_BLOCKER`; Flutter mobile apps & IRD/CBMS remain `DEFERRED`.

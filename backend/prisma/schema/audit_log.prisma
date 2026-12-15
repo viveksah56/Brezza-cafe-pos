@@ -1,0 +1,40 @@
+enum AuditSeverity {
+  info
+  notice
+  warning
+  critical
+}
+
+model AuditLog {
+  auditId         BigInt        @id @default(autoincrement())
+  slug            String        @unique
+  tenantId        String        @map("tenant_id") @db.Uuid
+  outletId        String?       @map("outlet_id") @db.Uuid
+  userId          String?       @map("user_id") @db.Uuid
+  role            UserRole?
+  deviceId        String?       @map("device_id") @db.Uuid
+  appVersion      String?       @map("app_version")
+  action          String
+  entity          String
+  entityId        String?       @map("entity_id") @db.Uuid
+  entitySlug      String?       @map("entity_slug")
+  before          Json?
+  after           Json?
+  reason          String?
+  approvedBy      String?       @map("approved_by") @db.Uuid
+  severity        AuditSeverity @default(info)
+  hash            String?
+  prevHash        String?       @map("prev_hash")
+  deviceCreatedAt DateTime?     @map("device_created_at") @db.Timestamptz(6)
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor    User?        @relation("AuditActor", fields: [userId], references: [userId], onDelete: SetNull)
+  approver User?        @relation("AuditApprover", fields: [approvedBy], references: [userId], onDelete: SetNull)
+  alerts   AuditAlert[]
+
+  @@index([tenantId, createdAt])
+  @@index([tenantId, entity, entityId])
+  @@index([tenantId, entity, entitySlug])
+  @@index([tenantId, action])
+  @@map("audit_logs")
+}

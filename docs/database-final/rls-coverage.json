@@ -1,0 +1,515 @@
+{
+  "auditId": "BREZZA-DATABASE-FINAL-001",
+  "executedAt": "2026-12-14T18:00:23.524Z",
+  "totalTables": 99,
+  "forceRlsCount": 89,
+  "nonRlsPlatformSystemTables": [
+    "_prisma_migrations",
+    "feature_definitions",
+    "plan_features",
+    "plan_versions",
+    "plans",
+    "platform_plans",
+    "platform_settings",
+    "rate_limit_buckets",
+    "support_cases",
+    "tenants"
+  ],
+  "tables": [
+    {
+      "table_name": "_prisma_migrations",
+      "rls_enabled": false,
+      "rls_forced": false
+    },
+    {
+      "table_name": "audit_alerts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "audit_logs",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "audit_rules",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "audit_seals",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "bill_line_allocations",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "bills",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "cafe_orders",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "cafe_tables",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "cash_movements",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "cash_registers",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "categories",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "credit_repayment_allocations",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "customer_consents",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "customer_credit_accounts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "customer_credit_ledger_entries",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "customer_feedbacks",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "customers",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "device_offline_leases",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "device_sync_states",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "devices",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "expense_categories",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "expenses",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "feature_definitions",
+      "rls_enabled": false,
+      "rls_forced": false
+    },
+    {
+      "table_name": "goods_receipt_lines",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "goods_receipts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "idempotency_records",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "ingredients",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "inventory_alerts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "inventory_effects",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "item_modifier_groups",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "item_outlet_overrides",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "item_variants",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "kitchen_ticket_lines",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "kitchen_tickets",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "loyalty_accounts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "loyalty_ledger_entries",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "loyalty_program_versions",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "loyalty_reservations",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "menu_items",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "merchant_gateway_configs",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "modifier_groups",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "modifiers",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "order_item_modifiers",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "order_items",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "order_sequences",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "outlet_pricing_configs",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "outlets",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "payment_allocations",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "payment_attempts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "payment_events",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "payment_intents",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "payment_jobs",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "payments",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "plan_features",
+      "rls_enabled": false,
+      "rls_forced": false
+    },
+    {
+      "table_name": "plan_versions",
+      "rls_enabled": false,
+      "rls_forced": false
+    },
+    {
+      "table_name": "plans",
+      "rls_enabled": false,
+      "rls_forced": false
+    },
+    {
+      "table_name": "platform_plans",
+      "rls_enabled": false,
+      "rls_forced": false
+    },
+    {
+      "table_name": "platform_settings",
+      "rls_enabled": false,
+      "rls_forced": false
+    },
+    {
+      "table_name": "price_quotes",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "print_jobs",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "purchase_order_lines",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "purchase_orders",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "rate_limit_buckets",
+      "rls_enabled": false,
+      "rls_forced": false
+    },
+    {
+      "table_name": "receipts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "recipe_lines",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "recipe_versions",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "recipes",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "reconciliation_items",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "reconciliation_runs",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "refresh_tokens",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "refund_allocations",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "refunds",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "roles",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "shifts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "stock_adjustments",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "stock_balances",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "stock_count_lines",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "stock_counts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "stock_movements",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "stock_transfer_lines",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "stock_transfers",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "subscription_billing_payments",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "subscription_changes",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "subscription_invoice_lines",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "subscription_invoices",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "subscription_payments",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "subscriptions",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "suppliers",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "support_access_grants",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "support_cases",
+      "rls_enabled": false,
+      "rls_forced": false
+    },
+    {
+      "table_name": "sync_changes",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "sync_conflicts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "sync_receipts",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "tenant_feature_overrides",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "tenants",
+      "rls_enabled": false,
+      "rls_forced": false
+    },
+    {
+      "table_name": "unit_conversions",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "users",
+      "rls_enabled": true,
+      "rls_forced": true
+    },
+    {
+      "table_name": "waste_records",
+      "rls_enabled": true,
+      "rls_forced": true
+    }
+  ]
+}

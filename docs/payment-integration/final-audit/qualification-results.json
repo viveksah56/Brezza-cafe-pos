@@ -1,0 +1,30 @@
+{
+  "program": "BREZZA-PAYMENT-FINAL-AUDIT-001",
+  "auditDate": "2026-12-14",
+  "matrix": [
+    { "id": "PFA-01", "area": "Repository & requirements inventory", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-02", "area": "Duplicate implementation consolidation", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-03", "area": "Payment architecture", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-04", "area": "Merchant configuration", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-05", "area": "Credential security", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-06", "area": "Cash and offline cash", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-07", "area": "Fonepay", "status": "MOCK_VERIFIED", "externalBlocker": true },
+    { "id": "PFA-08", "area": "eSewa", "status": "MOCK_VERIFIED", "externalBlocker": true },
+    { "id": "PFA-09", "area": "Khalti", "status": "MOCK_VERIFIED", "externalBlocker": true },
+    { "id": "PFA-10", "area": "NEPALPAY QR", "status": "MOCK_VERIFIED", "externalBlocker": true },
+    { "id": "PFA-11", "area": "Manual payment methods", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-12", "area": "Split billing and split payments", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-13", "area": "Udharo and discounts", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-14", "area": "Financial integrity", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-15", "area": "Concurrency and idempotency", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-16", "area": "Failure injection and recovery", "status": "MOCK_VERIFIED" },
+    { "id": "PFA-17", "area": "Refunds and disputes", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-18", "area": "Settlement and reconciliation", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-19", "area": "Frontend actions and API coverage", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-20", "area": "Tenant isolation and authorization", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-21", "area": "Monitoring and workers", "status": "LOCAL_VERIFIED", "externalBlocker": "Hosted Sentry DSN & cloud Redis" },
+    { "id": "PFA-22", "area": "Responsive design and performance", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-23", "area": "Integrated regression", "status": "LOCAL_VERIFIED" },
+    { "id": "PFA-24", "area": "Production release qualification", "status": "EXTERNAL_BLOCKER" }
+  ]
+}

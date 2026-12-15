@@ -1,0 +1,18 @@
+{
+  "initiative": "UI-AUDIT-001",
+  "completionPercent": 78,
+  "discoveredRoutes": 35,
+  "auditedPrimaryRoutes": 26,
+  "chromiumChecksExecuted": 157,
+  "chromiumChecksPassed": 157,
+  "chromiumOverflows": 0,
+  "axeViolations": 0,
+  "screenshotsCaptured": 55,
+  "issuesFound": 3,
+  "issuesFixed": 3,
+  "deferred": [
+    "Firefox & WebKit Playwright runs",
+    "Dedicated per-role logins for ROL-01..ROL-09",
+    "Full 14-viewport sweep on OWN-* and ADM-* routes"
+  ]
+}

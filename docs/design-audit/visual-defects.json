@@ -1,0 +1,80 @@
+{
+  "auditId": "BREZZA-VISUAL-QA-001",
+  "executedAt": "2026-12-14T17:15:00Z",
+  "summary": {
+    "totalDiscovered": 6,
+    "totalFixed": 6,
+    "openBlockers": 0
+  },
+  "defects": [
+    {
+      "id": "VIS-001",
+      "category": "color-consistency",
+      "severity": "P2",
+      "status": "FIXED",
+      "file": "frontend/src/features/manager/pages/manager-operations-page.tsx",
+      "description": "Hardcoded Tailwind palette colors (text-emerald-500, text-amber-500) and non-tabular monetary text.",
+      "fix": "Replaced with AAA semantic tokens (text-success, text-warning), added breeze-money (tabular-nums), and added aria-hidden on decorative icons."
+    },
+    {
+      "id": "VIS-002",
+      "category": "motion-performance",
+      "severity": "P2",
+      "status": "FIXED",
+      "files": [
+        "frontend/src/components/shared/form/password-field.tsx",
+        "frontend/src/components/shared/saas/stat-card.tsx",
+        "frontend/src/features/menu/pages/menu-management-page.tsx",
+        "frontend/src/features/pos/pages/pos-terminal-page.tsx",
+        "frontend/src/features/pos/pages/tables-page.tsx"
+      ],
+      "description": "Broad transition-all utility used on interactive controls and cards.",
+      "fix": "Replaced all 5 occurrences with explicit property-scoped transitions (transition-colors, transition-[transform,opacity], transition-[box-shadow,border-color])."
+    },
+    {
+      "id": "VIS-003",
+      "category": "responsive-sheets",
+      "severity": "P1",
+      "status": "FIXED",
+      "files": [
+        "frontend/src/features/customers/pages/customers-udharo-page.tsx",
+        "frontend/src/features/inventory/components/inventory-panels.tsx",
+        "frontend/src/features/inventory/pages/inventory-dashboard-page.tsx",
+        "frontend/src/features/menu/pages/menu-management-page.tsx",
+        "frontend/src/features/multi-outlet/pages/multi-outlet-page.tsx",
+        "frontend/src/features/platform-admin/components/device-details-sheet.tsx",
+        "frontend/src/features/platform-admin/components/subscription-sheet.tsx",
+        "frontend/src/features/staff/pages/staff-roles-page.tsx"
+      ],
+      "description": "13 raw SheetContent panels used outdated sm:w-[60vw] lg:w-[45vw] xl:w-[40vw] widths and lacked overscroll-contain.",
+      "fix": "Standardized all 13 panels to canonical 100vw mobile / 75vw tablet / 50vw desktop with overscroll-contain; verified 720px/576px/390px in Chromium."
+    },
+    {
+      "id": "VIS-004",
+      "category": "accessibility",
+      "severity": "P1",
+      "status": "FIXED",
+      "file": "frontend/src/features/pos/pages/tables-page.tsx",
+      "description": "Table card selection lacked keyboard trigger; initial role=button on article triggered Axe nested-interactive violation (10 nodes).",
+      "fix": "Moved keyboard selection to a semantic <button type=\"button\" aria-pressed> inside the table card <h2>; verified 0 Axe violations in both light and dark themes."
+    },
+    {
+      "id": "VIS-005",
+      "category": "touch-and-typography",
+      "severity": "P2",
+      "status": "FIXED",
+      "file": "frontend/src/index.css",
+      "description": "Missing global touch-action: manipulation, balanced heading wrap, heading scroll-margin-top, and fine-pointer overscroll-behavior.",
+      "fix": "Added base CSS rules in frontend/src/index.css while keeping coarse-pointer pull-to-refresh defaults intact."
+    },
+    {
+      "id": "VIS-006",
+      "category": "visual-regression-tooling",
+      "severity": "P2",
+      "status": "FIXED",
+      "file": "frontend/tests/e2e/visual-qa-audit.spec.ts",
+      "description": "No consolidated 14-viewport + light/dark WCAG 2.2 AA + 200% text resize + sheet width visual QA Playwright specification.",
+      "fix": "Created deterministic visual-qa-audit.spec.ts emitting visual-qa-run.json and 17 after/ baseline screenshots."
+    }
+  ]
+}

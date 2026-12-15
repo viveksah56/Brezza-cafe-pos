@@ -1,0 +1,43 @@
+{
+  "program": "BREZZA-PAYMENT-FINAL-AUDIT-001",
+  "auditDate": "2026-12-14",
+  "openInternalP0": 0,
+  "openInternalP1": 0,
+  "issues": [
+    {
+      "id": "PAY-DEF-001",
+      "severity": "P0",
+      "status": "CLOSED",
+      "summary": "Unknown payment reservation release past expiresAt and excess collection rollback in settlement.service.ts",
+      "resolution": "Retained unknown reservations past expiresAt and capped bill.paidPaisa at allocatablePaisa while preserving excess liability."
+    },
+    {
+      "id": "PAY-DEF-002",
+      "severity": "P1",
+      "status": "CLOSED",
+      "summary": "Runtime crash on /payments due to reading healthQuery.data.providers instead of healthQuery.data.methods",
+      "resolution": "Aligned PaymentHealthSnapshot DTO and PaymentsWorkspacePage with backend GET /api/v1/payments/health."
+    },
+    {
+      "id": "PAY-DEF-003",
+      "severity": "P2",
+      "status": "CLOSED",
+      "summary": "POS Checkout modal cramped to 448px by default DialogContent sm:max-w-md",
+      "resolution": "Converted POS Checkout & Receipt into a full-height right-side Sheet (h-dvh, 62vw-82vw) with 40:60 split and full-page Receipt Sheet."
+    },
+    {
+      "id": "PAY-DEF-004",
+      "severity": "P2",
+      "status": "CLOSED",
+      "summary": "Configured Gateways 3-button row overlap at 1280px",
+      "resolution": "Stacked card action row below metadata until 2xl breakpoint."
+    },
+    {
+      "id": "PAY-DEF-005",
+      "severity": "P2",
+      "status": "DEFERRED",
+      "summary": "Dev-only React 19 <script> warning from next-themes in Vite SPA (non-blocking, zero runtime impact)",
+      "resolution": "Tracked as INC-011 for post-launch cleanup."
+    }
+  ]
+}

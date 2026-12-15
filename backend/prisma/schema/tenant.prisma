@@ -1,0 +1,110 @@
+enum TenantStatus {
+  trial
+  active
+  past_due
+  suspended
+  cancelled
+}
+
+model Tenant {
+  tenantId    String       @id @default(uuid()) @db.Uuid
+  slug        String       @unique
+  name        String
+  panVatNo    String?      @map("pan_vat_no")
+  planId             String       @default("starter") @map("plan_id")
+  status             TenantStatus @default(trial)
+  trialEndsAt        DateTime?    @map("trial_ends_at") @db.Timestamptz(6)
+  subscriptionEndsAt DateTime?    @map("subscription_ends_at") @db.Timestamptz(6)
+  settings           Json         @default("{}")
+  createdAt          DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  outlets              Outlet[]
+  roles                Role[]
+  users                User[]
+  devices              Device[]
+  refreshTokens        RefreshToken[]
+  subscriptionPayments SubscriptionPayment[]
+  supportCases         SupportCase[]
+  tables               CafeTable[]
+  shifts               Shift[]
+  orders               CafeOrder[]
+  categories           Category[]
+  menuItems            MenuItem[]
+  itemVariants         ItemVariant[]
+  itemOutletOverrides  ItemOutletOverride[]
+  modifierGroups       ModifierGroup[]
+  modifiers            Modifier[]
+  itemModifierGroups   ItemModifierGroup[]
+  outletPricingConfigs OutletPricingConfig[]
+  priceQuotes          PriceQuote[]
+  orderItems           OrderItem[]
+  orderItemModifiers   OrderItemModifier[]
+  orderSequences       OrderSequence[]
+  idempotencyRecords   IdempotencyRecord[]
+  merchantGatewayConfigs MerchantGatewayConfig[]
+  bills                  Bill[]
+  billLineAllocations    BillLineAllocation[]
+  paymentIntents         PaymentIntent[]
+  paymentAttempts        PaymentAttempt[]
+  payments               Payment[]
+  paymentAllocations     PaymentAllocation[]
+  paymentEvents          PaymentEvent[]
+  refunds                Refund[]
+  refundAllocations      RefundAllocation[]
+  reconciliationRuns     ReconciliationRun[]
+  reconciliationItems    ReconciliationItem[]
+  paymentJobs            PaymentJob[]
+  cashRegisters          CashRegister[]
+  cashMovements          CashMovement[]
+  kitchenTickets         KitchenTicket[]
+  kitchenTicketLines     KitchenTicketLine[]
+  receipts               Receipt[]
+  printJobs              PrintJob[]
+  featureOverrides       TenantFeatureOverride[]
+  subscriptions          Subscription[]
+  subscriptionChanges    SubscriptionChange[]
+  subscriptionInvoices   SubscriptionInvoice[]
+  subscriptionInvoiceLines SubscriptionInvoiceLine[]
+  subscriptionBillingPayments SubscriptionBillingPayment[]
+  supportAccessGrants    SupportAccessGrant[]
+  ingredients            Ingredient[]
+  unitConversions        UnitConversion[]
+  recipes                Recipe[]
+  recipeVersions         RecipeVersion[]
+  recipeLines            RecipeLine[]
+  stockBalances          StockBalance[]
+  stockMovements         StockMovement[]
+  inventoryEffects       InventoryEffect[]
+  inventoryAlerts        InventoryAlert[]
+  suppliers              Supplier[]
+  purchaseOrders         PurchaseOrder[]
+  purchaseOrderLines     PurchaseOrderLine[]
+  goodsReceipts          GoodsReceipt[]
+  goodsReceiptLines      GoodsReceiptLine[]
+  stockCounts            StockCount[]
+  stockCountLines        StockCountLine[]
+  stockAdjustments       StockAdjustment[]
+  wasteRecords           WasteRecord[]
+  stockTransfers         StockTransfer[]
+  stockTransferLines     StockTransferLine[]
+  syncReceipts           SyncReceipt[]
+  syncChanges            SyncChange[]
+  syncConflicts          SyncConflict[]
+  deviceOfflineLeases    DeviceOfflineLease[]
+  deviceSyncStates       DeviceSyncState[]
+  customers              Customer[]
+  customerConsents       CustomerConsent[]
+  customerFeedbacks      CustomerFeedback[]
+  customerCreditAccounts CustomerCreditAccount[]
+  customerCreditLedgerEntries CustomerCreditLedgerEntry[]
+  creditRepaymentAllocations  CreditRepaymentAllocation[]
+  loyaltyProgramVersions LoyaltyProgramVersion[]
+  loyaltyAccounts        LoyaltyAccount[]
+  loyaltyLedgerEntries   LoyaltyLedgerEntry[]
+  loyaltyReservations    LoyaltyReservation[]
+  expenseCategories      ExpenseCategory[]
+  expenses               Expense[]
+
+  @@map("tenants")
+}

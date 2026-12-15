@@ -1,0 +1,1576 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.12.1_1/bin/node",
+      "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/node_modules/.bin/playwright",
+      "test",
+      "tests/e2e/",
+      "--project=chromium"
+    ],
+    "configFile": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/playwright.config.ts",
+    "rootDir": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests",
+        "snapshotDir": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/ui-audit/artifacts/playwright/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "e2e/accountant-master.spec.ts",
+      "file": "e2e/accountant-master.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "BREZZA-ACCOUNTANT-MASTER-001: Accountant Workspace E2E",
+          "file": "e2e/accountant-master.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "verifies /dashboard/accounting, /accountant, /finance, /expenses, /reports, /audit, mobile layout, and 0 axe violations",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16220,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/accountant-master.spec.ts:12:16",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/accountant-master.spec.ts",
+                          "column": 16,
+                          "line": 12
+                        },
+                        "snippet": "  10 |     await page.getByRole(\"textbox\", { name: \"Password\" }).fill(\"password\");\n  11 |     await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 12 |     await page.waitForURL(/\\/(owner|dashboard)/, { timeout: 15_000 });\n     |                ^\n  13 |\n  14 |     await page.goto(\"http://localhost:5173/dashboard/accounting\");\n  15 |     await expect("
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/accountant-master.spec.ts",
+                            "column": 16,
+                            "line": 12
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n  10 |     await page.getByRole(\"textbox\", { name: \"Password\" }).fill(\"password\");\n  11 |     await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 12 |     await page.waitForURL(/\\/(owner|dashboard)/, { timeout: 15_000 });\n     |                ^\n  13 |\n  14 |     await page.goto(\"http://localhost:5173/dashboard/accounting\");\n  15 |     await expect(\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/accountant-master.spec.ts:12:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:38:43.495Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-accountant-master-BREZ-2183e-layout-and-0-axe-violations-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-accountant-master-BREZ-2183e-layout-and-0-axe-violations-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-accountant-master-BREZ-2183e-layout-and-0-axe-violations-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/accountant-master.spec.ts",
+                        "column": 16,
+                        "line": 12
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "291dabd52ce7bf049825-20ac4f7edcb0a701aa47",
+              "file": "e2e/accountant-master.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/auth-recovery-and-signup.spec.ts",
+      "file": "e2e/auth-recovery-and-signup.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Auth Create Account & Forgot Password E2E",
+          "file": "e2e/auth-recovery-and-signup.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Create Account (/register & /create-account) and Forgot Password (/forgot-password) work end-to-end",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4263,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:39:00.314Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5cecf236ce1dda0e9fd0-55a97d25ce4c4c862e04",
+              "file": "e2e/auth-recovery-and-signup.spec.ts",
+              "line": 4,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/cashier-master.spec.ts",
+      "file": "e2e/cashier-master.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "BREZZA-CASHIER-MASTER-001: Cashier Workspace E2E",
+          "file": "e2e/cashier-master.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "verifies /cashier, /cashier/register, /pos/terminal, and /reports pagination",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2514,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:39:04.696Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9a521a745e7506419ca7-bb3878ec29172f790781",
+              "file": "e2e/cashier-master.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/deep-dialogs-and-negative.spec.ts",
+      "file": "e2e/deep-dialogs-and-negative.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "FE-INTEGRATION-FINAL-001 Deep Sub-Dialog & Negative-Path E2E",
+          "file": "e2e/deep-dialogs-and-negative.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1. Customer Add Profile sub-dialog validates, persists across reload, and loads detail",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15981,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/deep-dialogs-and-negative.spec.ts:8:5",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                          "column": 14,
+                          "line": 14
+                        },
+                        "snippet": "   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                            "column": 14,
+                            "line": 14
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/deep-dialogs-and-negative.spec.ts:8:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:39:07.221Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-deep-dialogs-and-negat-a848c-oss-reload-and-loads-detail-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-deep-dialogs-and-negat-a848c-oss-reload-and-loads-detail-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-deep-dialogs-and-negat-a848c-oss-reload-and-loads-detail-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                        "column": 14,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c6c7c96ad368cc235a94-c0dbe8ee9494c308fb46",
+              "file": "e2e/deep-dialogs-and-negative.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "2. Staff & Menu sub-dialogs open and dismiss cleanly, and Menu 86 persists across reload",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15979,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/deep-dialogs-and-negative.spec.ts:35:5",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                          "column": 14,
+                          "line": 14
+                        },
+                        "snippet": "   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                            "column": 14,
+                            "line": 14
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/deep-dialogs-and-negative.spec.ts:35:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:39:23.540Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-deep-dialogs-and-negat-8c2d3-u-86-persists-across-reload-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-deep-dialogs-and-negat-8c2d3-u-86-persists-across-reload-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-deep-dialogs-and-negat-8c2d3-u-86-persists-across-reload-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                        "column": 14,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c6c7c96ad368cc235a94-17f89a92179e4aa93e55",
+              "file": "e2e/deep-dialogs-and-negative.spec.ts",
+              "line": 32,
+              "column": 3
+            },
+            {
+              "title": "3. Negative paths: Setup validation preserves value & backend enforces 401/403 RBAC",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16984,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/deep-dialogs-and-negative.spec.ts:102:7",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                          "column": 14,
+                          "line": 14
+                        },
+                        "snippet": "   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                            "column": 14,
+                            "line": 14
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/deep-dialogs-and-negative.spec.ts:102:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:39:39.912Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-deep-dialogs-and-negat-6181b-ckend-enforces-401-403-RBAC-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-deep-dialogs-and-negat-6181b-ckend-enforces-401-403-RBAC-chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-deep-dialogs-and-negat-6181b-ckend-enforces-401-403-RBAC-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-deep-dialogs-and-negat-6181b-ckend-enforces-401-403-RBAC-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                        "column": 14,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c6c7c96ad368cc235a94-a1dda97ae5f6e9669e08",
+              "file": "e2e/deep-dialogs-and-negative.spec.ts",
+              "line": 82,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/expenses-and-finance.spec.ts",
+      "file": "e2e/expenses-and-finance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "OWNER-018 & OWNER-019 Expenses & Financial Overview E2E",
+          "file": "e2e/expenses-and-finance.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Owner records, approves, and pays expense (persisting across reload) and verifies /finance P&L",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15998,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/expenses-and-finance.spec.ts:10:5",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                          "column": 14,
+                          "line": 14
+                        },
+                        "snippet": "   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                            "column": 14,
+                            "line": 14
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/expenses-and-finance.spec.ts:10:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:39:57.417Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-expenses-and-finance-O-cf8d5-ad-and-verifies-finance-P-L-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-expenses-and-finance-O-cf8d5-ad-and-verifies-finance-P-L-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-expenses-and-finance-O-cf8d5-ad-and-verifies-finance-P-L-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                        "column": 14,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "a310592ba7916b7439d2-95056d1a468d08ffa215",
+              "file": "e2e/expenses-and-finance.spec.ts",
+              "line": 6,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/fe-integration.spec.ts",
+      "file": "e2e/fe-integration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "FE-INTEGRATION-001 Full-Stack Functional & Persistence E2E",
+          "file": "e2e/fe-integration.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1. Setup Café Profile useActionState persists across reload",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15947,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/fe-integration.spec.ts:8:5",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                          "column": 14,
+                          "line": 14
+                        },
+                        "snippet": "   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                            "column": 14,
+                            "line": 14
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/fe-integration.spec.ts:8:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:40:13.837Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-fe-integration-FE-INTE-2d5a1-tate-persists-across-reload-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-fe-integration-FE-INTE-2d5a1-tate-persists-across-reload-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-fe-integration-FE-INTE-2d5a1-tate-persists-across-reload-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                        "column": 14,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "48493ae0ad8af94c0f57-a2d84afa756b95c618f2",
+              "file": "e2e/fe-integration.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "2. POS Terminal order creation -> Cash settlement -> Gateway logos -> History Sheet",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15916,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/fe-integration.spec.ts:43:5",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                          "column": 14,
+                          "line": 14
+                        },
+                        "snippet": "   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                            "column": 14,
+                            "line": 14
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/fe-integration.spec.ts:43:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:40:30.213Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-fe-integration-FE-INTE-632ea-teway-logos---History-Sheet-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-fe-integration-FE-INTE-632ea-teway-logos---History-Sheet-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-fe-integration-FE-INTE-632ea-teway-logos---History-Sheet-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                        "column": 14,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "48493ae0ad8af94c0f57-a62323b6178ac337ed31",
+              "file": "e2e/fe-integration.spec.ts",
+              "line": 40,
+              "column": 3
+            },
+            {
+              "title": "3. Menu 86 toggle persists, Inventory DataTables & Audit Server-Side Search work",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16086,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/fe-integration.spec.ts:98:5",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                          "column": 14,
+                          "line": 14
+                        },
+                        "snippet": "   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                            "column": 14,
+                            "line": 14
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/fe-integration.spec.ts:98:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:40:46.532Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-fe-integration-FE-INTE-ad086-dit-Server-Side-Search-work-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-fe-integration-FE-INTE-ad086-dit-Server-Side-Search-work-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-fe-integration-FE-INTE-ad086-dit-Server-Side-Search-work-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                        "column": 14,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "48493ae0ad8af94c0f57-6b394092a4288812b25f",
+              "file": "e2e/fe-integration.spec.ts",
+              "line": 95,
+              "column": 3
+            },
+            {
+              "title": "4. Platform Admin live API integration across /admin, /admin/cafes, and /admin/plans",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4483,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:41:03.153Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48493ae0ad8af94c0f57-5eb93b3eeca9c57eaea4",
+              "file": "e2e/fe-integration.spec.ts",
+              "line": 129,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/global-ux-optimization.spec.ts",
+      "file": "e2e/global-ux-optimization.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "BREZZA-GLOBAL-UX-OPTIMIZATION-001: Sheets, Responsive, Theme & Accessibility",
+          "file": "e2e/global-ux-optimization.spec.ts",
+          "line": 24,
+          "column": 6,
+          "specs": [
+            {
+              "title": "verifies 50% desktop Sheet width (720px @ 1440px) and 100% mobile Sheet width (390px @ 390px)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15989,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/global-ux-optimization.spec.ts:32:16",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/global-ux-optimization.spec.ts",
+                          "column": 16,
+                          "line": 32
+                        },
+                        "snippet": "  30 |     await page.getByRole(\"textbox\", { name: \"Password\" }).fill(\"password\");\n  31 |     await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 32 |     await page.waitForURL(/\\/(owner|dashboard)/, { timeout: 15_000 });\n     |                ^\n  33 |\n  34 |     // Desktop 1440x900 -> 50% = 720px\n  35 |     await page.setViewportSize({ width: 1440, height: 900 });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/global-ux-optimization.spec.ts",
+                            "column": 16,
+                            "line": 32
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n  30 |     await page.getByRole(\"textbox\", { name: \"Password\" }).fill(\"password\");\n  31 |     await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 32 |     await page.waitForURL(/\\/(owner|dashboard)/, { timeout: 15_000 });\n     |                ^\n  33 |\n  34 |     // Desktop 1440x900 -> 50% = 720px\n  35 |     await page.setViewportSize({ width: 1440, height: 900 });\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/global-ux-optimization.spec.ts:32:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:41:07.754Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-global-ux-optimization-eb673-le-Sheet-width-390px-390px--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-global-ux-optimization-eb673-le-Sheet-width-390px-390px--chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-global-ux-optimization-eb673-le-Sheet-width-390px-390px--chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/global-ux-optimization.spec.ts",
+                        "column": 16,
+                        "line": 32
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3a6a4966687ca10f8635-2159e6a60739d320b5f9",
+              "file": "e2e/global-ux-optimization.spec.ts",
+              "line": 25,
+              "column": 3
+            },
+            {
+              "title": "verifies 0 horizontal overflow, 0 page errors, light/dark toggle, and 0 axe violations across routes",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16056,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/global-ux-optimization.spec.ts:78:16",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/global-ux-optimization.spec.ts",
+                          "column": 16,
+                          "line": 78
+                        },
+                        "snippet": "  76 |     await page.getByRole(\"textbox\", { name: \"Password\" }).fill(\"password\");\n  77 |     await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 78 |     await page.waitForURL(/\\/(owner|dashboard)/, { timeout: 15_000 });\n     |                ^\n  79 |\n  80 |     for (const route of REPRESENTATIVE_ROUTES) {\n  81 |       for (const vp of VIEWPORTS) {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/global-ux-optimization.spec.ts",
+                            "column": 16,
+                            "line": 78
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n  76 |     await page.getByRole(\"textbox\", { name: \"Password\" }).fill(\"password\");\n  77 |     await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 78 |     await page.waitForURL(/\\/(owner|dashboard)/, { timeout: 15_000 });\n     |                ^\n  79 |\n  80 |     for (const route of REPRESENTATIVE_ROUTES) {\n  81 |       for (const vp of VIEWPORTS) {\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/global-ux-optimization.spec.ts:78:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:41:24.157Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-global-ux-optimization-0cdfb-xe-violations-across-routes-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-global-ux-optimization-0cdfb-xe-violations-across-routes-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-global-ux-optimization-0cdfb-xe-violations-across-routes-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/global-ux-optimization.spec.ts",
+                        "column": 16,
+                        "line": 78
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3a6a4966687ca10f8635-230b5560f51a360d9713",
+              "file": "e2e/global-ux-optimization.spec.ts",
+              "line": 68,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/inventory-staff-master.spec.ts",
+      "file": "e2e/inventory-staff-master.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "BREZZA-INVENTORY-STAFF-MASTER-001: Inventory Workspace E2E",
+          "file": "e2e/inventory-staff-master.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "verifies /dashboard/inventory, /inventory/stock, /purchases/orders, /inventory/counts, /inventory/wastage, mobile layout, and 0 axe violations",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16025,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/inventory-staff-master.spec.ts:14:16",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/inventory-staff-master.spec.ts",
+                          "column": 16,
+                          "line": 14
+                        },
+                        "snippet": "  12 |     await page.getByRole(\"button\", { name: /sign in/i }).click();\n  13 |\n> 14 |     await page.waitForURL(/\\/(owner|dashboard)/, { timeout: 15_000 });\n     |                ^\n  15 |\n  16 |     // 2. Navigate to /dashboard/inventory\n  17 |     await page.goto(\"http://localhost:5173/dashboard/inventory\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/inventory-staff-master.spec.ts",
+                            "column": 16,
+                            "line": 14
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n  12 |     await page.getByRole(\"button\", { name: /sign in/i }).click();\n  13 |\n> 14 |     await page.waitForURL(/\\/(owner|dashboard)/, { timeout: 15_000 });\n     |                ^\n  15 |\n  16 |     // 2. Navigate to /dashboard/inventory\n  17 |     await page.goto(\"http://localhost:5173/dashboard/inventory\");\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/inventory-staff-master.spec.ts:14:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:41:40.673Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-inventory-staff-master-99e7f-layout-and-0-axe-violations-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-inventory-staff-master-99e7f-layout-and-0-axe-violations-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-inventory-staff-master-99e7f-layout-and-0-axe-violations-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/inventory-staff-master.spec.ts",
+                        "column": 16,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8a6a3b196f93b9dff383-5347cc8edfa4ff650630",
+              "file": "e2e/inventory-staff-master.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/manager-master.spec.ts",
+      "file": "e2e/manager-master.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "BREZZA-MANAGER-MASTER-001: Manager & Branch Manager E2E",
+          "file": "e2e/manager-master.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "verifies /manager, /manager/operations, /manager/approvals, and /menu vs /inventory sidebar state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4496,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:41:57.144Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "545a597a6736f26b8b3a-2ffaed7dd8c4783b9546",
+              "file": "e2e/manager-master.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/notifications-toast.spec.ts",
+      "file": "e2e/notifications-toast.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UI-TOAST-001 Global Custom Toast Notification System",
+          "file": "e2e/notifications-toast.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1. Login triggers custom navy NotificationToast with timestamp and accessible dismiss (desktop & mobile)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 19600,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.notification-toast[data-type=\"success\"]').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.notification-toast[data-type=\"success\"]').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.notification-toast[data-type=\"success\"]').first()\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.notification-toast[data-type=\"success\"]').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.notification-toast[data-type=\"success\"]').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.notification-toast[data-type=\"success\"]').first()\u001b[22m\n\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/notifications-toast.spec.ts:44:32",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/notifications-toast.spec.ts",
+                          "column": 32,
+                          "line": 44
+                        },
+                        "snippet": "  42 |       .locator('.notification-toast[data-type=\"success\"]')\n  43 |       .first();\n> 44 |     await expect(successToast).toBeVisible({ timeout: 10_000 });\n     |                                ^\n  45 |     await expect(successToast).toContainText(/welcome back/i);\n  46 |   });\n  47 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/notifications-toast.spec.ts",
+                            "column": 32,
+                            "line": 44
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.notification-toast[data-type=\"success\"]').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.notification-toast[data-type=\"success\"]').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.notification-toast[data-type=\"success\"]').first()\u001b[22m\n\n\n  42 |       .locator('.notification-toast[data-type=\"success\"]')\n  43 |       .first();\n> 44 |     await expect(successToast).toBeVisible({ timeout: 10_000 });\n     |                                ^\n  45 |     await expect(successToast).toContainText(/welcome back/i);\n  46 |   });\n  47 |\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/notifications-toast.spec.ts:44:32"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:42:01.733Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-notifications-toast-UI-dc0d5-ble-dismiss-desktop-mobile--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-notifications-toast-UI-dc0d5-ble-dismiss-desktop-mobile--chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-notifications-toast-UI-dc0d5-ble-dismiss-desktop-mobile--chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/notifications-toast.spec.ts",
+                        "column": 32,
+                        "line": 44
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0d51879d112f811304b0-1fce6bda8c360cd94c70",
+              "file": "e2e/notifications-toast.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "2. Mobile 320px viewport has no horizontal overflow with visible NotificationToast",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1261,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:42:21.809Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0d51879d112f811304b0-bdf210b0e2de693711f7",
+              "file": "e2e/notifications-toast.spec.ts",
+              "line": 48,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/pin-terminal-step.spec.ts",
+      "file": "e2e/pin-terminal-step.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PIN Login Terminal Registration & Sign-In",
+          "file": "e2e/pin-terminal-step.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Owner registers terminal inline on /pin-login and unlocks shift with PIN 1234",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16019,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/pin-terminal-step.spec.ts:8:5",
+                        "location": {
+                          "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                          "column": 14,
+                          "line": 14
+                        },
+                        "snippet": "   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                            "column": 14,
+                            "line": 14
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at fixtures/auth.fixture.ts:14\n\n  12 |   await page.locator('input[type=\"password\"]').fill(password);\n  13 |   await page.getByRole(\"button\", { name: /sign in/i }).click();\n> 14 |   await page.waitForURL((url) => url.pathname !== \"/\", { timeout: 15_000 });\n     |              ^\n  15 | }\n  16 |\n    at loginAsSeededUser (/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts:14:14)\n    at /Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/e2e/pin-terminal-step.spec.ts:8:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:42:23.178Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-pin-terminal-step-PIN--f280c-unlocks-shift-with-PIN-1234-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-pin-terminal-step-PIN--f280c-unlocks-shift-with-PIN-1234-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/docs/ui-audit/artifacts/playwright/test-results/e2e-pin-terminal-step-PIN--f280c-unlocks-shift-with-PIN-1234-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/bibeksah/Documents/bibek-project/brezza-cafe-pos/frontend/tests/fixtures/auth.fixture.ts",
+                        "column": 14,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54e4397815edf76b727f-c1265df48f918faf3a2c",
+              "file": "e2e/pin-terminal-step.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/platform-admin-master.spec.ts",
+      "file": "e2e/platform-admin-master.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PLATFORM-MASTER-001 All Platform Admin Routes E2E",
+          "file": "e2e/platform-admin-master.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Platform Admin loads all 10 routes cleanly with live API data and 0 axe violations on /admin and /admin/monitoring",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13265,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:42:39.550Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25bf79c5f4dc3dbad9c4-a8e5e2804d2aab288819",
+              "file": "e2e/platform-admin-master.spec.ts",
+              "line": 6,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/waiter-master.spec.ts",
+      "file": "e2e/waiter-master.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "BREZZA-WAITER-MASTER-001: Waiter Workspace E2E",
+          "file": "e2e/waiter-master.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "verifies /waiter, /pos/tables, mobile bottom navigation, and 0 axe violations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2055,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T16:42:52.901Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "083579653c0c8e2049ea-61e8e8f2d5e085ffe362",
+              "file": "e2e/waiter-master.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T16:38:43.162Z",
+    "duration": 251835.044,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 13,
+    "flaky": 0
+  }
+}

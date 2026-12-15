@@ -1,0 +1,26 @@
+{
+  "auditId": "BREZZA-MANAGER-MASTER-001",
+  "managerAccessibleRoutesCount": 19,
+  "verifiedNewAndCoreRoutesCount": 15,
+  "routes": [
+    { "path": "/manager", "component": "ManagerDashboardPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/dashboard/manager", "component": "ManagerDashboardPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/manager/operations", "component": "ManagerOperationsPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/manager/closing", "component": "ManagerOperationsPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/manager/outlets", "component": "ManagerOperationsPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/manager/approvals", "component": "ManagerApprovalsPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/menu", "component": "MenuManagementPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/inventory", "component": "MenuManagementPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pos/terminal", "component": "PosTerminalPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pos/orders/:orderId", "component": "OrderDetailPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pos/kds", "component": "KdsPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pos/tables", "component": "TablesPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/customers", "component": "CustomersUdharoPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/expenses", "component": "ExpensesPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/reports", "component": "ReportsPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/printing/queue", "component": "PrintQueuePage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/audit", "component": "AuditSecurityPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/finance", "component": "FinanceOverviewPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/multi-outlet", "component": "HqCommandPage", "status": "COMPLETE_VERIFIED" }
+  ]
+}

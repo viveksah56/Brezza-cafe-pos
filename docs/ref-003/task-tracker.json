@@ -1,0 +1,26 @@
+{
+  "initiative": "REF-003",
+  "title": "Global Search, Debouncing, Caching and Advanced Performance Optimization",
+  "completionPercent": 80,
+  "statusCounts": {
+    "pass": 10,
+    "partial": 2,
+    "deferred": 2
+  },
+  "items": [
+    { "id": "REF3-DOCS-MERGE", "title": "Combine doc/ into docs/", "status": "PASS", "artifact": "docs/ref-003/00-baseline-inventory.md" },
+    { "id": "REF3-CONFIG", "title": "SEARCH_CONFIG & QUERY_FRESHNESS constants", "status": "PASS", "artifact": "frontend/src/lib/search/search.config.ts" },
+    { "id": "REF3-NORM", "title": "English + Nepali Devanagari & identifier normalization (FE + BE)", "status": "PASS", "artifact": "docs/ref-003/05-search-normalization-and-ranking.md" },
+    { "id": "REF3-HOOKS", "title": "useDebounce, useDebouncedCallback, useThrottle & useSearch", "status": "PASS", "artifact": "docs/ref-003/02-reusable-hooks-and-components.md" },
+    { "id": "REF3-INPUT", "title": "Accessible SearchInput with IME composition & FilterBar reuse", "status": "PASS", "artifact": "frontend/src/components/shared/form/search-input.tsx" },
+    { "id": "REF3-CANCEL", "title": "Axios AbortSignal forwarding in customers & audit APIs", "status": "PASS", "artifact": "docs/ref-003/04-query-cancellation-and-cache-audit.md" },
+    { "id": "REF3-BE-SEARCH", "title": "Backend search normalization & strict sort-field allowlist", "status": "PASS", "artifact": "backend/src/utils/search.ts" },
+    { "id": "REF3-EXPLAIN", "title": "PostgreSQL EXPLAIN (ANALYZE, BUFFERS) verification", "status": "PASS", "artifact": "docs/ref-003/07-database-search-query-plans.md" },
+    { "id": "REF3-BUILD", "title": "Frontend lint/build (0/0, 339ms) & backend typecheck/build", "status": "PASS", "artifact": "docs/ref-003/11-test-results.md" },
+    { "id": "REF3-TESTS", "title": "Backend unit (6/6) & Phase 7 integration (8/8) tests", "status": "PASS", "artifact": "docs/ref-003/11-test-results.md" },
+    { "id": "REF3-ROLLOUT", "title": "Search rollout across remaining feature modules", "status": "PARTIAL", "artifact": "docs/ref-003/01-search-coverage-matrix.md" },
+    { "id": "REF3-OFFLINE", "title": "Offline Dexie search compatibility", "status": "PARTIAL", "artifact": "docs/ref-003/08-offline-search-verification.md" },
+    { "id": "REF3-FE-UNIT", "title": "Vitest fake-timer hook tests", "status": "DEFERRED", "artifact": "docs/ref-003/14-remaining-tasks.md" },
+    { "id": "REF3-E2E", "title": "Playwright + axe-core browser search & responsive sweep", "status": "DEFERRED", "artifact": "docs/ref-003/09-accessibility-responsive-report.md" }
+  ]
+}

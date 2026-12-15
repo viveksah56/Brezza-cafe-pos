@@ -1,0 +1,16 @@
+{
+  "pilotId": "BREZZA-PILOT-001",
+  "participantsRecruited": 0,
+  "internalSimulation": "COMPLETE_VERIFIED",
+  "tasks": [
+    { "taskId": "PILOT-001", "name": "Production readiness reconciliation", "status": "COMPLETE_VERIFIED" },
+    { "taskId": "PILOT-002", "name": "Pilot release scope", "status": "COMPLETE_VERIFIED" },
+    { "taskId": "PILOT-003", "name": "Participant recruitment plan", "status": "COMPLETE_VERIFIED" },
+    { "taskId": "PILOT-005", "name": "Pilot environment (internal simulation)", "status": "COMPLETE_VERIFIED" },
+    { "taskId": "PILOT-006", "name": "Synthetic operational simulation", "status": "COMPLETE_VERIFIED" },
+    { "taskId": "PILOT-022", "name": "Financial reconciliation", "status": "COMPLETE_VERIFIED" },
+    { "taskId": "PILOT-031", "name": "Owner feedback (real cafés)", "status": "BLOCKED", "blockedBy": "EXT-PILOT-001" },
+    { "taskId": "PILOT-032", "name": "Staff feedback (real cafés)", "status": "BLOCKED", "blockedBy": "EXT-PILOT-001" },
+    { "taskId": "PILOT-033", "name": "Commercial validation (real cafés)", "status": "BLOCKED", "blockedBy": "EXT-PILOT-001" }
+  ]
+}

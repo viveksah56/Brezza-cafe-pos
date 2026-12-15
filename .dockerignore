@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+dist/
+backups/
+*.log
+.git/
+playwright-report/
+test-results/
+frontend/playwright/.auth/

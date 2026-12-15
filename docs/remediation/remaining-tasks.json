@@ -1,0 +1,33 @@
+{
+  "remediationId": "BREZZA-REMEDIATION-001",
+  "remainingTasks": [
+    {
+      "taskId": "FLUTTER-API-001",
+      "priority": "P1",
+      "status": "IMPLEMENTED",
+      "blockedBy": "EXT-001",
+      "notes": "Core/operational screens wired; purchase_order_page.dart still uses local state; flutter analyze/test require Flutter SDK."
+    },
+    {
+      "taskId": "INFRA-001",
+      "priority": "P1",
+      "status": "PARTIAL",
+      "blockedBy": "docker_cli_missing",
+      "notes": "backend/Dockerfile HEALTHCHECK updated; docker compose runtime verification requires Docker CLI."
+    },
+    {
+      "taskId": "FE-CONSOLE-001",
+      "priority": "P2",
+      "status": "PENDING",
+      "blockedBy": null,
+      "notes": "No <script> JSX elements found in frontend/src/; dev-mode react-dom script warning remains low-priority."
+    },
+    {
+      "taskId": "IRD-CBMS-001",
+      "priority": "P3",
+      "status": "DEFERRED",
+      "blockedBy": "EXT-002",
+      "notes": "Awaiting official Nepal IRD CBMS credentials and sandbox access."
+    }
+  ]
+}

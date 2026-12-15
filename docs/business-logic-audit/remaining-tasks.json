@@ -1,0 +1,55 @@
+{
+  "auditId": "BREZZA-BUSINESS-LOGIC-AUDIT-001",
+  "p0Count": 0,
+  "tasks": [
+    {
+      "taskId": "FLUTTER-API-001",
+      "priority": "P1",
+      "status": "PARTIAL",
+      "module": "mobile",
+      "summary": "Connect 19 static/unwired Flutter screens to live backend repositories and remove empty onPressed handlers"
+    },
+    {
+      "taskId": "LIST-MIGRATE-002",
+      "priority": "P1",
+      "status": "PARTIAL",
+      "module": "platform-admin,staff,order",
+      "summary": "Migrate AdminUsersPage, DevicesSyncPage, SaasBillingPage, StaffRolesPage, and OrderHistoryDrawer to server pagination"
+    },
+    {
+      "taskId": "TEST-P1-001",
+      "priority": "P1",
+      "status": "BROKEN",
+      "module": "backend-tests",
+      "summary": "Fix phase1-foundation.test.ts hang on exit"
+    },
+    {
+      "taskId": "INFRA-001",
+      "priority": "P1",
+      "status": "NOT_VERIFIED",
+      "module": "infrastructure",
+      "summary": "Align backend/Dockerfile EXPOSE with compose.production.yml PORT=3000 and runtime-verify Docker Compose stack"
+    },
+    {
+      "taskId": "FE-CONSOLE-001",
+      "priority": "P2",
+      "status": "PARTIAL",
+      "module": "frontend",
+      "summary": "Eliminate React script tag console warning in Vite dev mode"
+    },
+    {
+      "taskId": "IRD-CBMS-001",
+      "priority": "P3",
+      "status": "DEFERRED",
+      "module": "compliance",
+      "summary": "Live government IRD/CBMS API submission"
+    },
+    {
+      "taskId": "EXT-001",
+      "priority": "EXTERNAL_BLOCKER",
+      "status": "EXTERNAL_BLOCKER",
+      "module": "mobile",
+      "summary": "Flutter/Dart SDK and Xcode/Android SDK required to run flutter analyze, flutter test, and mobile builds"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+class RealtimeService {
+  const RealtimeService();
+}

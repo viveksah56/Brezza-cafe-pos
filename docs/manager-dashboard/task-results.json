@@ -1,0 +1,18 @@
+{
+  "auditId": "BREZZA-MANAGER-MASTER-001",
+  "checks": {
+    "backendTypecheckAndBuild": "PASS",
+    "backendPhase1Foundation": "PASS",
+    "backendPhase7Readiness": "PASS",
+    "backendManagerMaster": "PASS (3/3)",
+    "backendListOptimization": "PASS (2/2)",
+    "frontendLintAndBuild": "PASS (0 errors, 0 warnings, built in 316ms)",
+    "frontendPlaywrightManager": "PASS (1/1 in 4.9s, 0 axe violations on /manager and /manager/approvals, 0 overflow at 360x800)",
+    "contrastCheck": "PASS (0 failed out of 138 checks)",
+    "tokenSync": "PASS (44/44 tokens matched)"
+  },
+  "externalBlockers": [
+    "EXT-001: Flutter / Dart CLI absent on host",
+    "EXT-002: Docker runtime and physical ESC/POS printer / live Khalti, eSewa, Fonepay, NEPALPAY credentials absent on host"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "appTitle": "ब्रेजा — क्याफे पीओएस",
+  "nav": {
+    "dashboard": "ड्यासबोर्ड",
+    "pos": "पीओएस टर्मिनल",
+    "customers": "ग्राहक र उधारो",
+    "multiOutlet": "मल्टी-आउटलेट",
+    "audit": "अडिट र सुरक्षा"
+  },
+  "pos": {
+    "newOrder": "नयाँ अर्डर",
+    "totalSales": "कुल बिक्री",
+    "cashPayment": "नगद भुक्तानी",
+    "pendingPayment": "बाँकी भुक्तानी",
+    "provisionalReceipt": "अस्थायी अफलाइन रसिद",
+    "offlineCashOnly": "अफलाइन (नगद मात्र)"
+  },
+  "sync": {
+    "online": "अनलाइन",
+    "offline": "इन्टरनेट उपलब्ध छैन",
+    "completed": "सिङ्क सम्पन्न भयो",
+    "syncNow": "अहिले सिङ्क गर्नुहोस्"
+  },
+  "crm": {
+    "customer": "ग्राहक",
+    "creditBalance": "उधारो रकम",
+    "loyaltyPoints": "लोयल्टी पोइन्ट्स",
+    "recordSettlement": "उधारो भुक्तानी दर्ता गर्नुहोस्"
+  }
+}

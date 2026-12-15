@@ -1,0 +1,73 @@
+{
+  "auditId": "BREZZA-BACKEND-FINAL-001",
+  "executedAt": "2026-12-14T17:47:43.056Z",
+  "sourceFingerprint": "263a39e0b553745430379c55036c34eb7c53855a3108e14f7fde1df91cb6d2e9",
+  "baseline": {
+    "modules": 28,
+    "routeFiles": 22,
+    "endpoints": 269,
+    "prismaSchemaFiles": 26,
+    "prismaModels": 98,
+    "migrations": 8,
+    "testFiles": 27,
+    "prodDependencyVulnerabilities": 0
+  },
+  "executedTests": {
+    "unitDocumentPrinting": {
+      "files": 13,
+      "passed": 42,
+      "failed": 0,
+      "durationMs": 406
+    },
+    "phase1FoundationRls": {
+      "files": 1,
+      "passed": 4,
+      "failed": 0,
+      "durationMs": 1212
+    },
+    "phases2to7ConcurrencyList": {
+      "files": 7,
+      "passed": 23,
+      "failed": 0,
+      "durationMs": 2665
+    },
+    "domainMasters": {
+      "files": 5,
+      "passed": 13,
+      "failed": 0,
+      "durationMs": 1699
+    },
+    "grandTotalExecuted": {
+      "files": 26,
+      "passed": 82,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "performanceLab": {
+    "health": "ok",
+    "readiness": "ready (HTTP 200)",
+    "readOrdersOrTxP95Ms": 12.95,
+    "writeCustomerP95Ms": 24.15,
+    "dashboardManagerP95Ms": 24.96,
+    "dashboardPaymentsP95Ms": 24.38,
+    "reportPdfExportP95Ms": 56.85,
+    "concurrentBurst200": {
+      "concurrency": 10,
+      "total": 200,
+      "errors": 0,
+      "rps": 464.9,
+      "p50Ms": 17.69,
+      "p95Ms": 39.98,
+      "p99Ms": 44.94
+    },
+    "sustained15MinAnd60MinHosted": "NOT_VERIFIED (requires k6 / hosted staging environment)"
+  },
+  "releaseDecisions": {
+    "localBackend": "GO",
+    "productionBuild": "GO",
+    "hostedStaging": "NOT_VERIFIED",
+    "productionBackend": "CONDITIONAL_GO",
+    "paymentOperations": "NO_GO"
+  }
+}

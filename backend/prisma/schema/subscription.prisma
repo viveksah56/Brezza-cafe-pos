@@ -1,0 +1,340 @@
+enum PlanVisibility {
+  public
+  private
+}
+
+enum PlanVersionStatus {
+  draft
+  published
+  archived
+}
+
+enum BillingInterval {
+  monthly
+  yearly
+}
+
+enum PricingBasis {
+  flat_plus_outlet
+  per_outlet
+}
+
+enum FeatureValueType {
+  boolean
+  integer
+  string
+}
+
+enum SubscriptionLifecycleStatus {
+  trialing
+  active
+  past_due
+  suspended
+  cancelled
+  expired
+}
+
+enum RenewalMode {
+  manual_invoice
+  auto_invoice
+}
+
+enum SubscriptionChangeKind {
+  upgrade
+  downgrade
+  renewal
+}
+
+enum SubscriptionChangeTiming {
+  immediate
+  period_end
+}
+
+enum SubscriptionChangeStatus {
+  quoted
+  applied
+  scheduled
+  cancelled
+}
+
+enum SubscriptionInvoiceKind {
+  initial
+  renewal
+  upgrade
+  adjustment
+}
+
+enum SubscriptionInvoiceStatus {
+  open
+  partially_paid
+  paid
+  void
+}
+
+enum SubscriptionBillingMethod {
+  bank_transfer
+  cash
+  fonepay
+  khalti
+  esewa
+}
+
+enum BillingPaymentStatus {
+  pending
+  verified
+  rejected
+}
+
+enum SupportAccessScope {
+  read_only
+  diagnostics
+}
+
+model Plan {
+  planId       String         @id @default(uuid()) @map("plan_id") @db.Uuid
+  code         String         @unique
+  name         String
+  description  String?
+  visibility   PlanVisibility @default(public)
+  isArchived   Boolean        @default(false) @map("is_archived")
+  displayOrder Int            @default(0) @map("display_order")
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  versions PlanVersion[]
+
+  @@map("plans")
+}
+
+model PlanVersion {
+  versionId            String            @id @default(uuid()) @map("version_id") @db.Uuid
+  planId               String            @map("plan_id") @db.Uuid
+  versionNumber        Int               @map("version_number")
+  status               PlanVersionStatus @default(draft)
+  billingInterval      BillingInterval   @default(monthly) @map("billing_interval")
+  pricingBasis         PricingBasis      @default(flat_plus_outlet) @map("pricing_basis")
+  basePricePaisa       BigInt            @default(0) @map("base_price_paisa")
+  outletUnitPricePaisa BigInt            @default(0) @map("outlet_unit_price_paisa")
+  includedOutlets      Int               @default(1) @map("included_outlets")
+  maxOutlets           Int?              @map("max_outlets")
+  maxStaff             Int?              @map("max_staff")
+  trialDays            Int               @default(14) @map("trial_days")
+  graceDays            Int               @default(7) @map("grace_days")
+  auditWindowDays      Int               @default(30) @map("audit_window_days")
+  currency             String            @default("NPR")
+  effectiveAt          DateTime?         @map("effective_at") @db.Timestamptz(6)
+  publishedAt          DateTime?         @map("published_at") @db.Timestamptz(6)
+  createdAt            DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  plan                  Plan                   @relation(fields: [planId], references: [planId], onDelete: Cascade)
+  features              PlanFeature[]
+  subscriptions         Subscription[]
+  changesFrom           SubscriptionChange[]   @relation("ChangeFromPlan")
+  changesTo             SubscriptionChange[]   @relation("ChangeToPlan")
+  subscriptionInvoices  SubscriptionInvoice[]
+
+  @@unique([planId, versionNumber])
+  @@index([status, effectiveAt])
+  @@map("plan_versions")
+}
+
+model FeatureDefinition {
+  featureKey            String           @id @map("feature_key")
+  name                  String
+  description           String?
+  valueType             FeatureValueType @map("value_type")
+  defaultValue          Json             @map("default_value")
+  isImplemented         Boolean          @default(true) @map("is_implemented")
+  requiresQualification Boolean          @default(false) @map("requires_qualification")
+  createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  planFeatures    PlanFeature[]
+  tenantOverrides TenantFeatureOverride[]
+
+  @@map("feature_definitions")
+}
+
+model PlanFeature {
+  planFeatureId String  @id @default(uuid()) @map("plan_feature_id") @db.Uuid
+  planVersionId String  @map("plan_version_id") @db.Uuid
+  featureKey    String  @map("feature_key")
+  value         Json
+  isUnlimited   Boolean @default(false) @map("is_unlimited")
+
+  planVersion PlanVersion       @relation(fields: [planVersionId], references: [versionId], onDelete: Cascade)
+  definition  FeatureDefinition @relation(fields: [featureKey], references: [featureKey], onDelete: Cascade)
+
+  @@unique([planVersionId, featureKey])
+  @@map("plan_features")
+}
+
+model TenantFeatureOverride {
+  overrideId   String    @id @default(uuid()) @map("override_id") @db.Uuid
+  tenantId     String    @map("tenant_id") @db.Uuid
+  featureKey   String    @map("feature_key")
+  value        Json
+  isUnlimited  Boolean   @default(false) @map("is_unlimited")
+  reason       String
+  approvedById String?   @map("approved_by_id") @db.Uuid
+  startsAt     DateTime  @default(now()) @map("starts_at") @db.Timestamptz(6)
+  endsAt       DateTime? @map("ends_at") @db.Timestamptz(6)
+  revokedAt    DateTime? @map("revoked_at") @db.Timestamptz(6)
+  version      BigInt    @default(1)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant     Tenant            @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  definition FeatureDefinition @relation(fields: [featureKey], references: [featureKey], onDelete: Cascade)
+
+  @@index([tenantId, featureKey, revokedAt])
+  @@map("tenant_feature_overrides")
+}
+
+model Subscription {
+  subscriptionId     String                      @id @default(uuid()) @map("subscription_id") @db.Uuid
+  tenantId           String                      @map("tenant_id") @db.Uuid
+  planVersionId      String                      @map("plan_version_id") @db.Uuid
+  status             SubscriptionLifecycleStatus @default(trialing)
+  trialEndsAt        DateTime?                   @map("trial_ends_at") @db.Timestamptz(6)
+  periodStart        DateTime                    @map("period_start") @db.Timestamptz(6)
+  periodEnd          DateTime                    @map("period_end") @db.Timestamptz(6)
+  graceEndsAt        DateTime?                   @map("grace_ends_at") @db.Timestamptz(6)
+  cancelAtPeriodEnd  Boolean                     @default(false) @map("cancel_at_period_end")
+  renewalMode        RenewalMode                 @default(manual_invoice) @map("renewal_mode")
+  manualSecurityHold Boolean                     @default(false) @map("manual_security_hold")
+  version            BigInt                      @default(1)
+  createdAt          DateTime                    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime                    @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant      Tenant                @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  planVersion PlanVersion           @relation(fields: [planVersionId], references: [versionId])
+  changes     SubscriptionChange[]
+  invoices    SubscriptionInvoice[]
+
+  @@index([tenantId, status])
+  @@index([status, periodEnd])
+  @@map("subscriptions")
+}
+
+model SubscriptionChange {
+  changeId          String                   @id @default(uuid()) @map("change_id") @db.Uuid
+  tenantId          String                   @map("tenant_id") @db.Uuid
+  subscriptionId    String                   @map("subscription_id") @db.Uuid
+  fromPlanVersionId String                   @map("from_plan_version_id") @db.Uuid
+  toPlanVersionId   String                   @map("to_plan_version_id") @db.Uuid
+  changeKind        SubscriptionChangeKind   @map("change_kind")
+  timing            SubscriptionChangeTiming
+  status            SubscriptionChangeStatus @default(quoted)
+  quoteAmountPaisa  BigInt                   @default(0) @map("quote_amount_paisa")
+  creditPaisa       BigInt                   @default(0) @map("credit_paisa")
+  debitPaisa        BigInt                   @default(0) @map("debit_paisa")
+  billableOutlets   Int                      @default(1) @map("billable_outlets")
+  idempotencyKey    String                   @map("idempotency_key")
+  reason            String?
+  requestedById     String?                  @map("requested_by_id") @db.Uuid
+  effectiveAt       DateTime                 @map("effective_at") @db.Timestamptz(6)
+  expiresAt         DateTime                 @map("expires_at") @db.Timestamptz(6)
+  createdAt         DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant          Tenant       @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  subscription    Subscription @relation(fields: [subscriptionId], references: [subscriptionId], onDelete: Cascade)
+  fromPlanVersion PlanVersion  @relation("ChangeFromPlan", fields: [fromPlanVersionId], references: [versionId])
+  toPlanVersion   PlanVersion  @relation("ChangeToPlan", fields: [toPlanVersionId], references: [versionId])
+
+  @@unique([tenantId, idempotencyKey])
+  @@index([subscriptionId, status])
+  @@map("subscription_changes")
+}
+
+model SubscriptionInvoice {
+  invoiceId      String                    @id @default(uuid()) @map("invoice_id") @db.Uuid
+  invoiceNumber  String                    @unique @map("invoice_number")
+  tenantId       String                    @map("tenant_id") @db.Uuid
+  subscriptionId String                    @map("subscription_id") @db.Uuid
+  planVersionId  String                    @map("plan_version_id") @db.Uuid
+  periodKey      String                    @map("period_key")
+  kind           SubscriptionInvoiceKind
+  status         SubscriptionInvoiceStatus @default(open)
+  subtotalPaisa  BigInt                    @map("subtotal_paisa")
+  creditPaisa    BigInt                    @default(0) @map("credit_paisa")
+  taxPaisa       BigInt                    @default(0) @map("tax_paisa")
+  totalPaisa     BigInt                    @map("total_paisa")
+  paidPaisa      BigInt                    @default(0) @map("paid_paisa")
+  currency       String                    @default("NPR")
+  dueAt          DateTime                  @map("due_at") @db.Timestamptz(6)
+  issuedAt       DateTime                  @default(now()) @map("issued_at") @db.Timestamptz(6)
+  paidAt         DateTime?                 @map("paid_at") @db.Timestamptz(6)
+  snapshot       Json                      @default("{}")
+  version        BigInt                    @default(1)
+  createdAt      DateTime                  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime                  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant       Tenant                       @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  subscription Subscription                 @relation(fields: [subscriptionId], references: [subscriptionId], onDelete: Cascade)
+  planVersion  PlanVersion                  @relation(fields: [planVersionId], references: [versionId])
+  lines        SubscriptionInvoiceLine[]
+  payments     SubscriptionBillingPayment[]
+
+  @@unique([tenantId, periodKey, kind])
+  @@index([tenantId, status])
+  @@index([status, dueAt])
+  @@map("subscription_invoices")
+}
+
+model SubscriptionInvoiceLine {
+  lineId         String  @id @default(uuid()) @map("line_id") @db.Uuid
+  invoiceId      String  @map("invoice_id") @db.Uuid
+  tenantId       String  @map("tenant_id") @db.Uuid
+  description    String
+  quantity       Int     @default(1)
+  unitPricePaisa BigInt  @map("unit_price_paisa")
+  amountPaisa    BigInt  @map("amount_paisa")
+  isCredit       Boolean @default(false) @map("is_credit")
+
+  invoice SubscriptionInvoice @relation(fields: [invoiceId], references: [invoiceId], onDelete: Cascade)
+  tenant  Tenant              @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  @@index([invoiceId])
+  @@map("subscription_invoice_lines")
+}
+
+model SubscriptionBillingPayment {
+  billingPaymentId String                    @id @default(uuid()) @map("billing_payment_id") @db.Uuid
+  invoiceId        String                    @map("invoice_id") @db.Uuid
+  tenantId         String                    @map("tenant_id") @db.Uuid
+  method           SubscriptionBillingMethod
+  amountPaisa      BigInt                    @map("amount_paisa")
+  referenceNo      String?                   @map("reference_no")
+  status           BillingPaymentStatus      @default(pending)
+  verifiedById     String?                   @map("verified_by_id") @db.Uuid
+  verifiedAt       DateTime?                 @map("verified_at") @db.Timestamptz(6)
+  notes            String?
+  idempotencyKey   String                    @map("idempotency_key")
+  createdAt        DateTime                  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  invoice SubscriptionInvoice @relation(fields: [invoiceId], references: [invoiceId], onDelete: Cascade)
+  tenant  Tenant              @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  @@unique([tenantId, idempotencyKey])
+  @@index([invoiceId, status])
+  @@map("subscription_billing_payments")
+}
+
+model SupportAccessGrant {
+  grantId     String             @id @default(uuid()) @map("grant_id") @db.Uuid
+  tenantId    String             @map("tenant_id") @db.Uuid
+  actorId     String             @map("actor_id") @db.Uuid
+  scope       SupportAccessScope @default(read_only)
+  reason      String
+  ticketRef   String?            @map("ticket_ref")
+  expiresAt   DateTime           @map("expires_at") @db.Timestamptz(6)
+  revokedAt   DateTime?          @map("revoked_at") @db.Timestamptz(6)
+  revokedById String?            @map("revoked_by_id") @db.Uuid
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  @@index([tenantId, actorId, expiresAt])
+  @@map("support_access_grants")
+}

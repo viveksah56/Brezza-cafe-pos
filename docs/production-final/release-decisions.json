@@ -1,0 +1,97 @@
+{
+  "program": "BREZZA-PRODUCTION-FINAL-001",
+  "executedAt": "2026-12-14T18:34:37.269Z",
+  "totalDecisions": 15,
+  "decisions": [
+    {
+      "id": 1,
+      "scope": "Local development",
+      "decision": "GO",
+      "blockers": "None"
+    },
+    {
+      "id": 2,
+      "scope": "Local production-equivalent deployment",
+      "decision": "CONDITIONAL_GO",
+      "blockers": "Docker CLI not installed on local macOS host (native prod builds PASS)"
+    },
+    {
+      "id": 3,
+      "scope": "Synthetic café pilot",
+      "decision": "GO",
+      "blockers": "None (82/82 backend + 9/9 integrated E2E + 0 DB orphans PASS)"
+    },
+    {
+      "id": 4,
+      "scope": "Hosted staging",
+      "decision": "NOT_VERIFIED",
+      "blockers": "EXT-01..EXT-03 (Provisioned cloud staging, managed PostgreSQL, TLS)"
+    },
+    {
+      "id": 5,
+      "scope": "Controlled live café pilot",
+      "decision": "CONDITIONAL_GO",
+      "blockers": "Hosted staging, off-host backup/PITR drill, merchant consent, on-site 58mm/80mm printer test (EXT-08), legal clearance"
+    },
+    {
+      "id": 6,
+      "scope": "Commercial web cash POS",
+      "decision": "CONDITIONAL_GO",
+      "blockers": "Hosted production infra, WAL PITR, 15m/60m k6 load tests, IRD/VAT legal clearance, Stage 1 pilot sign-off"
+    },
+    {
+      "id": 7,
+      "scope": "Offline cash operations",
+      "decision": "CONDITIONAL_GO",
+      "blockers": "Local Dexie/outbox & SYNC-001..011 PASS; requires hosted staging & Stage 1 pilot verification"
+    },
+    {
+      "id": 8,
+      "scope": "Manual payment methods (Static QR / Bank / External Card)",
+      "decision": "CONDITIONAL_GO",
+      "blockers": "Merchant evidence policy & non-PCI guardrails PASS locally; requires merchant SOP sign-off in pilot"
+    },
+    {
+      "id": 9,
+      "scope": "Fonepay",
+      "decision": "NO_GO",
+      "blockers": "EXT-04 (Official merchant UAT contract, live credentials, sandbox verification)"
+    },
+    {
+      "id": 10,
+      "scope": "eSewa",
+      "decision": "NO_GO",
+      "blockers": "EXT-05 (Reachable sandbox host, live merchant product code & signing secret)"
+    },
+    {
+      "id": 11,
+      "scope": "Khalti",
+      "decision": "NO_GO",
+      "blockers": "EXT-05 (Reachable sandbox host, live merchant API secret key)"
+    },
+    {
+      "id": 12,
+      "scope": "NEPALPAY QR",
+      "decision": "NO_GO",
+      "blockers": "EXT-04 (Official NCHL / acquiring bank technical specification & certification)"
+    },
+    {
+      "id": 13,
+      "scope": "Refund operations",
+      "decision": "CONDITIONAL_GO",
+      "blockers": "Cash & internal refund reservation engine PASS; provider API refunds blocked with gateways"
+    },
+    {
+      "id": 14,
+      "scope": "Paid SaaS checkout",
+      "decision": "NO_GO",
+      "blockers": "EXT-06 (Platform merchant account approval & qualified commercial gateway)"
+    },
+    {
+      "id": 15,
+      "scope": "Full commercial launch",
+      "decision": "NO_GO",
+      "blockers": "All external prerequisites (EXT-01..EXT-10), Nepal legal/IRD clearance, physical hardware & Stage 1/2 pilot acceptance"
+    }
+  ]
+}

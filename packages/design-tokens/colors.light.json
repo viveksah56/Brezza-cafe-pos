@@ -1,0 +1,23 @@
+{
+  "background": "#FDFBF7",
+  "card": "#FFFFFF",
+  "foreground": "#21150F",
+  "primary": "#00515B",
+  "primaryForeground": "#FFFFFF",
+  "primaryHover": "#003C44",
+  "primaryActive": "#002E35",
+  "secondary": "#E5F4F4",
+  "secondaryForeground": "#00515B",
+  "secondaryHover": "#D2E9E9",
+  "accentSolid": "#923611",
+  "accentSolidForeground": "#FFFFFF",
+  "muted": "#F3F4F2",
+  "mutedForeground": "#435357",
+  "border": "#DCE5E3",
+  "input": "#435357",
+  "sidebar": "#00515B",
+  "success": "#14532D",
+  "warning": "#713F12",
+  "destructive": "#991B1B",
+  "info": "#1E40AF"
+}

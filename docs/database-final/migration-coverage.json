@@ -1,0 +1,39 @@
+{
+  "auditId": "BREZZA-DATABASE-FINAL-001",
+  "executedAt": "2026-12-14T18:00:23.503Z",
+  "totalMigrations": 8,
+  "migrations": [
+    {
+      "migration": "20261207041500_init_schema",
+      "status": "APPLIED_VERIFIED"
+    },
+    {
+      "migration": "20261207041600_rls_and_security",
+      "status": "APPLIED_VERIFIED"
+    },
+    {
+      "migration": "20261207050000_phase2_menu_pricing_orders_expand",
+      "status": "APPLIED_VERIFIED"
+    },
+    {
+      "migration": "20261207050534_phase6_sync_crm_loyalty",
+      "status": "APPLIED_VERIFIED"
+    },
+    {
+      "migration": "20261207060000_phase3_payments_shifts_kot_receipts",
+      "status": "APPLIED_VERIFIED"
+    },
+    {
+      "migration": "20261207070000_phase5_subscriptions_inventory",
+      "status": "APPLIED_VERIFIED"
+    },
+    {
+      "migration": "20261207120540_phase8_expenses",
+      "status": "APPLIED_VERIFIED"
+    },
+    {
+      "migration": "20261214000000_phase17_performance_indexes",
+      "status": "APPLIED_VERIFIED"
+    }
+  ]
+}

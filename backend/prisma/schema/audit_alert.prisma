@@ -1,0 +1,25 @@
+enum AuditAlertStatus {
+  open
+  acknowledged
+  dismissed
+}
+
+model AuditAlert {
+  alertId        String           @id @default(uuid()) @db.Uuid
+  slug           String           @unique
+  tenantId       String           @map("tenant_id") @db.Uuid
+  ruleId         String           @map("rule_id") @db.Uuid
+  auditId        BigInt           @map("event_id")
+  status         AuditAlertStatus @default(open)
+  acknowledgedBy String?          @map("acknowledged_by") @db.Uuid
+  acknowledgedAt DateTime?        @map("acknowledged_at") @db.Timestamptz(6)
+  note           String?
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  rule         AuditRule @relation(fields: [ruleId], references: [ruleId], onDelete: Cascade)
+  auditLog     AuditLog  @relation(fields: [auditId], references: [auditId], onDelete: Cascade)
+  acknowledger User?     @relation("AlertAcknowledger", fields: [acknowledgedBy], references: [userId], onDelete: SetNull)
+
+  @@index([tenantId, status, createdAt])
+  @@map("audit_alerts")
+}

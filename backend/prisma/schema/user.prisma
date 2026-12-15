@@ -1,0 +1,60 @@
+enum UserRole {
+  platform_admin
+  admin
+  owner
+  branch_manager
+  manager
+  cashier
+  barista
+  waiter
+  employee
+  accountant
+  inventory_manager
+}
+
+enum UserStatus {
+  active
+  inactive
+  suspended
+}
+
+model User {
+  userId            String     @id @default(uuid()) @db.Uuid
+  slug              String     @unique
+  tenantId          String     @map("tenant_id") @db.Uuid
+  outletId          String?    @map("outlet_id") @db.Uuid
+  name              String
+  email             String?
+  phone             String?
+  role              UserRole
+  roleId            String?    @map("role_id") @db.Uuid
+  pinHash           String?    @map("pin_hash")
+  passwordHash      String?    @map("password_hash")
+  failedPinAttempts Int        @default(0) @map("failed_pin_attempts")
+  pinLockedUntil    DateTime?  @map("pin_locked_until") @db.Timestamptz(6)
+  isActive          Boolean    @default(true) @map("is_active")
+  isVerified        Boolean    @default(false) @map("is_verified")
+  status            UserStatus @default(active)
+  deletedAt         DateTime?  @map("deleted_at") @db.Timestamptz(6)
+  version           BigInt     @default(1)
+  createdAt         DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant             Tenant         @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet             Outlet?        @relation(fields: [outletId], references: [outletId], onDelete: SetNull)
+  roleRef            Role?          @relation(fields: [roleId], references: [roleId], onDelete: SetNull)
+  refreshTokens      RefreshToken[]
+  auditLogs                  AuditLog[]            @relation("AuditActor")
+  approvedAuditLogs          AuditLog[]            @relation("AuditApprover")
+  acknowledgedAlerts         AuditAlert[]          @relation("AlertAcknowledger")
+  recordedSubscriptionPayments SubscriptionPayment[]
+  assignedSupportCases       SupportCase[]
+  shifts                     Shift[]               @relation("ShiftOperator")
+  createdOrders              CafeOrder[]           @relation("OrderCreator")
+  createdExpenses            Expense[]             @relation("ExpenseCreator")
+  approvedExpenses           Expense[]             @relation("ExpenseApprover")
+
+  @@index([tenantId, role])
+  @@index([tenantId, email])
+  @@map("users")
+}

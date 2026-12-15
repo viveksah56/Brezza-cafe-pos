@@ -1,0 +1,23 @@
+{
+  "auditId": "BREZZA-GLOBAL-REDESIGN-002",
+  "executedAt": "2026-12-14T18:42:05.075Z",
+  "references": [
+    "https://kombai.com/gallery",
+    "https://21st.dev"
+  ],
+  "globalCssModules": [
+    "frontend/src/styles/globals.css",
+    "frontend/src/styles/tokens.css",
+    "frontend/src/styles/typography.css",
+    "frontend/src/styles/components.css",
+    "frontend/src/styles/print.css"
+  ],
+  "routesCovered": 186,
+  "sharedComponentsAudited": 49,
+  "contrastChecks": "138/138 PASS",
+  "viewportsVerified": "14/14 (0px overflow)",
+  "axeLightDarkChecks": "26/26 (0 violations)",
+  "eslintErrors": 0,
+  "buildStatus": "PASS (355ms)",
+  "visualQaSpecStatus": "PASS (33.8s)"
+}

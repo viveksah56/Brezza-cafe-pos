@@ -1,0 +1,27 @@
+{
+  "qualificationId": "BREZZA-FINAL-001",
+  "generatedAt": "2026-12-13T21:45:00Z",
+  "gates": {
+    "functional": { "decision": "GO", "scope": "local", "evidence": "7/7 role E2E suites + phase1-7 backend suites PASS" },
+    "financial": { "decision": "GO", "scope": "local", "evidence": "Integer-paisa BigInt P&L, COGS, shifts, Udharo, and restore parity verified" },
+    "security": { "decision": "CONDITIONAL_GO", "scope": "local", "blocker": "POST-006: Remediate exceljs@4.4.0 transitive unzipper high vuln (GHSA-2756-j7rr-9464)" },
+    "tenantIsolation": { "decision": "GO", "scope": "local", "evidence": "chiyapos_runtime non-superuser (rolbypassrls=false) + 89 FORCE RLS tables verified" },
+    "offline": { "decision": "GO", "scope": "local", "evidence": "Dexie/IndexedDB outbox + test:phase6 sync idempotency + KDS/Waiter stale-queue guards" },
+    "performance": { "decision": "CONDITIONAL_GO", "scope": "local", "blocker": "Staging k6 load/endurance test and Chrome Lighthouse lab audit pending" },
+    "infrastructure": { "decision": "NO_GO", "scope": "hosted", "blocker": "Hosted cloud infra, Docker runtime build, DNS, TLS, and managed PG 18 PITR not provisioned" },
+    "recovery": { "decision": "CONDITIONAL_GO", "scope": "local", "evidence": "Local 29.28MB AES-256 backup (2s) + isolated restore drill (3s, 100% parity) PASS; target-env drill pending" },
+    "integrations": { "decision": "NO_GO", "scope": "hosted", "blocker": "Live payment gateways (Khalti/eSewa/Fonepay/NEPALPAY), SMTP email, and physical 58mm/80mm printers pending" },
+    "legal": { "decision": "NO_GO", "scope": "commercial", "blocker": "Nepal legal counsel sign-off on ToS/Privacy, PAN/VAT, NRB, and IRD/CBMS scope pending" },
+    "pilot": { "decision": "NO_GO", "scope": "pilot", "blocker": "Requires hosted pilot infra, target restore drill, POST-006 fix, physical printer test, legal approval & café consent" },
+    "support": { "decision": "GO", "scope": "runbooks", "evidence": "Operational runbooks under docs/runbooks/ and EN/NE incident templates completed" }
+  },
+  "scopeDecisions": {
+    "localDevelopment": "GO",
+    "stagingDeployment": "NO_GO",
+    "controlledPilot": "NO_GO",
+    "cashOnlyProduction": "NO_GO",
+    "digitalPayments": "NO_GO",
+    "paidSaasSubscriptions": "NO_GO",
+    "fullCommercialRelease": "NO_GO"
+  }
+}

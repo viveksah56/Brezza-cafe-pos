@@ -1,0 +1,20 @@
+{
+  "pilotId": "BREZZA-PILOT-001",
+  "internalSimulationSuites": {
+    "phase1": { "passed": 4, "failed": 0 },
+    "phase2": { "passed": 6, "failed": 0 },
+    "phase3": { "passed": 3, "failed": 0 },
+    "phase5": { "passed": 3, "failed": 0 },
+    "phase6": { "passed": 3, "failed": 0 },
+    "phase7": { "passed": 8, "failed": 0 },
+    "subscriptionMaster": { "passed": 3, "failed": 0 },
+    "listOptimization": { "passed": 2, "failed": 0 }
+  },
+  "financialReconciliation": {
+    "paidOrders": 17993,
+    "paidOrderTotalPaisa": "2653562304",
+    "settledPaymentsTotalPaisa": "2653562304",
+    "reconciled": true
+  },
+  "liveCafeParticipants": 0
+}

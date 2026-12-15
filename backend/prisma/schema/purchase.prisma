@@ -1,0 +1,269 @@
+enum PurchaseOrderStatus {
+  draft
+  approved
+  partially_received
+  received
+  cancelled
+}
+
+enum StockCountStatus {
+  draft
+  posted
+  cancelled
+}
+
+enum WasteKind {
+  raw_spoilage
+  prepared_void
+}
+
+enum StockTransferStatus {
+  draft
+  approved
+  dispatched
+  partially_received
+  received
+  cancelled
+}
+
+model Supplier {
+  supplierId String   @id @default(uuid()) @map("supplier_id") @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  code       String
+  name       String
+  phone      String?
+  email      String?
+  address    String?
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant         Tenant          @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  purchaseOrders PurchaseOrder[]
+
+  @@unique([tenantId, code])
+  @@unique([tenantId, supplierId])
+  @@map("suppliers")
+}
+
+model PurchaseOrder {
+  poId          String              @id @default(uuid()) @map("po_id") @db.Uuid
+  tenantId      String              @map("tenant_id") @db.Uuid
+  outletId      String              @map("outlet_id") @db.Uuid
+  supplierId    String              @map("supplier_id") @db.Uuid
+  poNumber      String              @map("po_number")
+  status        PurchaseOrderStatus @default(draft)
+  subtotalPaisa BigInt              @default(0) @map("subtotal_paisa")
+  taxPaisa      BigInt              @default(0) @map("tax_paisa")
+  freightPaisa  BigInt              @default(0) @map("freight_paisa")
+  totalPaisa    BigInt              @default(0) @map("total_paisa")
+  notes         String?
+  approvedById  String?             @map("approved_by_id") @db.Uuid
+  approvedAt    DateTime?           @map("approved_at") @db.Timestamptz(6)
+  createdById   String              @map("created_by_id") @db.Uuid
+  version       BigInt              @default(1)
+  createdAt     DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant   Tenant              @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet   Outlet              @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  supplier Supplier            @relation(fields: [tenantId, supplierId], references: [tenantId, supplierId], onDelete: Restrict)
+  lines    PurchaseOrderLine[]
+  receipts GoodsReceipt[]
+
+  @@unique([tenantId, poNumber])
+  @@unique([tenantId, poId])
+  @@index([tenantId, outletId, status])
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderLine {
+  poLineId       String @id @default(uuid()) @map("po_line_id") @db.Uuid
+  tenantId       String @map("tenant_id") @db.Uuid
+  poId           String @map("po_id") @db.Uuid
+  ingredientId   String @map("ingredient_id") @db.Uuid
+  orderedMilli   BigInt @map("ordered_milli")
+  receivedMilli  BigInt @default(0) @map("received_milli")
+  unitCostPaisa  BigInt @map("unit_cost_paisa")
+  lineTotalPaisa BigInt @map("line_total_paisa")
+
+  tenant       Tenant             @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  po           PurchaseOrder      @relation(fields: [tenantId, poId], references: [tenantId, poId], onDelete: Cascade)
+  ingredient   Ingredient         @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Restrict)
+  receiptLines GoodsReceiptLine[]
+
+  @@unique([tenantId, poLineId])
+  @@index([tenantId, poId])
+  @@map("purchase_order_lines")
+}
+
+model GoodsReceipt {
+  receiptId       String   @id @default(uuid()) @map("receipt_id") @db.Uuid
+  tenantId        String   @map("tenant_id") @db.Uuid
+  outletId        String   @map("outlet_id") @db.Uuid
+  poId            String   @map("po_id") @db.Uuid
+  receiptNumber   String   @map("receipt_number")
+  idempotencyKey  String   @map("idempotency_key")
+  totalValuePaisa BigInt   @map("total_value_paisa")
+  notes           String?
+  receivedById    String   @map("received_by_id") @db.Uuid
+  receivedAt      DateTime @default(now()) @map("received_at") @db.Timestamptz(6)
+
+  tenant Tenant             @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet Outlet             @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  po     PurchaseOrder      @relation(fields: [tenantId, poId], references: [tenantId, poId], onDelete: Restrict)
+  lines  GoodsReceiptLine[]
+
+  @@unique([tenantId, idempotencyKey])
+  @@unique([tenantId, receiptNumber])
+  @@unique([tenantId, receiptId])
+  @@map("goods_receipts")
+}
+
+model GoodsReceiptLine {
+  receiptLineId      String @id @default(uuid()) @map("receipt_line_id") @db.Uuid
+  tenantId           String @map("tenant_id") @db.Uuid
+  receiptId          String @map("receipt_id") @db.Uuid
+  poLineId           String @map("po_line_id") @db.Uuid
+  ingredientId       String @map("ingredient_id") @db.Uuid
+  receivedMilli      BigInt @map("received_milli")
+  allocatedCostPaisa BigInt @map("allocated_cost_paisa")
+
+  tenant     Tenant            @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  receipt    GoodsReceipt      @relation(fields: [tenantId, receiptId], references: [tenantId, receiptId], onDelete: Cascade)
+  poLine     PurchaseOrderLine @relation(fields: [tenantId, poLineId], references: [tenantId, poLineId], onDelete: Restrict)
+  ingredient Ingredient        @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Restrict)
+
+  @@index([tenantId, receiptId])
+  @@map("goods_receipt_lines")
+}
+
+model StockCount {
+  countId               String           @id @default(uuid()) @map("count_id") @db.Uuid
+  tenantId              String           @map("tenant_id") @db.Uuid
+  outletId              String           @map("outlet_id") @db.Uuid
+  countNumber           String           @map("count_number")
+  status                StockCountStatus @default(draft)
+  ledgerVersionSnapshot BigInt           @default(0) @map("ledger_version_snapshot")
+  notes                 String?
+  createdById           String           @map("created_by_id") @db.Uuid
+  postedById            String?          @map("posted_by_id") @db.Uuid
+  postedAt              DateTime?        @map("posted_at") @db.Timestamptz(6)
+  version               BigInt           @default(1)
+  createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant           @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet Outlet           @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  lines  StockCountLine[]
+
+  @@unique([tenantId, countNumber])
+  @@unique([tenantId, countId])
+  @@map("stock_counts")
+}
+
+model StockCountLine {
+  countLineId   String @id @default(uuid()) @map("count_line_id") @db.Uuid
+  tenantId      String @map("tenant_id") @db.Uuid
+  countId       String @map("count_id") @db.Uuid
+  ingredientId  String @map("ingredient_id") @db.Uuid
+  expectedMilli BigInt @map("expected_milli")
+  countedMilli  BigInt @map("counted_milli")
+  varianceMilli BigInt @map("variance_milli")
+
+  tenant     Tenant     @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  count      StockCount @relation(fields: [tenantId, countId], references: [tenantId, countId], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Restrict)
+
+  @@unique([tenantId, countId, ingredientId])
+  @@map("stock_count_lines")
+}
+
+model StockAdjustment {
+  adjustmentId       String   @id @default(uuid()) @map("adjustment_id") @db.Uuid
+  tenantId           String   @map("tenant_id") @db.Uuid
+  outletId           String   @map("outlet_id") @db.Uuid
+  ingredientId       String   @map("ingredient_id") @db.Uuid
+  quantityDeltaMilli BigInt   @map("quantity_delta_milli")
+  valueDeltaPaisa    BigInt   @map("value_delta_paisa")
+  reason             String
+  approvedById       String   @map("approved_by_id") @db.Uuid
+  createdById        String   @map("created_by_id") @db.Uuid
+  idempotencyKey     String   @map("idempotency_key")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant     Tenant     @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet     Outlet     @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Restrict)
+
+  @@unique([tenantId, idempotencyKey])
+  @@map("stock_adjustments")
+}
+
+model WasteRecord {
+  wasteId        String    @id @default(uuid()) @map("waste_id") @db.Uuid
+  tenantId       String    @map("tenant_id") @db.Uuid
+  outletId       String    @map("outlet_id") @db.Uuid
+  ingredientId   String    @map("ingredient_id") @db.Uuid
+  quantityMilli  BigInt    @map("quantity_milli")
+  costValuePaisa BigInt    @map("cost_value_paisa")
+  wasteKind      WasteKind @default(raw_spoilage) @map("waste_kind")
+  reason         String
+  operatorId     String    @map("operator_id") @db.Uuid
+  approvedById   String?   @map("approved_by_id") @db.Uuid
+  orderId        String?   @map("order_id") @db.Uuid
+  idempotencyKey String    @map("idempotency_key")
+  occurredAt     DateTime  @default(now()) @map("occurred_at") @db.Timestamptz(6)
+
+  tenant     Tenant     @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet     Outlet     @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Restrict)
+
+  @@unique([tenantId, idempotencyKey])
+  @@map("waste_records")
+}
+
+model StockTransfer {
+  transferId     String              @id @default(uuid()) @map("transfer_id") @db.Uuid
+  tenantId       String              @map("tenant_id") @db.Uuid
+  fromOutletId   String              @map("from_outlet_id") @db.Uuid
+  toOutletId     String              @map("to_outlet_id") @db.Uuid
+  transferNumber String              @map("transfer_number")
+  status         StockTransferStatus @default(draft)
+  notes          String?
+  dispatchedById String?             @map("dispatched_by_id") @db.Uuid
+  dispatchedAt   DateTime?           @map("dispatched_at") @db.Timestamptz(6)
+  receivedById   String?             @map("received_by_id") @db.Uuid
+  receivedAt     DateTime?           @map("received_at") @db.Timestamptz(6)
+  version        BigInt              @default(1)
+  createdAt      DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant     Tenant              @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  fromOutlet Outlet              @relation("TransferFromOutlet", fields: [fromOutletId], references: [outletId], onDelete: Restrict)
+  toOutlet   Outlet              @relation("TransferToOutlet", fields: [toOutletId], references: [outletId], onDelete: Restrict)
+  lines      StockTransferLine[]
+
+  @@unique([tenantId, transferNumber])
+  @@unique([tenantId, transferId])
+  @@index([tenantId, status])
+  @@map("stock_transfers")
+}
+
+model StockTransferLine {
+  transferLineId       String @id @default(uuid()) @map("transfer_line_id") @db.Uuid
+  tenantId             String @map("tenant_id") @db.Uuid
+  transferId           String @map("transfer_id") @db.Uuid
+  ingredientId         String @map("ingredient_id") @db.Uuid
+  requestedMilli       BigInt @map("requested_milli")
+  dispatchedMilli      BigInt @default(0) @map("dispatched_milli")
+  receivedMilli        BigInt @default(0) @map("received_milli")
+  dispatchedValuePaisa BigInt @default(0) @map("dispatched_value_paisa")
+  receivedValuePaisa   BigInt @default(0) @map("received_value_paisa")
+
+  tenant     Tenant        @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  transfer   StockTransfer @relation(fields: [tenantId, transferId], references: [tenantId, transferId], onDelete: Cascade)
+  ingredient Ingredient    @relation(fields: [tenantId, ingredientId], references: [tenantId, ingredientId], onDelete: Restrict)
+
+  @@unique([tenantId, transferId, ingredientId])
+  @@map("stock_transfer_lines")
+}

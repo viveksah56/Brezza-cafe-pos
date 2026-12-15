@@ -1,0 +1,12 @@
+model AuditSeal {
+  sealId       BigInt   @id @default(autoincrement())
+  tenantId     String   @map("tenant_id") @db.Uuid
+  fromEventId  BigInt   @map("from_event_id")
+  toEventId    BigInt   @map("to_event_id")
+  rootHash     String   @map("root_hash")
+  prevSealHash String?  @map("prev_seal_hash")
+  sealedAt     DateTime @default(now()) @map("sealed_at") @db.Timestamptz(6)
+
+  @@index([tenantId, sealedAt])
+  @@map("audit_seals")
+}

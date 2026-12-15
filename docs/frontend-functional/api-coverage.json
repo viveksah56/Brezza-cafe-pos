@@ -1,0 +1,1104 @@
+{
+  "auditId": "BREZZA-FRONTEND-FUNCTIONAL-001",
+  "executedAt": "2026-12-14T17:24:55.602Z",
+  "centralizedAxiosClients": [
+    "frontend/src/lib/api/http-client.ts"
+  ],
+  "backendRouteFiles": 22,
+  "backendEndpointsTotal": 269,
+  "frontendApiModules": 25,
+  "frontendApiCallsTotal": 218,
+  "unmatchedFrontendCalls": 0,
+  "calls": [
+    {
+      "file": "features/audit/api/audit.api.ts",
+      "method": "GET",
+      "path": "/audit/verify"
+    },
+    {
+      "file": "features/audit/api/audit.api.ts",
+      "method": "GET",
+      "path": "/audit/events"
+    },
+    {
+      "file": "features/audit/api/audit.api.ts",
+      "method": "GET",
+      "path": "/audit/alerts"
+    },
+    {
+      "file": "features/audit/api/audit.api.ts",
+      "method": "PATCH",
+      "path": "/audit/alerts/${slug}"
+    },
+    {
+      "file": "features/audit/api/audit.api.ts",
+      "method": "POST",
+      "path": "/audit/exports"
+    },
+    {
+      "file": "features/audit/api/audit.api.ts",
+      "method": "GET",
+      "path": "/subscription/support-grants"
+    },
+    {
+      "file": "features/audit/api/audit.api.ts",
+      "method": "POST",
+      "path": "/subscription/support-grants"
+    },
+    {
+      "file": "features/audit/api/audit.api.ts",
+      "method": "POST",
+      "path": "/subscription/support-grants/${grantId}/revoke"
+    },
+    {
+      "file": "features/auth/api/auth.api.ts",
+      "method": "POST",
+      "path": "/auth/login"
+    },
+    {
+      "file": "features/auth/api/auth.api.ts",
+      "method": "POST",
+      "path": "/auth/pin-login"
+    },
+    {
+      "file": "features/auth/api/auth.api.ts",
+      "method": "GET",
+      "path": "/auth/me"
+    },
+    {
+      "file": "features/auth/api/auth.api.ts",
+      "method": "POST",
+      "path": "/auth/logout"
+    },
+    {
+      "file": "features/auth/api/auth.api.ts",
+      "method": "POST",
+      "path": "/auth/register"
+    },
+    {
+      "file": "features/auth/api/auth.api.ts",
+      "method": "POST",
+      "path": "/auth/forgot-password"
+    },
+    {
+      "file": "features/auth/api/auth.api.ts",
+      "method": "POST",
+      "path": "/auth/reset-password"
+    },
+    {
+      "file": "features/cashier/api/cashier.api.ts",
+      "method": "GET",
+      "path": "/cashier/dashboard"
+    },
+    {
+      "file": "features/cashier/api/cashier.api.ts",
+      "method": "GET",
+      "path": "/cashier/register"
+    },
+    {
+      "file": "features/cashier/api/cashier.api.ts",
+      "method": "POST",
+      "path": "/shifts/open"
+    },
+    {
+      "file": "features/cashier/api/cashier.api.ts",
+      "method": "POST",
+      "path": "/shifts/${encodeURIComponent(input.shiftId)}/cash-movements"
+    },
+    {
+      "file": "features/cashier/api/cashier.api.ts",
+      "method": "POST",
+      "path": "/shifts/${encodeURIComponent(input.shiftId)}/close"
+    },
+    {
+      "file": "features/cashier/api/cashier.api.ts",
+      "method": "GET",
+      "path": "/cashier/export/shift.${format}"
+    },
+    {
+      "file": "features/customers/api/customers.api.ts",
+      "method": "GET",
+      "path": "/customers"
+    },
+    {
+      "file": "features/customers/api/customers.api.ts",
+      "method": "POST",
+      "path": "/customers"
+    },
+    {
+      "file": "features/customers/api/customers.api.ts",
+      "method": "GET",
+      "path": "/customers/${customerId}"
+    },
+    {
+      "file": "features/customers/api/customers.api.ts",
+      "method": "PATCH",
+      "path": "/customers/${customerId}/credit-policy"
+    },
+    {
+      "file": "features/customers/api/customers.api.ts",
+      "method": "POST",
+      "path": "/customers/${customerId}/credit-repayments"
+    },
+    {
+      "file": "features/customers/api/customers.api.ts",
+      "method": "POST",
+      "path": "/customers/${customerId}/consents"
+    },
+    {
+      "file": "features/expenses/api/expenses.api.ts",
+      "method": "GET",
+      "path": "/expenses/categories"
+    },
+    {
+      "file": "features/expenses/api/expenses.api.ts",
+      "method": "POST",
+      "path": "/expenses/categories"
+    },
+    {
+      "file": "features/expenses/api/expenses.api.ts",
+      "method": "GET",
+      "path": "/expenses"
+    },
+    {
+      "file": "features/expenses/api/expenses.api.ts",
+      "method": "POST",
+      "path": "/expenses"
+    },
+    {
+      "file": "features/expenses/api/expenses.api.ts",
+      "method": "POST",
+      "path": "/expenses/${slug}/${action}"
+    },
+    {
+      "file": "features/finance/api/finance.api.ts",
+      "method": "GET",
+      "path": "/finance/overview"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/inventory/ingredients"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/ingredients"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/inventory/movements"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/inventory/alerts"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/waste"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/reports/profitability"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/reports/inventory"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/inventory/dashboard/summary"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/opening-stock"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/inventory/suppliers"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/suppliers"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/inventory/purchase-orders"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/purchase-orders"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/purchase-orders/${poId}/approve"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/purchase-orders/${poId}/receipts"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/inventory/counts"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/counts"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/counts/${countId}/post"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/inventory/adjustments"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/adjustments"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/inventory/waste"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "POST",
+      "path": "/inventory/alerts/${alertId}/acknowledge"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/inventory/purchase-orders/${poId}/grn.pdf"
+    },
+    {
+      "file": "features/inventory/api/inventory.api.ts",
+      "method": "GET",
+      "path": "/reports/inventory/export.xlsx"
+    },
+    {
+      "file": "features/manager/api/manager.api.ts",
+      "method": "GET",
+      "path": "/manager/dashboard"
+    },
+    {
+      "file": "features/manager/api/manager.api.ts",
+      "method": "GET",
+      "path": "/manager/outlets"
+    },
+    {
+      "file": "features/manager/api/manager.api.ts",
+      "method": "GET",
+      "path": "/manager/operations"
+    },
+    {
+      "file": "features/manager/api/manager.api.ts",
+      "method": "GET",
+      "path": "/manager/approvals"
+    },
+    {
+      "file": "features/manager/api/manager.api.ts",
+      "method": "POST",
+      "path": "/manager/approvals/${input.type}/${encodeURIComponent(input.id)}/decision"
+    },
+    {
+      "file": "features/manager/api/manager.api.ts",
+      "method": "GET",
+      "path": "/manager/export/operations.${format}"
+    },
+    {
+      "file": "features/menu/api/menu.api.ts",
+      "method": "GET",
+      "path": "/menu/categories"
+    },
+    {
+      "file": "features/menu/api/menu.api.ts",
+      "method": "POST",
+      "path": "/menu/categories"
+    },
+    {
+      "file": "features/menu/api/menu.api.ts",
+      "method": "GET",
+      "path": "/menu/items"
+    },
+    {
+      "file": "features/menu/api/menu.api.ts",
+      "method": "POST",
+      "path": "/menu/items"
+    },
+    {
+      "file": "features/menu/api/menu.api.ts",
+      "method": "PATCH",
+      "path": "/menu/items/${itemId}"
+    },
+    {
+      "file": "features/menu/api/menu.api.ts",
+      "method": "POST",
+      "path": "/menu/items/${itemId}/archive"
+    },
+    {
+      "file": "features/menu/api/menu.api.ts",
+      "method": "PUT",
+      "path": "/menu/items/${itemId}/outlet-overrides/${outletId}"
+    },
+    {
+      "file": "features/menu/api/menu.api.ts",
+      "method": "GET",
+      "path": "/menu/modifier-groups"
+    },
+    {
+      "file": "features/menu/api/menu.api.ts",
+      "method": "GET",
+      "path": "/pos/catalog"
+    },
+    {
+      "file": "features/multi-outlet/api/multi-outlet.api.ts",
+      "method": "GET",
+      "path": "/outlets/multi-outlet-summary"
+    },
+    {
+      "file": "features/multi-outlet/api/multi-outlet.api.ts",
+      "method": "GET",
+      "path": "/menu/items"
+    },
+    {
+      "file": "features/multi-outlet/api/multi-outlet.api.ts",
+      "method": "PUT",
+      "path": "/menu/items/${payload.itemId}/outlet-overrides/${payload.outletId}"
+    },
+    {
+      "file": "features/multi-outlet/api/multi-outlet.api.ts",
+      "method": "GET",
+      "path": "/inventory/ingredients"
+    },
+    {
+      "file": "features/multi-outlet/api/multi-outlet.api.ts",
+      "method": "GET",
+      "path": "/inventory/balances"
+    },
+    {
+      "file": "features/multi-outlet/api/multi-outlet.api.ts",
+      "method": "GET",
+      "path": "/inventory/transfers"
+    },
+    {
+      "file": "features/multi-outlet/api/multi-outlet.api.ts",
+      "method": "POST",
+      "path": "/inventory/transfers"
+    },
+    {
+      "file": "features/multi-outlet/api/multi-outlet.api.ts",
+      "method": "POST",
+      "path": "/inventory/transfers/${transferId}/dispatch"
+    },
+    {
+      "file": "features/multi-outlet/api/multi-outlet.api.ts",
+      "method": "POST",
+      "path": "/inventory/transfers/${payload.transferId}/receive"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/payment-configs"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/payments/methods"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "POST",
+      "path": "/payment-configs"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "POST",
+      "path": "/payment-configs/${configId}/test"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "POST",
+      "path": "/payment-configs/${configId}/activate"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "DELETE",
+      "path": "/payment-configs/${configId}/override"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/orders/${orderId}/bills"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "POST",
+      "path": "/orders/${orderId}/bills/split"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "POST",
+      "path": "/bills/${billId}/payment-intents"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "POST",
+      "path": "/payment-intents/${intentId}/verify"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/orders/${orderId}/payments"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "POST",
+      "path": "/payments/${paymentId}/refunds"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "POST",
+      "path": "/refunds/${refundId}/approve"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/payments/workspace/summary"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/payments/transactions"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/payments/pending"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/payments/refunds"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "POST",
+      "path": "/payment-intents/${intentId}/cancel"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/payments/health"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/payments/uat/status"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "GET",
+      "path": "/payments/operations"
+    },
+    {
+      "file": "features/payments/api/payments.api.ts",
+      "method": "POST",
+      "path": "/payments/operations/recovery-sweep"
+    },
+    {
+      "file": "features/platform-admin/api/admin-cafes.api.ts",
+      "method": "GET",
+      "path": "/admin/cafes"
+    },
+    {
+      "file": "features/platform-admin/api/admin-cafes.api.ts",
+      "method": "POST",
+      "path": "/admin/cafes"
+    },
+    {
+      "file": "features/platform-admin/api/admin-cafes.api.ts",
+      "method": "PATCH",
+      "path": "/admin/cafes/${slug}/subscription"
+    },
+    {
+      "file": "features/platform-admin/api/admin-cafes.api.ts",
+      "method": "GET",
+      "path": "/admin/cafes/${slug}/payments"
+    },
+    {
+      "file": "features/platform-admin/api/admin-cafes.api.ts",
+      "method": "POST",
+      "path": "/admin/cafes/${slug}/payments"
+    },
+    {
+      "file": "features/platform-admin/api/admin-cafes.api.ts",
+      "method": "GET",
+      "path": "/admin/activity"
+    },
+    {
+      "file": "features/platform-admin/api/admin-devices.api.ts",
+      "method": "GET",
+      "path": "/admin/devices"
+    },
+    {
+      "file": "features/platform-admin/api/admin-devices.api.ts",
+      "method": "GET",
+      "path": "/admin/devices/${slug}"
+    },
+    {
+      "file": "features/platform-admin/api/admin-devices.api.ts",
+      "method": "POST",
+      "path": "/admin/devices/${payload.slug}/revoke"
+    },
+    {
+      "file": "features/platform-admin/api/admin-monitoring.api.ts",
+      "method": "GET",
+      "path": "/admin/monitoring"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "GET",
+      "path": "/admin/cafes/${slug}"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "POST",
+      "path": "/admin/cafes/${slug}/branches"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "POST",
+      "path": "/admin/cafes/${slug}/resend-invite"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "GET",
+      "path": "/admin/plans"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "POST",
+      "path": "/admin/plans"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "PATCH",
+      "path": "/admin/plans/${planId}"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "GET",
+      "path": "/admin/support"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "POST",
+      "path": "/admin/support"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "POST",
+      "path": "/admin/support/${caseSlug}/session"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "GET",
+      "path": "/admin/users"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "POST",
+      "path": "/admin/users"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "PATCH",
+      "path": "/admin/users/${slug}/status"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "GET",
+      "path": "/admin/settings"
+    },
+    {
+      "file": "features/platform-admin/api/admin-ops.api.ts",
+      "method": "PATCH",
+      "path": "/admin/settings"
+    },
+    {
+      "file": "features/platform-admin/api/platform-overview.api.ts",
+      "method": "GET",
+      "path": "/admin/overview"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/plans"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/plans"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/plans/${encodeURIComponent(versionId)}/publish"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/plans/${encodeURIComponent(planId)}/clone"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/plans/${encodeURIComponent(planId)}/archive"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/features"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/subscriptions"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/subscriptions/${encodeURIComponent(subscriptionId)}/suspend"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/subscriptions/${encodeURIComponent(subscriptionId)}/reactivate"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/billing/invoices"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/billing/invoices/${encodeURIComponent(invoiceId)}"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/billing/invoices/${encodeURIComponent(invoiceId)}/receipt.pdf"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/billing/invoices/${encodeURIComponent(invoiceId)}/report.xlsx"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/billing/invoices/export.${format}"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/billing/invoices/${encodeURIComponent(invoiceId)}/verify-payment"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/analytics/subscriptions"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/support/grants"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/support/grants"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/support/grants/${encodeURIComponent(grantId)}/revoke"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/admin/promotions"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/admin/promotions"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "PATCH",
+      "path": "/admin/promotions/${encodeURIComponent(id)}/toggle"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/admin/announcements"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/admin/announcements"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "PATCH",
+      "path": "/admin/announcements/${encodeURIComponent(id)}/publish"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/admin/email-config"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "PATCH",
+      "path": "/admin/email-config"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/subscriptions/assign"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/platform/tenants/${encodeURIComponent(tenantId)}/entitlements"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/tenants/${encodeURIComponent(tenantId)}/overrides"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "POST",
+      "path": "/platform/tenants/${encodeURIComponent(tenantId)}/overrides/${encodeURIComponent(overrideId)}/revoke"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/subscription/entitlements"
+    },
+    {
+      "file": "features/platform-admin/api/platform-saas.api.ts",
+      "method": "GET",
+      "path": "/subscription/usage"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "GET",
+      "path": "/dashboard"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "GET",
+      "path": "/pos/orders"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "GET",
+      "path": "/pos/orders/${encodeURIComponent(orderIdOrSlug)}"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/orders/quote"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/orders"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/orders/${orderId}/hold"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/orders/${orderId}/resume"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/orders/${orderId}/confirm"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/orders/${orderId}/cancel"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/orders/${slug}/pay"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/orders/${slug}/void"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/orders/${slug}/refund"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "GET",
+      "path": "/pos/kds"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "PATCH",
+      "path": "/pos/kds/${slug}/status"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "GET",
+      "path": "/pos/tables"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/tables"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "GET",
+      "path": "/pos/shift"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/shift/open"
+    },
+    {
+      "file": "features/pos/api/pos.api.ts",
+      "method": "POST",
+      "path": "/pos/shift/close"
+    },
+    {
+      "file": "features/printing/api/printing.api.ts",
+      "method": "GET",
+      "path": "/printing/jobs"
+    },
+    {
+      "file": "features/printing/api/printing.api.ts",
+      "method": "POST",
+      "path": "/printing/jobs/${encodeURIComponent(printJobId)}/reprint"
+    },
+    {
+      "file": "features/reports/api/reports.api.ts",
+      "method": "GET",
+      "path": "/reports/sales"
+    },
+    {
+      "file": "features/reports/api/reports.api.ts",
+      "method": "GET",
+      "path": "/reports/payments"
+    },
+    {
+      "file": "features/reports/api/reports.api.ts",
+      "method": "GET",
+      "path": "/reports/shifts"
+    },
+    {
+      "file": "features/reports/api/reports.api.ts",
+      "method": "GET",
+      "path": "/orders/${orderId}/receipt"
+    },
+    {
+      "file": "features/reports/api/reports.api.ts",
+      "method": "POST",
+      "path": "/receipts/${receiptId}/reprint"
+    },
+    {
+      "file": "features/reports/api/reports.api.ts",
+      "method": "GET",
+      "path": "/reports/export"
+    },
+    {
+      "file": "features/reports/api/reports.api.ts",
+      "method": "GET",
+      "path": "/orders/${orderId}/document"
+    },
+    {
+      "file": "features/setup/api/setup.api.ts",
+      "method": "GET",
+      "path": "/tenant"
+    },
+    {
+      "file": "features/setup/api/setup.api.ts",
+      "method": "PATCH",
+      "path": "/tenant"
+    },
+    {
+      "file": "features/setup/api/setup.api.ts",
+      "method": "GET",
+      "path": "/tenant/staff"
+    },
+    {
+      "file": "features/setup/api/setup.api.ts",
+      "method": "GET",
+      "path": "/outlets"
+    },
+    {
+      "file": "features/setup/api/setup.api.ts",
+      "method": "POST",
+      "path": "/outlets"
+    },
+    {
+      "file": "features/setup/api/setup.api.ts",
+      "method": "GET",
+      "path": "/devices"
+    },
+    {
+      "file": "features/setup/api/setup.api.ts",
+      "method": "POST",
+      "path": "/devices/register"
+    },
+    {
+      "file": "features/setup/api/setup.api.ts",
+      "method": "DELETE",
+      "path": "/devices/${slug}"
+    },
+    {
+      "file": "features/staff/api/staff.api.ts",
+      "method": "GET",
+      "path": "/tenant/staff"
+    },
+    {
+      "file": "features/staff/api/staff.api.ts",
+      "method": "POST",
+      "path": "/tenant/staff"
+    },
+    {
+      "file": "features/staff/api/staff.api.ts",
+      "method": "POST",
+      "path": "/tenant/staff/${slug}/reset-pin"
+    },
+    {
+      "file": "features/staff/api/staff.api.ts",
+      "method": "GET",
+      "path": "/devices"
+    },
+    {
+      "file": "features/staff/api/staff.api.ts",
+      "method": "DELETE",
+      "path": "/devices/${slug}"
+    },
+    {
+      "file": "features/staff/api/staff.api.ts",
+      "method": "GET",
+      "path": "/audit/events"
+    },
+    {
+      "file": "features/staff/api/staff.api.ts",
+      "method": "POST",
+      "path": "/audit/exports"
+    },
+    {
+      "file": "features/staff/api/staff.api.ts",
+      "method": "PATCH",
+      "path": "/tenant/staff/${slug}/status"
+    },
+    {
+      "file": "features/subscriptions/api/subscriptions.api.ts",
+      "method": "GET",
+      "path": "/subscription"
+    },
+    {
+      "file": "features/subscriptions/api/subscriptions.api.ts",
+      "method": "POST",
+      "path": "/subscription/change/quote"
+    },
+    {
+      "file": "features/subscriptions/api/subscriptions.api.ts",
+      "method": "POST",
+      "path": "/subscription/change"
+    },
+    {
+      "file": "features/subscriptions/api/subscriptions.api.ts",
+      "method": "GET",
+      "path": "/subscription/invoices"
+    },
+    {
+      "file": "features/sync/api/sync.api.ts",
+      "method": "GET",
+      "path": "/sync/bootstrap"
+    },
+    {
+      "file": "features/sync/api/sync.api.ts",
+      "method": "POST",
+      "path": "/sync/devices/${deviceId}/offline-lease"
+    },
+    {
+      "file": "features/sync/api/sync.api.ts",
+      "method": "GET",
+      "path": "/sync/pull"
+    },
+    {
+      "file": "features/sync/api/sync.api.ts",
+      "method": "POST",
+      "path": "/sync/heartbeat"
+    },
+    {
+      "file": "features/sync/api/sync.api.ts",
+      "method": "GET",
+      "path": "/sync/conflicts"
+    },
+    {
+      "file": "features/sync/api/sync.api.ts",
+      "method": "POST",
+      "path": "/sync/conflicts/${conflictId}/resolve"
+    },
+    {
+      "file": "features/waiter/api/waiter.api.ts",
+      "method": "GET",
+      "path": "/waiter/dashboard"
+    },
+    {
+      "file": "features/waiter/api/waiter.api.ts",
+      "method": "POST",
+      "path": "/waiter/tickets/${encodeURIComponent(ticketId)}/serve"
+    },
+    {
+      "file": "features/waiter/api/waiter.api.ts",
+      "method": "POST",
+      "path": "/waiter/orders/${encodeURIComponent(orderId)}/request-bill"
+    }
+  ]
+}

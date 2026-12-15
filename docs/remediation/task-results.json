@@ -1,0 +1,11 @@
+{
+  "remediationId": "BREZZA-REMEDIATION-001",
+  "tasks": [
+    { "taskId": "TEST-P1-001", "status": "COMPLETE_VERIFIED", "priority": "P1" },
+    { "taskId": "LIST-MIGRATE-002", "status": "COMPLETE_VERIFIED", "priority": "P1" },
+    { "taskId": "FLUTTER-API-001", "status": "IMPLEMENTED", "priority": "P1", "blockedBy": "EXT-001" },
+    { "taskId": "INFRA-001", "status": "PARTIAL", "priority": "P1", "blockedBy": "docker_cli_missing" },
+    { "taskId": "FE-CONSOLE-001", "status": "PENDING", "priority": "P2" },
+    { "taskId": "IRD-CBMS-001", "status": "DEFERRED", "priority": "P3" }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "qualificationId": "BREZZA-WEBSITE-001",
+  "generatedAt": "2026-12-13T21:42:00Z",
+  "summary": {
+    "total": 20,
+    "COMPLETE_VERIFIED": 10,
+    "PARTIAL": 6,
+    "EXTERNAL_BLOCKER": 4
+  },
+  "tasks": [
+    { "id": "WEB-001", "name": "Public website architecture audit", "status": "COMPLETE_VERIFIED" },
+    { "id": "WEB-002", "name": "Marketing design system", "status": "COMPLETE_VERIFIED" },
+    { "id": "WEB-003", "name": "Premium landing page (/home)", "status": "COMPLETE_VERIFIED" },
+    { "id": "WEB-004", "name": "Features and solution pages", "status": "COMPLETE_VERIFIED" },
+    { "id": "WEB-005", "name": "Dynamic pricing", "status": "PARTIAL", "note": "Interactive Monthly/Annual + outlet calculator live with labelled preview pricing; public /public/plans endpoint pending approved commercial pricing" },
+    { "id": "WEB-006", "name": "Interactive product demo (/demo)", "status": "COMPLETE_VERIFIED" },
+    { "id": "WEB-007", "name": "Lead acquisition (/book-demo)", "status": "PARTIAL", "note": "Validated enquiry form live; backend /public/leads persistence pending" },
+    { "id": "WEB-008", "name": "Registration and onboarding (/register)", "status": "COMPLETE_VERIFIED" },
+    { "id": "WEB-009", "name": "Subscription quotation", "status": "PARTIAL" },
+    { "id": "WEB-010", "name": "SaaS checkout and verification", "status": "EXTERNAL_BLOCKER", "note": "Requires live platform merchant account & payment credentials" },
+    { "id": "WEB-011", "name": "Trial activation", "status": "COMPLETE_VERIFIED" },
+    { "id": "WEB-012", "name": "Help center and content", "status": "PARTIAL" },
+    { "id": "WEB-013", "name": "Technical SEO (robots.txt, sitemap.xml, titles)", "status": "PARTIAL", "note": "robots.txt, sitemap.xml & per-route titles live; prerendering & production domain canonicals pending" },
+    { "id": "WEB-014", "name": "Nepal keyword strategy", "status": "PARTIAL" },
+    { "id": "WEB-015", "name": "Conversion analytics", "status": "EXTERNAL_BLOCKER", "note": "Requires approved analytics provider & cookie consent policy" },
+    { "id": "WEB-016", "name": "Performance and accessibility", "status": "COMPLETE_VERIFIED" },
+    { "id": "WEB-017", "name": "Public security and isolation", "status": "COMPLETE_VERIFIED" },
+    { "id": "WEB-018", "name": "Browser preview", "status": "COMPLETE_VERIFIED" },
+    { "id": "WEB-019", "name": "End-to-end conversion tests", "status": "EXTERNAL_BLOCKER", "note": "Local /register & /demo verified; paid checkout blocked on live gateway" },
+    { "id": "WEB-020", "name": "Final qualification", "status": "EXTERNAL_BLOCKER", "note": "Local GO; public commercial launch gated on legal, domain/TLS & live checkout" }
+  ]
+}

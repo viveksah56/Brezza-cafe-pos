@@ -1,0 +1,11 @@
+/* Brezza POS — Print & Receipt Rules */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-document {
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+}

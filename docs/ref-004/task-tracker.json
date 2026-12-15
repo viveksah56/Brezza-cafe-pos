@@ -1,0 +1,26 @@
+{
+  "initiative": "REF-004",
+  "title": "Modern React 19 Hooks, Concurrent Rendering and Application Performance",
+  "completionPercent": 82,
+  "statusCounts": {
+    "pass": 11,
+    "partial": 1,
+    "deferred": 2
+  },
+  "items": [
+    { "id": "REF4-VERSION", "title": "React 19.3.1 & React DOM 19.3.1 compatibility audit", "status": "PASS", "artifact": "docs/ref-004/00-react-version-audit.md" },
+    { "id": "REF4-ACTION", "title": "useActionState contracts & SetupPage Café Profile migration", "status": "PASS", "artifact": "frontend/src/features/setup/pages/setup-page.tsx" },
+    { "id": "REF4-FORMSTATUS", "title": "ActionSubmitButton (useFormStatus) & FormActionFeedback", "status": "PASS", "artifact": "frontend/src/components/shared/form/action-submit-button.tsx" },
+    { "id": "REF4-USE", "title": "use(AuthContext) migration", "status": "PASS", "artifact": "frontend/src/context/auth-store-context.ts" },
+    { "id": "REF4-STORE", "title": "useSyncExternalStore in useOnlineStatus", "status": "PASS", "artifact": "frontend/src/hooks/use-online-status.ts" },
+    { "id": "REF4-CONCURRENT", "title": "useTransition & useDeferredValue in AuditSecurityPage", "status": "PASS", "artifact": "frontend/src/features/audit/pages/audit-security-page.tsx" },
+    { "id": "REF4-SERVER-SEARCH", "title": "Server-side search (q) on GET /api/v1/audit/events", "status": "PASS", "artifact": "backend/src/modules/audit/services/audit.service.ts" },
+    { "id": "REF4-BOUNDARY", "title": "FeatureErrorBoundary (ErrorBoundary + Suspense)", "status": "PASS", "artifact": "frontend/src/components/shared/saas/feature-error-boundary.tsx" },
+    { "id": "REF4-COMPILER", "title": "React Compiler ESLint rules clean (0 errors, 0 warnings)", "status": "PASS", "artifact": "docs/ref-004/09-react-compiler-evaluation.md" },
+    { "id": "REF4-BUILD", "title": "Frontend lint/build (297ms) & backend typecheck/build", "status": "PASS", "artifact": "docs/ref-004/13-test-results.md" },
+    { "id": "REF4-TESTS", "title": "Backend unit (6/6) & Phase 7 integration (8/8) tests", "status": "PASS", "artifact": "docs/ref-004/13-test-results.md" },
+    { "id": "REF4-ROLLOUT", "title": "Incremental rollout of useActionState to remaining simple forms", "status": "PARTIAL", "artifact": "docs/ref-004/16-remaining-tasks.md" },
+    { "id": "REF4-RTL", "title": "Vitest + React Testing Library component tests", "status": "DEFERRED", "artifact": "docs/ref-004/13-test-results.md" },
+    { "id": "REF4-E2E", "title": "Playwright + axe-core multi-viewport browser sweep", "status": "DEFERRED", "artifact": "docs/ref-004/12-accessibility-responsive-report.md" }
+  ]
+}

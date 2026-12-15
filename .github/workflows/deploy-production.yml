@@ -1,0 +1,55 @@
+name: Production Deployment (Manual Approval)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Immutable release tag or commit SHA qualified in staging"
+        required: true
+        type: string
+      confirm_backup_verified:
+        description: "Type YES to confirm a fresh encrypted backup was verified before deploy"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  pre-deploy-gate:
+    name: Pre-Deployment Qualification Gate
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Verify backup confirmation
+        run: |
+          if [[ "${{ inputs.confirm_backup_verified }}" != "YES" ]]; then
+            echo "ERROR: Fresh verified backup confirmation (YES) is required before production deploy."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag }}
+      - name: Verify release metadata
+        run: |
+          echo "Release ref: ${{ inputs.release_tag }}"
+          echo "Commit SHA: $(git rev-parse HEAD)"
+          test -f compose.production.yml
+          test -f infra/nginx/default.conf
+          test -f scripts/deploy/deploy-production.sh
+          test -f scripts/health-check/verify-health.sh
+
+  deploy-production:
+    name: Controlled Production Rollout
+    needs: pre-deploy-gate
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deployment target gate
+        run: |
+          if [[ -z "${{ secrets.PROD_DEPLOY_HOST }}" ]]; then
+            echo "BLOCKED: PROD_DEPLOY_HOST secret is not configured. Configure target host credentials and SSH key in GitHub Production environment secrets before live deployment."
+            exit 1
+          fi
+          echo "Production host configured; execute scripts/deploy/deploy-production.sh via approved SSH/runner transport."

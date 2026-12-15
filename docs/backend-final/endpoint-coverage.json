@@ -1,0 +1,1622 @@
+{
+  "auditId": "BREZZA-BACKEND-FINAL-001",
+  "executedAt": "2026-12-14T17:47:43.056Z",
+  "totalRouteFiles": 22,
+  "totalEndpoints": 269,
+  "endpoints": [
+    {
+      "routeFile": "modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/events",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/events/:slug",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/orders/:orderSlug/timeline",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/exceptions",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/rules",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/audit/routes/audit.routes.ts",
+      "method": "PUT",
+      "path": "/rules/:slug",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/alerts",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/audit/routes/audit.routes.ts",
+      "method": "PATCH",
+      "path": "/alerts/:slug",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/audit/routes/audit.routes.ts",
+      "method": "GET",
+      "path": "/verify",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/audit/routes/audit.routes.ts",
+      "method": "POST",
+      "path": "/exports",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/register",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/login",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/forgot-password",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/reset-password",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/pin-login",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/refresh",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/auth/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/logout",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/auth/routes/auth.routes.ts",
+      "method": "GET",
+      "path": "/me",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/cashier/cashier.routes.ts",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/cashier/cashier.routes.ts",
+      "method": "GET",
+      "path": "/register",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/cashier/cashier.routes.ts",
+      "method": "GET",
+      "path": "/export/shift.pdf",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/cashier/cashier.routes.ts",
+      "method": "GET",
+      "path": "/export/shift.xlsx",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/customer/routes/customer.routes.ts",
+      "method": "GET",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/customer/routes/customer.routes.ts",
+      "method": "GET",
+      "path": "/:id",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/:id/consents",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/:id/feedback",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/customer/routes/customer.routes.ts",
+      "method": "PATCH",
+      "path": "/:id/credit-policy",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/:id/credit-charges",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/:id/credit-repayments",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/customer/routes/customer.routes.ts",
+      "method": "POST",
+      "path": "/:id/credit-writeoff",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/device/routes/device.routes.ts",
+      "method": "GET",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/device/routes/device.routes.ts",
+      "method": "POST",
+      "path": "/register",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/device/routes/device.routes.ts",
+      "method": "DELETE",
+      "path": "/:slug",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/device/routes/device.routes.ts",
+      "method": "POST",
+      "path": "/:slug/push-token",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/expense/routes/expense.routes.ts",
+      "method": "GET",
+      "path": "/categories",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/categories",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/expense/routes/expense.routes.ts",
+      "method": "GET",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/:slug/approve",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/:slug/reject",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/:slug/pay",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/expense/routes/expense.routes.ts",
+      "method": "POST",
+      "path": "/:slug/reverse",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/finance/routes/finance.routes.ts",
+      "method": "GET",
+      "path": "/overview",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/dashboard/summary",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/opening-stock",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/ingredients",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/ingredients",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "PATCH",
+      "path": "/ingredients/:id",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/recipes",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/recipes",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/recipes/:id/publish",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/balances",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/movements",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/suppliers",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/suppliers",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/purchase-orders",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/purchase-orders",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/purchase-orders/:id/approve",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/purchase-orders/:id/receipts",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/purchase-orders/:id/grn.pdf",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/adjustments",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/adjustments",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/counts",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/counts",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/counts/:id/post",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/transfers",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/transfers",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/transfers/:id/dispatch",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/transfers/:id/receive",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/waste",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/waste",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/alerts",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "POST",
+      "path": "/alerts/:id/acknowledge",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/inventory",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/inventory/export.xlsx",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/inventory/routes/inventory.routes.ts",
+      "method": "GET",
+      "path": "/profitability",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/loyalty/routes/loyalty.routes.ts",
+      "method": "GET",
+      "path": "/program",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/loyalty/routes/loyalty.routes.ts",
+      "method": "PATCH",
+      "path": "/program",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/loyalty/routes/loyalty.routes.ts",
+      "method": "POST",
+      "path": "/customers/:id/earn",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/loyalty/routes/loyalty.routes.ts",
+      "method": "POST",
+      "path": "/customers/:id/redeem",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/loyalty/routes/loyalty.routes.ts",
+      "method": "POST",
+      "path": "/customers/:id/reverse",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/loyalty/routes/loyalty.routes.ts",
+      "method": "POST",
+      "path": "/customers/:id/adjust",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/outlets",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/operations",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/approvals",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/manager/manager.routes.ts",
+      "method": "POST",
+      "path": "/approvals/:type/:id/decision",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/export/operations.pdf",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/manager/manager.routes.ts",
+      "method": "GET",
+      "path": "/export/operations.xlsx",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "GET",
+      "path": "/categories",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/categories",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "PATCH",
+      "path": "/categories/:id",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "GET",
+      "path": "/items",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/items",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "GET",
+      "path": "/items/:id",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "PATCH",
+      "path": "/items/:id",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/items/:id/archive",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/items/:id/variants",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "PUT",
+      "path": "/items/:id/outlet-overrides/:outletId",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "GET",
+      "path": "/modifier-groups",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/modifier-groups",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "PATCH",
+      "path": "/modifier-groups/:id",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "POST",
+      "path": "/modifier-groups/:id/modifiers",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/menu/routes/menu.routes.ts",
+      "method": "PUT",
+      "path": "/items/:id/modifier-groups",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/shifts/open",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/shifts/:id/cash-movements",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/shifts/:id/summary",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/shifts/:id/close",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/kitchen/orders/:id/tickets",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/kitchen/tickets",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "PATCH",
+      "path": "/kitchen/tickets/:id/status",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/tables/:id/transfer",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/tables/:id/merge",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/orders/:id/receipt",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "POST",
+      "path": "/receipts/:id/reprint",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/reports/sales",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/reports/payments",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/reports/shifts",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/orders/:id/document",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/operations/operations.routes.ts",
+      "method": "GET",
+      "path": "/reports/export",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/catalog",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/quote",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/orders",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/orders/:id",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "PATCH",
+      "path": "/orders/:id",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/hold",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/resume",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/confirm",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/cancel",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/void",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:slug/pay",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/orders/:slug/refund",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/kds",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "PATCH",
+      "path": "/kds/:slug/status",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/tables",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/tables",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "GET",
+      "path": "/shift",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/shift/open",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/order/routes/pos.routes.ts",
+      "method": "POST",
+      "path": "/shift/close",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/outlet/routes/outlet.routes.ts",
+      "method": "GET",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/outlet/routes/outlet.routes.ts",
+      "method": "GET",
+      "path": "/multi-outlet-summary",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/outlet/routes/outlet.routes.ts",
+      "method": "POST",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/outlet/routes/outlet.routes.ts",
+      "method": "PATCH",
+      "path": "/:slug",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-notifications/:provider/:correlation",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/methods",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/health",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/uat/status",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/operations",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payments/operations/recovery-sweep",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/workspace/summary",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/transactions",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/pending",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payments/refunds",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/payment-configs",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-configs",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-configs/:id/test",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-configs/:id/activate",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "DELETE",
+      "path": "/payment-configs/:id/override",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/orders/:id/bills/split",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/orders/:id/bills",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/bills/:id/payment-intents",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-intents/:id/verify",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payment-intents/:id/cancel",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/orders/:id/payments",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/payments/:id/refunds",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/refunds/:id/approve",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/refunds/:id",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "GET",
+      "path": "/reconciliation/runs",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/reconciliation/runs",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/payment/routes/payment.routes.ts",
+      "method": "POST",
+      "path": "/reconciliation/items/:id/resolve",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/overview",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/monitoring",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/cafes",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/cafes",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/cafes/:slug",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/cafes/:slug/branches",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/cafes/:slug/resend-invite",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/cafes/:slug/subscription",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/cafes/:slug/payments",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/cafes/:slug/payments",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/plans",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/plans",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/plans/:planId",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/support",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/support",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/support/:slug/session",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/users",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/users",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/users/:slug/status",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/settings",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/settings",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/activity",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/devices",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/devices/:slug",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/devices/:slug/revoke",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/promotions",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/promotions",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/promotions/:id/toggle",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/announcements",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "POST",
+      "path": "/announcements",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/announcements/:id/publish",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "GET",
+      "path": "/email-config",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/platform-admin/routes/platform-admin.routes.ts",
+      "method": "PATCH",
+      "path": "/email-config",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/printing/printing.routes.ts",
+      "method": "GET",
+      "path": "/printing/capabilities",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/printing/printing.routes.ts",
+      "method": "GET",
+      "path": "/printing/jobs",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/printing/printing.routes.ts",
+      "method": "POST",
+      "path": "/printing/jobs/:id/reprint",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/printing/printing.routes.ts",
+      "method": "POST",
+      "path": "/printing/routing/resolve",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/printing/printing.routes.ts",
+      "method": "POST",
+      "path": "/printing/escpos/preview",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/entitlements",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/usage",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/plans",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/change/quote",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/change",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/cancel",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/invoices",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/support-grants",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/support-grants",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/support-grants/:id/revoke",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/plans",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/plans",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "PATCH",
+      "path": "/plans/:id/draft",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/plans/:id/publish",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/plans/:id/clone",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/plans/:id/archive",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/features",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/subscriptions",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/subscriptions/assign",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/tenants/:tenantId/entitlements",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/tenants/:tenantId/overrides",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/tenants/:tenantId/overrides/:overrideId/revoke",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/subscriptions/:id/suspend",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/subscriptions/:id/reactivate",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices/export.xlsx",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices/export.pdf",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices/:id",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices/:id/receipt.pdf",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/billing/invoices/:id/report.xlsx",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/billing/invoices/:id/verify-payment",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/analytics/subscriptions",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "GET",
+      "path": "/support/grants",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/support/grants",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/subscription/routes/subscription.routes.ts",
+      "method": "POST",
+      "path": "/support/grants/:id/revoke",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/sync/routes/sync.routes.ts",
+      "method": "POST",
+      "path": "/devices/:id/offline-lease",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/sync/routes/sync.routes.ts",
+      "method": "GET",
+      "path": "/bootstrap",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/sync/routes/sync.routes.ts",
+      "method": "POST",
+      "path": "/push",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/sync/routes/sync.routes.ts",
+      "method": "GET",
+      "path": "/pull",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/sync/routes/sync.routes.ts",
+      "method": "POST",
+      "path": "/heartbeat",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/sync/routes/sync.routes.ts",
+      "method": "GET",
+      "path": "/status",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/sync/routes/sync.routes.ts",
+      "method": "GET",
+      "path": "/conflicts",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/sync/routes/sync.routes.ts",
+      "method": "POST",
+      "path": "/conflicts/:id/resolve",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/tenant/routes/tenant.routes.ts",
+      "method": "GET",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/tenant/routes/tenant.routes.ts",
+      "method": "PATCH",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/tenant/routes/tenant.routes.ts",
+      "method": "GET",
+      "path": "/staff",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/tenant/routes/tenant.routes.ts",
+      "method": "POST",
+      "path": "/staff",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/tenant/routes/tenant.routes.ts",
+      "method": "POST",
+      "path": "/staff/:slug/reset-pin",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/tenant/routes/tenant.routes.ts",
+      "method": "PATCH",
+      "path": "/staff/:slug/status",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/tenant/routes/tenant.routes.ts",
+      "method": "PATCH",
+      "path": "/staff/:slug/outlet",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/waiter/waiter.routes.ts",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/waiter/waiter.routes.ts",
+      "method": "POST",
+      "path": "/tickets/:ticketId/serve",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "modules/waiter/waiter.routes.ts",
+      "method": "POST",
+      "path": "/orders/:orderId/request-bill",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "routes/health.routes.ts",
+      "method": "GET",
+      "path": "/",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "routes/health.routes.ts",
+      "method": "GET",
+      "path": "/live",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "routes/health.routes.ts",
+      "method": "GET",
+      "path": "/startup",
+      "status": "VERIFIED"
+    },
+    {
+      "routeFile": "routes/health.routes.ts",
+      "method": "GET",
+      "path": "/ready",
+      "status": "VERIFIED"
+    }
+  ]
+}

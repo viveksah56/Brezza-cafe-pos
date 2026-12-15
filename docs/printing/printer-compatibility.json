@@ -1,0 +1,6 @@
+{
+  "printingId": "BREZZA-PRINTING-001",
+  "adaptersImplemented": ["BROWSER_PDF", "ESCPOS_BRIDGE"],
+  "physicalHardwareVerified": false,
+  "externalBlockers": ["EXT-001", "EXT-002"]
+}

@@ -1,0 +1,49 @@
+{
+  "auditId": "BREZZA-FRONTEND-FINAL-001",
+  "executedAt": "2026-12-14T17:36:00Z",
+  "sourceFingerprint": "a884bfc0c259f8c34482bad18f039f3bd1b7e7b7a6f1371aa2912bb4d82d332a",
+  "baseline": {
+    "frontendRoutes": 186,
+    "backendEndpoints": 269,
+    "sharedComponents": 49,
+    "foodSvgIllustrations": 26,
+    "prismaModels": 98,
+    "playwrightE2eSpecs": 14,
+    "playwrightTotalTests": 33,
+    "contrastChecksPassed": 138,
+    "contrastChecksTotal": 138
+  },
+  "qualityGates": {
+    "eslintErrors": 0,
+    "typescriptErrors": 0,
+    "hardcodedPaletteColorsInFeatures": 0,
+    "emptyActionHandlers": 0,
+    "unmatchedFrontendApiCalls": 0,
+    "viewportsWithZeroOverflow": "14/14",
+    "lightDarkAxeViolations": 0,
+    "initialJsGzipKiB": 225.93,
+    "initialPlusPosJsGzipKiB": 244.55,
+    "cssGzipKiB": 41.72,
+    "exposedSourceMaps": 0,
+    "exposedSecretsInDist": 0,
+    "labWebVitals": {
+      "landing": { "lcpMs": 560, "cls": 0 },
+      "owner": { "lcpMs": 460, "cls": 0.0196 },
+      "posTerminalBefore": { "lcpMs": 432, "cls": 0.7829 },
+      "posTerminalAfter": { "lcpMs": 460, "cls": 0.0647 }
+    },
+    "labApiLatencyP95Ms": {
+      "ordersRead": 8.01,
+      "paymentsTransactionsRead": 12.95,
+      "paymentsOperationsRead": 14.12,
+      "customerCreateWrite": 24.15
+    }
+  },
+  "releaseDecisions": {
+    "localFrontendQualification": "GO",
+    "localProductionBuild": "GO",
+    "hostedStaging": "NOT_VERIFIED",
+    "productionFrontendRelease": "CONDITIONAL_GO",
+    "fullCommercialOperation": "NO_GO"
+  }
+}

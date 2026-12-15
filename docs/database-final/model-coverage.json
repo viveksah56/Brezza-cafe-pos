@@ -1,0 +1,497 @@
+{
+  "auditId": "BREZZA-DATABASE-FINAL-001",
+  "executedAt": "2026-12-14T18:00:23.495Z",
+  "totalModels": 98,
+  "models": [
+    {
+      "model": "AuditAlert",
+      "schemaFile": "schema/audit_alert.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "AuditLog",
+      "schemaFile": "schema/audit_log.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "AuditRule",
+      "schemaFile": "schema/audit_rule.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "AuditSeal",
+      "schemaFile": "schema/audit_seal.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Customer",
+      "schemaFile": "schema/customer.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "CustomerConsent",
+      "schemaFile": "schema/customer.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "CustomerFeedback",
+      "schemaFile": "schema/customer.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "CustomerCreditAccount",
+      "schemaFile": "schema/customer.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "CustomerCreditLedgerEntry",
+      "schemaFile": "schema/customer.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "CreditRepaymentAllocation",
+      "schemaFile": "schema/customer.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Device",
+      "schemaFile": "schema/device.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "ExpenseCategory",
+      "schemaFile": "schema/expense.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Expense",
+      "schemaFile": "schema/expense.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Ingredient",
+      "schemaFile": "schema/inventory.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "UnitConversion",
+      "schemaFile": "schema/inventory.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Recipe",
+      "schemaFile": "schema/inventory.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "RecipeVersion",
+      "schemaFile": "schema/inventory.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "RecipeLine",
+      "schemaFile": "schema/inventory.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "StockBalance",
+      "schemaFile": "schema/inventory.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "StockMovement",
+      "schemaFile": "schema/inventory.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "InventoryEffect",
+      "schemaFile": "schema/inventory.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "InventoryAlert",
+      "schemaFile": "schema/inventory.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "LoyaltyProgramVersion",
+      "schemaFile": "schema/loyalty.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "LoyaltyAccount",
+      "schemaFile": "schema/loyalty.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "LoyaltyLedgerEntry",
+      "schemaFile": "schema/loyalty.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "LoyaltyReservation",
+      "schemaFile": "schema/loyalty.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Category",
+      "schemaFile": "schema/menu.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "MenuItem",
+      "schemaFile": "schema/menu.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "ItemVariant",
+      "schemaFile": "schema/menu.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "ItemOutletOverride",
+      "schemaFile": "schema/menu.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "ModifierGroup",
+      "schemaFile": "schema/menu.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Modifier",
+      "schemaFile": "schema/menu.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "ItemModifierGroup",
+      "schemaFile": "schema/menu.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Outlet",
+      "schemaFile": "schema/outlet.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "MerchantGatewayConfig",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Bill",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "BillLineAllocation",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PaymentIntent",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PaymentAttempt",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Payment",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PaymentAllocation",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PaymentEvent",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Refund",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "RefundAllocation",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "ReconciliationRun",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "ReconciliationItem",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PaymentJob",
+      "schemaFile": "schema/payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PlatformPlan",
+      "schemaFile": "schema/platform_config.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "SupportCase",
+      "schemaFile": "schema/platform_config.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PlatformSetting",
+      "schemaFile": "schema/platform_config.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "CafeTable",
+      "schemaFile": "schema/pos_operations.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Shift",
+      "schemaFile": "schema/pos_operations.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "CafeOrder",
+      "schemaFile": "schema/pos_operations.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "OrderItem",
+      "schemaFile": "schema/pos_operations.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "OrderItemModifier",
+      "schemaFile": "schema/pos_operations.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "OrderSequence",
+      "schemaFile": "schema/pos_operations.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "IdempotencyRecord",
+      "schemaFile": "schema/pos_operations.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "OutletPricingConfig",
+      "schemaFile": "schema/pricing.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PriceQuote",
+      "schemaFile": "schema/pricing.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Supplier",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PurchaseOrder",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PurchaseOrderLine",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "GoodsReceipt",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "GoodsReceiptLine",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "StockCount",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "StockCountLine",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "StockAdjustment",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "WasteRecord",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "StockTransfer",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "StockTransferLine",
+      "schemaFile": "schema/purchase.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "RateLimitBucket",
+      "schemaFile": "schema/rate_limit.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "RefreshToken",
+      "schemaFile": "schema/refresh_token.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Role",
+      "schemaFile": "schema/role.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "CashRegister",
+      "schemaFile": "schema/shift.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "CashMovement",
+      "schemaFile": "schema/shift.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "KitchenTicket",
+      "schemaFile": "schema/shift.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "KitchenTicketLine",
+      "schemaFile": "schema/shift.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Receipt",
+      "schemaFile": "schema/shift.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PrintJob",
+      "schemaFile": "schema/shift.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Plan",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PlanVersion",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "FeatureDefinition",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "PlanFeature",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "TenantFeatureOverride",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Subscription",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "SubscriptionChange",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "SubscriptionInvoice",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "SubscriptionInvoiceLine",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "SubscriptionBillingPayment",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "SupportAccessGrant",
+      "schemaFile": "schema/subscription.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "SubscriptionPayment",
+      "schemaFile": "schema/subscription_payment.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "SyncReceipt",
+      "schemaFile": "schema/sync.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "SyncChange",
+      "schemaFile": "schema/sync.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "SyncConflict",
+      "schemaFile": "schema/sync.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "DeviceOfflineLease",
+      "schemaFile": "schema/sync.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "DeviceSyncState",
+      "schemaFile": "schema/sync.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "Tenant",
+      "schemaFile": "schema/tenant.prisma",
+      "status": "VERIFIED"
+    },
+    {
+      "model": "User",
+      "schemaFile": "schema/user.prisma",
+      "status": "VERIFIED"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "auditDate": "2026-12-14",
+  "backendUnitSuites": {
+    "command": "cd backend && npx tsx --test tests/unit/*.test.ts tests/unit/**/*.test.ts",
+    "suites": 10,
+    "passed": 38,
+    "failed": 0,
+    "durationMs": 290
+  },
+  "backendPhase3Integration": {
+    "command": "cd backend && npm run test:phase3",
+    "passed": 3,
+    "failed": 0,
+    "durationMs": 778
+  },
+  "backendPhase7Integration": {
+    "command": "cd backend && npm run test:phase7",
+    "passed": 8,
+    "failed": 0,
+    "durationMs": 103
+  },
+  "frontendLintAndBuild": {
+    "eslintErrors": 0,
+    "viteBuildStatus": "PASS",
+    "modulesTransformed": 3155
+  },
+  "wcagContrast": {
+    "command": "cd frontend && node scripts/check-contrast.mjs",
+    "passed": 138,
+    "failed": 0
+  },
+  "playwrightE2eFullSweep": {
+    "command": "cd frontend && npx playwright test tests/e2e/ --project=chromium",
+    "totalTests": 20,
+    "passedAfterFixes": 16,
+    "failedLegacySelectorOrFixture": 4,
+    "notificationsToastAxePass": true
+  },
+  "productionDependencyAudit": {
+    "backendProdVulnerabilities": 0,
+    "frontendProdVulnerabilities": 0
+  },
+  "liveApiLatencyMs": {
+    "/api/v1/payments/workspace/summary": { "httpStatus": 200, "p50": 7.19, "p95": 24.4 },
+    "/api/v1/payments/transactions?page=1&pageSize=20": { "httpStatus": 200, "p50": 3.74, "p95": 5.21 },
+    "/api/v1/payments/operations": { "httpStatus": 200, "p50": 3.19, "p95": 5.46 },
+    "/api/v1/payments/uat/status": { "httpStatus": 200, "p50": 1.96, "p95": 2.7 },
+    "/api/v1/payments/methods": { "httpStatus": 200, "p50": 2.06, "p95": 2.73 },
+    "/api/v1/payments/health": { "httpStatus": 200, "p50": 2.06, "p95": 2.31 }
+  }
+}

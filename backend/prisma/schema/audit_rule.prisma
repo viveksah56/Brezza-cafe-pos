@@ -1,0 +1,17 @@
+model AuditRule {
+  ruleId      String     @id @default(uuid()) @db.Uuid
+  slug        String     @unique
+  tenantId    String     @map("tenant_id") @db.Uuid
+  ruleType    String     @map("rule_type")
+  threshold   Json
+  notifyRoles UserRole[] @default([owner]) @map("notify_roles")
+  enabled     Boolean    @default(true)
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  alerts AuditAlert[]
+
+  @@unique([tenantId, ruleType])
+  @@index([tenantId])
+  @@map("audit_rules")
+}

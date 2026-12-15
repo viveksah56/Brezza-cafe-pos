@@ -1,0 +1,31 @@
+{
+  "initiative": "UI-STANDARD-FINAL-001",
+  "completionPercent": 92,
+  "tables": {
+    "totalDiscovered": 9,
+    "usingDataTable": 8,
+    "migratedInTask": 7,
+    "justifiedSpecialized": 1,
+    "remainingUnstandardized": 0
+  },
+  "roleLogins": {
+    "totalScenarios": 9,
+    "passed": 7,
+    "blockedNoSeedUser": 2
+  },
+  "crossBrowserBaseline": {
+    "chromium": 157,
+    "firefox": 38,
+    "webkit": 38,
+    "totalPassed": 233,
+    "overflows": 0,
+    "axeViolations": 0
+  },
+  "externalBlockers": [
+    "Hosted DNS and TLS",
+    "Live Khalti/eSewa/Fonepay merchant credentials",
+    "Physical 58mm and 80mm thermal printers",
+    "Isolated staging DB restoration drill",
+    "Legal and pilot café sign-off"
+  ]
+}

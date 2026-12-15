@@ -1,0 +1,31 @@
+# Changed Files (`BREZZA-REDESIGN-001` & Logo Kit Integration)
+
+- `DESIGN.md`
+- `frontend/index.html`
+- `frontend/public/manifest.webmanifest`
+- `frontend/public/favicon.svg`, `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`
+- `frontend/public/brand/*` (official Brezza SVG & PNG kit variants)
+- `frontend/src/index.css`
+- `frontend/src/components/shared/brand-logo.tsx`
+- `frontend/src/app/layouts/app-sidebar-layout.tsx`
+- `frontend/src/components/shared/saas/stat-card.tsx`
+- `frontend/src/components/shared/confirm-dialog.tsx`
+- `frontend/src/features/auth/components/login-form.tsx`
+- `frontend/src/features/auth/pages/forgot-password-page.tsx`
+- `frontend/src/features/auth/pages/pin-login-page.tsx`
+- `frontend/src/features/auth/pages/register-page.tsx`
+- `frontend/src/features/expenses/pages/expenses-page.tsx`
+- `frontend/src/features/setup/pages/setup-page.tsx`
+- `frontend/src/features/pos/pages/owner-dashboard-page.tsx`
+- `frontend/src/features/pos/pages/pos-terminal-page.tsx`
+- `frontend/src/features/platform-admin/components/onboard-cafe-dialog.tsx`
+- `frontend/src/features/platform-admin/components/revoke-device-dialog.tsx`
+- `frontend/src/features/platform-admin/components/subscription-sheet.tsx`
+- `frontend/src/features/platform-admin/pages/admin-activity-page.tsx`
+- `frontend/src/features/platform-admin/pages/admin-users-page.tsx`
+- `frontend/src/features/platform-admin/pages/cafe-detail-page.tsx`
+- `frontend/src/features/platform-admin/pages/cafes-subscriptions-page.tsx`
+- `frontend/src/features/platform-admin/pages/plans-features-page.tsx`
+- `frontend/src/features/platform-admin/pages/platform-settings-page.tsx`
+- `frontend/src/features/platform-admin/pages/saas-billing-page.tsx`
+- `frontend/src/features/platform-admin/pages/support-page.tsx`

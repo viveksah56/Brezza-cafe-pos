@@ -1,0 +1,27 @@
+{
+  "phase": "phase-5",
+  "inScopeTotal": 21,
+  "tasks": [
+    { "id": "SAAS-001", "title": "Subscription lifecycle and state machine", "status": "COMPLETE" },
+    { "id": "SAAS-002", "title": "Platform-admin custom and versioned plans", "status": "COMPLETE" },
+    { "id": "SAAS-003", "title": "Typed feature registry and quotas", "status": "COMPLETE" },
+    { "id": "SAAS-004", "title": "Backend, UI and job entitlement enforcement", "status": "COMPLETE" },
+    { "id": "SAAS-005", "title": "Trial, renewal, grace and expiry", "status": "COMPLETE" },
+    { "id": "SAAS-006", "title": "Upgrades, downgrades and proration policy", "status": "COMPLETE" },
+    { "id": "SAAS-007", "title": "Subscription invoices and verified billing", "status": "COMPLETE" },
+    { "id": "SAAS-008", "title": "Tenant suspension and reactivation", "status": "COMPLETE" },
+    { "id": "SAAS-009", "title": "Platform revenue and subscription analytics", "status": "COMPLETE" },
+    { "id": "SAAS-010", "title": "Scoped support access and auditing", "status": "COMPLETE" },
+    { "id": "INV-001", "title": "Ingredients, units and conversions", "status": "COMPLETE" },
+    { "id": "INV-002", "title": "Versioned recipes and modifier consumption", "status": "COMPLETE" },
+    { "id": "INV-003", "title": "Exactly-once business-effect sale consumption", "status": "COMPLETE" },
+    { "id": "INV-004", "title": "Suppliers and purchase orders", "status": "COMPLETE" },
+    { "id": "INV-005", "title": "Goods receiving, adjustments and counts", "status": "COMPLETE" },
+    { "id": "INV-006", "title": "Outlet stock transfers", "status": "COMPLETE" },
+    { "id": "INV-007", "title": "Waste, spoilage and damaged stock", "status": "COMPLETE" },
+    { "id": "INV-008", "title": "Low-stock alerts", "status": "COMPLETE" },
+    { "id": "INV-009", "title": "Costing, COGS and profitability", "status": "COMPLETE" },
+    { "id": "INV-010", "title": "Append-only stock ledger and reconciliation", "status": "COMPLETE" },
+    { "id": "QA-P5-001", "title": "Qualification and regression tests", "status": "COMPLETE" }
+  ]
+}

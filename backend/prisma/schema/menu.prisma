@@ -1,0 +1,172 @@
+enum TaxCategory {
+  taxable
+  exempt
+}
+
+model Category {
+  categoryId  String    @id @default(uuid()) @map("category_id") @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  slug        String
+  code        String
+  nameEn      String    @map("name_en")
+  nameNe      String?   @map("name_ne")
+  sortOrder   Int       @default(0) @map("sort_order")
+  isAvailable Boolean   @default(true) @map("is_available")
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+  version     BigInt    @default(1)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant     @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  items  MenuItem[]
+
+  @@unique([tenantId, slug])
+  @@unique([tenantId, code])
+  @@unique([tenantId, categoryId])
+  @@index([tenantId, isAvailable, sortOrder])
+  @@map("categories")
+}
+
+model MenuItem {
+  itemId         String      @id @default(uuid()) @map("item_id") @db.Uuid
+  tenantId       String      @map("tenant_id") @db.Uuid
+  categoryId     String      @map("category_id") @db.Uuid
+  slug           String
+  sku            String
+  nameEn         String      @map("name_en")
+  nameNe         String?     @map("name_ne")
+  description    String?
+  basePricePaisa BigInt      @map("base_price_paisa")
+  currency       String      @default("NPR")
+  taxCategory    TaxCategory @default(taxable) @map("tax_category")
+  isActive       Boolean     @default(true) @map("is_active")
+  isAvailable    Boolean     @default(true) @map("is_available")
+  imageUrl       String?     @map("image_url")
+  deletedAt      DateTime?   @map("deleted_at") @db.Timestamptz(6)
+  version        BigInt      @default(1)
+  createdAt      DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant          Tenant               @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  category        Category             @relation(fields: [categoryId], references: [categoryId], onDelete: Restrict)
+  variants        ItemVariant[]
+  outletOverrides ItemOutletOverride[]
+  modifierGroups  ItemModifierGroup[]
+  recipes         Recipe[]
+
+  @@unique([tenantId, slug])
+  @@unique([tenantId, sku])
+  @@unique([tenantId, itemId])
+  @@index([tenantId, categoryId, isActive, isAvailable])
+  @@map("menu_items")
+}
+
+model ItemVariant {
+  variantId            String    @id @default(uuid()) @map("variant_id") @db.Uuid
+  tenantId             String    @map("tenant_id") @db.Uuid
+  itemId               String    @map("item_id") @db.Uuid
+  code                 String
+  nameEn               String    @map("name_en")
+  nameNe               String?   @map("name_ne")
+  priceAdjustmentPaisa BigInt    @default(0) @map("price_adjustment_paisa")
+  explicitPricePaisa   BigInt?   @map("explicit_price_paisa")
+  isAvailable          Boolean   @default(true) @map("is_available")
+  sortOrder            Int       @default(0) @map("sort_order")
+  deletedAt            DateTime? @map("deleted_at") @db.Timestamptz(6)
+  version              BigInt    @default(1)
+  createdAt            DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant          Tenant               @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  item            MenuItem             @relation(fields: [itemId], references: [itemId], onDelete: Cascade)
+  outletOverrides ItemOutletOverride[]
+
+  @@unique([tenantId, itemId, code])
+  @@unique([tenantId, variantId])
+  @@index([tenantId, itemId, isAvailable])
+  @@map("item_variants")
+}
+
+model ItemOutletOverride {
+  overrideId         String   @id @default(uuid()) @map("override_id") @db.Uuid
+  tenantId           String   @map("tenant_id") @db.Uuid
+  outletId           String   @map("outlet_id") @db.Uuid
+  itemId             String   @map("item_id") @db.Uuid
+  variantId          String?  @map("variant_id") @db.Uuid
+  priceOverridePaisa BigInt?  @map("price_override_paisa")
+  isAvailable        Boolean  @default(true) @map("is_available")
+  version            BigInt   @default(1)
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant  Tenant       @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet  Outlet       @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  item    MenuItem     @relation(fields: [itemId], references: [itemId], onDelete: Cascade)
+  variant ItemVariant? @relation(fields: [variantId], references: [variantId], onDelete: Cascade)
+
+  @@index([tenantId, outletId, itemId])
+  @@map("item_outlet_overrides")
+}
+
+model ModifierGroup {
+  groupId       String    @id @default(uuid()) @map("group_id") @db.Uuid
+  tenantId      String    @map("tenant_id") @db.Uuid
+  slug          String
+  titleEn       String    @map("title_en")
+  titleNe       String?   @map("title_ne")
+  minSelections Int       @default(0) @map("min_selections")
+  maxSelections Int       @default(1) @map("max_selections")
+  isRequired    Boolean   @default(false) @map("is_required")
+  deletedAt     DateTime? @map("deleted_at") @db.Timestamptz(6)
+  version       BigInt    @default(1)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant    Tenant              @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  modifiers Modifier[]
+  items     ItemModifierGroup[]
+
+  @@unique([tenantId, slug])
+  @@unique([tenantId, groupId])
+  @@map("modifier_groups")
+}
+
+model Modifier {
+  modifierId      String    @id @default(uuid()) @map("modifier_id") @db.Uuid
+  tenantId        String    @map("tenant_id") @db.Uuid
+  groupId         String    @map("group_id") @db.Uuid
+  code            String
+  titleEn         String    @map("title_en")
+  titleNe         String?   @map("title_ne")
+  priceDeltaPaisa BigInt    @default(0) @map("price_delta_paisa")
+  isAvailable     Boolean   @default(true) @map("is_available")
+  sortOrder       Int       @default(0) @map("sort_order")
+  deletedAt       DateTime? @map("deleted_at") @db.Timestamptz(6)
+  version         BigInt    @default(1)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant        @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  group  ModifierGroup @relation(fields: [groupId], references: [groupId], onDelete: Cascade)
+
+  @@unique([tenantId, groupId, code])
+  @@unique([tenantId, modifierId])
+  @@index([tenantId, groupId, isAvailable])
+  @@map("modifiers")
+}
+
+model ItemModifierGroup {
+  tenantId     String   @map("tenant_id") @db.Uuid
+  itemId       String   @map("item_id") @db.Uuid
+  groupId      String   @map("group_id") @db.Uuid
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant        @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  item   MenuItem      @relation(fields: [itemId], references: [itemId], onDelete: Cascade)
+  group  ModifierGroup @relation(fields: [groupId], references: [groupId], onDelete: Cascade)
+
+  @@id([itemId, groupId])
+  @@index([tenantId, itemId, displayOrder])
+  @@map("item_modifier_groups")
+}

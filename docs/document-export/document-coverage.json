@@ -1,0 +1,19 @@
+{
+  "exportSystemId": "BREZZA-DOCUMENT-EXPORT-001",
+  "dependencies": ["exceljs", "pdfkit", "@types/pdfkit"],
+  "implementedScopes": [
+    "centralized_documents_engine",
+    "saas_invoice_pdf_receipt",
+    "saas_invoice_excel_report",
+    "saas_invoices_list_excel_pdf",
+    "order_receipt_pdf_a4_a5_58mm_80mm",
+    "operations_reports_pdf_excel",
+    "shared_react_document_actions",
+    "spreadsheet_formula_injection_sanitizer"
+  ],
+  "remainingOrBlocked": [
+    "remaining_secondary_detail_vouchers",
+    "flutter_mobile_document_viewer_ext_001",
+    "physical_thermal_printer_ext_002"
+  ]
+}

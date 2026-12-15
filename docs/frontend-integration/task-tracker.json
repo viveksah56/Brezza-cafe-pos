@@ -1,0 +1,26 @@
+{
+  "initiative": "FE-INTEGRATION-FINAL-001",
+  "status": "LOCAL_COMPLETE_VERIFIED",
+  "dummyHandlersFound": 0,
+  "featureApiCalls": 130,
+  "e2eCoreTestsPassed": 4,
+  "e2eDeepAndNegativeTestsPassed": 3,
+  "roleLoginTestsPassed": 9,
+  "roleLoginBlockedNoSeedUser": 0,
+  "crossBrowserChecksPassed": 233,
+  "frontendLintErrors": 0,
+  "backendUnitTestsPassed": 6,
+  "backendIntegrationTestsPassed": 27,
+  "backendPhase7Passed": 8,
+  "externalBlockers": [
+    "Hosted DNS and TLS",
+    "Live Khalti/eSewa/Fonepay merchant credentials",
+    "Physical 58mm/80mm thermal printers",
+    "Isolated staging DB restoration drill",
+    "Legal and pilot café sign-off"
+  ],
+  "deferredOutOfScope": [
+    "Flutter mobile/tablet apps",
+    "IRD/CBMS tax sync"
+  ]
+}

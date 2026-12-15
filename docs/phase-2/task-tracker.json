@@ -1,0 +1,27 @@
+{
+  "phase": "Phase 2: Menu, Financial Engine and Atomic Orders",
+  "project": "ChiyaPOS (Brezza_Cafe_Pos_System)",
+  "generatedAt": "2026-12-07T05:02:38+05:45",
+  "inScopeTotal": 13,
+  "inScopeComplete": 13,
+  "completionPercent": 100,
+  "gateDecision": {
+    "phase3Entry": "GO",
+    "commercialLaunch": "NO-GO"
+  },
+  "tasks": [
+    { "id": "MENU-001", "status": "COMPLETE", "files": ["backend/prisma/schema/menu.prisma", "backend/prisma/migrations/20261207050000_phase2_menu_pricing_orders_expand/migration.sql"] },
+    { "id": "MENU-002", "status": "COMPLETE", "files": ["backend/src/modules/menu/services/menu.service.ts"] },
+    { "id": "MENU-003", "status": "COMPLETE", "files": ["backend/src/modules/menu/routes/menu.routes.ts", "backend/src/modules/menu/controllers/menu.controller.ts", "frontend/src/features/menu/pages/menu-management-page.tsx"] },
+    { "id": "FIN-001", "status": "COMPLETE", "files": ["backend/src/modules/pricing/domain/money.ts", "frontend/src/lib/money/paisa.ts"] },
+    { "id": "FIN-002", "status": "COMPLETE", "files": ["backend/src/modules/pricing/domain/pricing-engine.ts", "backend/src/modules/pricing/domain/rounding.ts"] },
+    { "id": "FIN-003", "status": "COMPLETE", "files": ["backend/src/modules/pricing/domain/pricing.types.ts", "backend/tests/unit/pricing/pricing-engine.test.ts"] },
+    { "id": "FIN-004", "status": "COMPLETE", "files": ["backend/src/modules/pricing/services/pricing.service.ts", "backend/prisma/schema/pricing.prisma"] },
+    { "id": "POS-001", "status": "COMPLETE", "files": ["backend/src/modules/order/domain/order-state-machine.ts", "backend/src/modules/order/services/pos-order-v2.service.ts"] },
+    { "id": "POS-002", "status": "COMPLETE", "files": ["backend/src/modules/order/domain/order-number.ts", "backend/src/modules/order/domain/idempotency.ts"] },
+    { "id": "POS-003", "status": "COMPLETE", "files": ["backend/src/modules/order/routes/pos.routes.ts", "backend/src/modules/order/controller/pos.controller.ts", "backend/src/modules/order/schema/pos.schema.ts"] },
+    { "id": "POS-004", "status": "COMPLETE", "files": ["frontend/src/features/pos/pages/pos-terminal-page.tsx", "frontend/src/features/pos/pages/tables-page.tsx", "frontend/src/features/pos/api/pos.api.ts"] },
+    { "id": "POS-005", "status": "COMPLETE", "files": ["backend/src/modules/order/services/pos-order-v2.service.ts"] },
+    { "id": "QA-P2-001", "status": "COMPLETE", "files": ["backend/tests/unit/pricing/pricing-engine.test.ts", "backend/tests/integration/phase2-foundation.test.ts"] }
+  ]
+}

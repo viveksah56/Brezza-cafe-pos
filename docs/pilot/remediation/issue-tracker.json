@@ -1,0 +1,18 @@
+{
+  "workstream": "BREZZA-PILOT-FIX-001",
+  "generatedAt": "2026-12-14T04:26:00+05:45",
+  "livePilotEvidenceAvailable": false,
+  "summary": {
+    "totalConfirmedDefects": 11,
+    "closed": 10,
+    "deferred": 1,
+    "openP0": 0,
+    "openP1": 0
+  },
+  "decisions": {
+    "localCodeAndDryRun": "GO",
+    "pilotEntry": "NO_GO",
+    "merchantReacceptance": "NOT_VERIFIED",
+    "commercialRelease": "NO_GO"
+  }
+}

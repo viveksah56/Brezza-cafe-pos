@@ -1,0 +1,423 @@
+enum GatewayProvider {
+  cash
+  manual_card
+  fonepay
+  khalti
+  esewa
+  nepalpay
+}
+
+enum GatewayEnvironment {
+  sandbox
+  live
+}
+
+enum GatewayQualificationStatus {
+  unverified
+  sandbox_qualified
+  live_qualified
+  blocked_external
+}
+
+enum PaymentIntentStatus {
+  created
+  initiating
+  pending
+  succeeded
+  failed
+  expired
+  cancelled
+  unknown
+}
+
+enum PaymentEvidenceType {
+  cash_drawer
+  manual_recorded
+  khalti_lookup
+  esewa_epay_verified
+  fonepay_verified
+  nepalpay_verified
+}
+
+enum RefundStatus {
+  requested
+  approved
+  processing
+  succeeded
+  failed
+  unknown
+  rejected
+}
+
+enum ReconciliationRunStatus {
+  running
+  completed
+  failed
+}
+
+enum ReconciliationResolutionStatus {
+  open
+  resolved
+  ignored
+}
+
+enum PaymentJobType {
+  verify_intent
+  reconcile_provider
+  recover_refund
+}
+
+enum PaymentJobStatus {
+  queued
+  leased
+  completed
+  dead_letter
+}
+
+enum BillStatus {
+  open
+  partial
+  paid
+  voided
+}
+
+model MerchantGatewayConfig {
+  configId            String                     @id @default(uuid()) @map("config_id") @db.Uuid
+  tenantId            String                     @map("tenant_id") @db.Uuid
+  outletId            String?                    @map("outlet_id") @db.Uuid
+  provider            GatewayProvider
+  environment         GatewayEnvironment         @default(sandbox)
+  alias               String
+  isEnabled           Boolean                    @default(false) @map("is_enabled")
+  isActive            Boolean                    @default(false) @map("is_active")
+  qualificationStatus GatewayQualificationStatus @default(unverified) @map("qualification_status")
+  capabilities        Json                       @default("{}")
+  publicMetadata      Json                       @default("{}") @map("public_metadata")
+  encryptedSecrets    String?                    @map("encrypted_secrets")
+  secretKeyVersion    Int                        @default(1) @map("secret_key_version")
+  secretVersion       Int                        @default(1) @map("secret_version")
+  maskedIdentifier    String?                    @map("masked_identifier")
+  lastTestedAt        DateTime?                  @map("last_tested_at") @db.Timestamptz(6)
+  lastTestStatus      String?                    @map("last_test_status")
+  activatedById       String?                    @map("activated_by_id") @db.Uuid
+  activatedAt         DateTime?                  @map("activated_at") @db.Timestamptz(6)
+  createdAt           DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime                   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant  Tenant          @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet  Outlet?         @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  intents PaymentIntent[]
+
+  @@unique([tenantId, configId])
+  @@index([tenantId, provider, environment, isActive])
+  @@map("merchant_gateway_configs")
+}
+
+model Bill {
+  billId             String     @id @default(uuid()) @map("bill_id") @db.Uuid
+  tenantId           String     @map("tenant_id") @db.Uuid
+  outletId           String     @map("outlet_id") @db.Uuid
+  orderId            String     @map("order_id") @db.Uuid
+  billNumber         String     @map("bill_number")
+  splitType          String     @default("full") @map("split_type")
+  subtotalPaisa      BigInt     @default(0) @map("subtotal_paisa")
+  discountPaisa      BigInt     @default(0) @map("discount_paisa")
+  serviceChargePaisa BigInt     @default(0) @map("service_charge_paisa")
+  taxableBasePaisa   BigInt     @default(0) @map("taxable_base_paisa")
+  vatPaisa           BigInt     @default(0) @map("vat_paisa")
+  roundingPaisa      BigInt     @default(0) @map("rounding_paisa")
+  totalPaisa         BigInt     @default(0) @map("total_paisa")
+  paidPaisa          BigInt     @default(0) @map("paid_paisa")
+  status             BillStatus @default(open)
+  version            BigInt     @default(1)
+  createdAt          DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant             Tenant               @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet             Outlet               @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  order              CafeOrder            @relation(fields: [orderId], references: [orderId], onDelete: Cascade)
+  lineAllocations    BillLineAllocation[]
+  paymentIntents     PaymentIntent[]
+  payments           Payment[]
+  paymentAllocations PaymentAllocation[]
+
+  @@unique([tenantId, billId])
+  @@index([tenantId, orderId, status])
+  @@map("bills")
+}
+
+model BillLineAllocation {
+  allocationId       String   @id @default(uuid()) @map("allocation_id") @db.Uuid
+  tenantId           String   @map("tenant_id") @db.Uuid
+  billId             String   @map("bill_id") @db.Uuid
+  orderItemId        String   @map("order_item_id") @db.Uuid
+  quantity           Int
+  subtotalPaisa      BigInt   @default(0) @map("subtotal_paisa")
+  discountPaisa      BigInt   @default(0) @map("discount_paisa")
+  serviceChargePaisa BigInt   @default(0) @map("service_charge_paisa")
+  vatPaisa           BigInt   @default(0) @map("vat_paisa")
+  totalPaisa         BigInt   @default(0) @map("total_paisa")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  bill   Bill   @relation(fields: [billId], references: [billId], onDelete: Cascade)
+
+  @@index([tenantId, billId])
+  @@map("bill_line_allocations")
+}
+
+model PaymentIntent {
+  intentId         String              @id @default(uuid()) @map("intent_id") @db.Uuid
+  tenantId         String              @map("tenant_id") @db.Uuid
+  outletId         String              @map("outlet_id") @db.Uuid
+  orderId          String              @map("order_id") @db.Uuid
+  billId           String              @map("bill_id") @db.Uuid
+  configId         String?             @map("config_id") @db.Uuid
+  configVersion    Int                 @default(1) @map("config_version")
+  actorId          String              @map("actor_id") @db.Uuid
+  shiftId          String?             @map("shift_id") @db.Uuid
+  provider         GatewayProvider
+  environment      GatewayEnvironment  @default(sandbox)
+  requestedPaisa   BigInt              @map("requested_paisa")
+  currency         String              @default("NPR")
+  status           PaymentIntentStatus @default(created)
+  idempotencyKey   String              @map("idempotency_key")
+  requestHash      String              @map("request_hash")
+  correlationToken String              @unique @map("correlation_token")
+  externalRef      String?             @map("external_ref")
+  providerTxnId    String?             @map("provider_txn_id")
+  checkoutUrl      String?             @map("checkout_url")
+  qrPayload        String?             @map("qr_payload")
+  expiresAt        DateTime            @map("expires_at") @db.Timestamptz(6)
+  settledAt        DateTime?           @map("settled_at") @db.Timestamptz(6)
+  failureCode      String?             @map("failure_code")
+  failureReason    String?             @map("failure_reason")
+  createdAt        DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant   Tenant                 @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet   Outlet                 @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  order    CafeOrder              @relation(fields: [orderId], references: [orderId], onDelete: Cascade)
+  bill     Bill                   @relation(fields: [billId], references: [billId], onDelete: Cascade)
+  config   MerchantGatewayConfig? @relation(fields: [configId], references: [configId], onDelete: SetNull)
+  attempts PaymentAttempt[]
+  events   PaymentEvent[]
+  payments Payment[]
+  jobs     PaymentJob[]
+
+  @@unique([tenantId, outletId, actorId, idempotencyKey])
+  @@unique([tenantId, intentId])
+  @@index([tenantId, orderId, status])
+  @@index([externalRef])
+  @@map("payment_intents")
+}
+
+model PaymentAttempt {
+  attemptId     String          @id @default(uuid()) @map("attempt_id") @db.Uuid
+  tenantId      String          @map("tenant_id") @db.Uuid
+  intentId      String          @map("intent_id") @db.Uuid
+  operation     String
+  status        String
+  externalRef   String?         @map("external_ref")
+  providerTxnId String?         @map("provider_txn_id")
+  safeMetadata  Json            @default("{}") @map("safe_metadata")
+  createdAt     DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant        @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  intent PaymentIntent @relation(fields: [intentId], references: [intentId], onDelete: Cascade)
+
+  @@index([tenantId, intentId])
+  @@map("payment_attempts")
+}
+
+model Payment {
+  paymentId     String              @id @default(uuid()) @map("payment_id") @db.Uuid
+  tenantId      String              @map("tenant_id") @db.Uuid
+  outletId      String              @map("outlet_id") @db.Uuid
+  orderId       String              @map("order_id") @db.Uuid
+  billId        String              @map("bill_id") @db.Uuid
+  intentId      String              @map("intent_id") @db.Uuid
+  shiftId       String?             @map("shift_id") @db.Uuid
+  actorId       String              @map("actor_id") @db.Uuid
+  provider      GatewayProvider
+  environment   GatewayEnvironment  @default(sandbox)
+  evidenceType  PaymentEvidenceType @map("evidence_type")
+  amountPaisa   BigInt              @map("amount_paisa")
+  tenderedPaisa BigInt              @default(0) @map("tendered_paisa")
+  changePaisa   BigInt              @default(0) @map("change_paisa")
+  merchantRef   String              @map("merchant_ref")
+  providerTxnId String?             @map("provider_txn_id")
+  settledAt     DateTime            @default(now()) @map("settled_at") @db.Timestamptz(6)
+  createdAt     DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant      Tenant              @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet      Outlet              @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  order       CafeOrder           @relation(fields: [orderId], references: [orderId], onDelete: Cascade)
+  bill        Bill                @relation(fields: [billId], references: [billId], onDelete: Cascade)
+  intent      PaymentIntent       @relation(fields: [intentId], references: [intentId], onDelete: Cascade)
+  allocations PaymentAllocation[]
+  refunds     Refund[]
+
+  @@unique([tenantId, paymentId])
+  @@index([tenantId, outletId, settledAt])
+  @@index([tenantId, createdAt])
+  @@index([tenantId, settledAt])
+  @@index([tenantId, orderId])
+  @@map("payments")
+}
+
+model PaymentAllocation {
+  paymentAllocationId String   @id @default(uuid()) @map("payment_allocation_id") @db.Uuid
+  tenantId            String   @map("tenant_id") @db.Uuid
+  paymentId           String   @map("payment_id") @db.Uuid
+  orderId             String   @map("order_id") @db.Uuid
+  billId              String   @map("bill_id") @db.Uuid
+  amountPaisa         BigInt   @map("amount_paisa")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant            Tenant             @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  payment           Payment            @relation(fields: [paymentId], references: [paymentId], onDelete: Cascade)
+  bill              Bill               @relation(fields: [billId], references: [billId], onDelete: Cascade)
+  refundAllocations RefundAllocation[]
+
+  @@unique([tenantId, paymentAllocationId])
+  @@index([tenantId, orderId, billId])
+  @@map("payment_allocations")
+}
+
+model PaymentEvent {
+  eventId       String          @id @default(uuid()) @map("event_id") @db.Uuid
+  tenantId      String          @map("tenant_id") @db.Uuid
+  intentId      String?         @map("intent_id") @db.Uuid
+  provider      GatewayProvider
+  dedupeKey     String          @map("dedupe_key")
+  eventType     String          @map("event_type")
+  payloadDigest String          @map("payload_digest")
+  safePayload   Json            @default("{}") @map("safe_payload")
+  createdAt     DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant         @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  intent PaymentIntent? @relation(fields: [intentId], references: [intentId], onDelete: SetNull)
+
+  @@unique([tenantId, provider, dedupeKey])
+  @@map("payment_events")
+}
+
+model Refund {
+  refundId         String       @id @default(uuid()) @map("refund_id") @db.Uuid
+  tenantId         String       @map("tenant_id") @db.Uuid
+  outletId         String       @map("outlet_id") @db.Uuid
+  orderId          String       @map("order_id") @db.Uuid
+  paymentId        String       @map("payment_id") @db.Uuid
+  shiftId          String?      @map("shift_id") @db.Uuid
+  requestedById    String       @map("requested_by_id") @db.Uuid
+  approvedById     String?      @map("approved_by_id") @db.Uuid
+  amountPaisa      BigInt       @map("amount_paisa")
+  reason           String
+  status           RefundStatus @default(requested)
+  idempotencyKey   String       @map("idempotency_key")
+  externalRef      String?      @map("external_ref")
+  providerRefundId String?      @map("provider_refund_id")
+  failureReason    String?      @map("failure_reason")
+  completedAt      DateTime?    @map("completed_at") @db.Timestamptz(6)
+  createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant      Tenant             @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet      Outlet             @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  order       CafeOrder          @relation(fields: [orderId], references: [orderId], onDelete: Cascade)
+  payment     Payment            @relation(fields: [paymentId], references: [paymentId], onDelete: Cascade)
+  allocations RefundAllocation[]
+
+  @@unique([tenantId, paymentId, idempotencyKey])
+  @@unique([tenantId, refundId])
+  @@index([tenantId, orderId, status])
+  @@map("refunds")
+}
+
+model RefundAllocation {
+  refundAllocationId  String   @id @default(uuid()) @map("refund_allocation_id") @db.Uuid
+  tenantId            String   @map("tenant_id") @db.Uuid
+  refundId            String   @map("refund_id") @db.Uuid
+  paymentAllocationId String   @map("payment_allocation_id") @db.Uuid
+  amountPaisa         BigInt   @map("amount_paisa")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant            Tenant            @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  refund            Refund            @relation(fields: [refundId], references: [refundId], onDelete: Cascade)
+  paymentAllocation PaymentAllocation @relation(fields: [paymentAllocationId], references: [paymentAllocationId], onDelete: Cascade)
+
+  @@index([tenantId, refundId])
+  @@map("refund_allocations")
+}
+
+model ReconciliationRun {
+  runId            String                @id @default(uuid()) @map("run_id") @db.Uuid
+  tenantId         String                @map("tenant_id") @db.Uuid
+  outletId         String                @map("outlet_id") @db.Uuid
+  provider         GatewayProvider
+  environment      GatewayEnvironment    @default(sandbox)
+  businessDate     String                @map("business_date")
+  status           ReconciliationRunStatus @default(running)
+  grossPaisa       BigInt                @default(0) @map("gross_paisa")
+  refundPaisa      BigInt                @default(0) @map("refund_paisa")
+  netPaisa         BigInt                @default(0) @map("net_paisa")
+  discrepancyCount Int                   @default(0) @map("discrepancy_count")
+  createdById      String                @map("created_by_id") @db.Uuid
+  completedAt      DateTime?             @map("completed_at") @db.Timestamptz(6)
+  createdAt        DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant               @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet Outlet               @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  items  ReconciliationItem[]
+
+  @@unique([tenantId, runId])
+  @@index([tenantId, outletId, businessDate])
+  @@map("reconciliation_runs")
+}
+
+model ReconciliationItem {
+  itemId           String                       @id @default(uuid()) @map("item_id") @db.Uuid
+  tenantId         String                       @map("tenant_id") @db.Uuid
+  runId            String                       @map("run_id") @db.Uuid
+  intentId         String?                      @map("intent_id") @db.Uuid
+  paymentId        String?                      @map("payment_id") @db.Uuid
+  mismatchType     String                       @map("mismatch_type")
+  expectedPaisa    BigInt                       @default(0) @map("expected_paisa")
+  observedPaisa    BigInt                       @default(0) @map("observed_paisa")
+  externalRef      String?                      @map("external_ref")
+  evidence         Json                         @default("{}")
+  resolutionStatus ReconciliationResolutionStatus @default(open) @map("resolution_status")
+  resolvedById     String?                      @map("resolved_by_id") @db.Uuid
+  resolutionNote   String?                      @map("resolution_note")
+  resolvedAt       DateTime?                    @map("resolved_at") @db.Timestamptz(6)
+  createdAt        DateTime                     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant            @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  run    ReconciliationRun @relation(fields: [runId], references: [runId], onDelete: Cascade)
+
+  @@index([tenantId, runId, resolutionStatus])
+  @@map("reconciliation_items")
+}
+
+model PaymentJob {
+  jobId         String           @id @default(uuid()) @map("job_id") @db.Uuid
+  tenantId      String           @map("tenant_id") @db.Uuid
+  intentId      String?          @map("intent_id") @db.Uuid
+  jobType       PaymentJobType   @map("job_type")
+  status        PaymentJobStatus @default(queued)
+  attempts      Int              @default(0)
+  maxAttempts   Int              @default(5) @map("max_attempts")
+  leaseUntil    DateTime?        @map("lease_until") @db.Timestamptz(6)
+  nextAttemptAt DateTime         @default(now()) @map("next_attempt_at") @db.Timestamptz(6)
+  lastError     String?          @map("last_error")
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant         @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  intent PaymentIntent? @relation(fields: [intentId], references: [intentId], onDelete: Cascade)
+
+  @@index([status, nextAttemptAt])
+  @@index([tenantId, status])
+  @@map("payment_jobs")
+}

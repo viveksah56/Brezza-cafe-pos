@@ -1,0 +1,38 @@
+{
+  "phase": "Phase 7",
+  "title": "Production readiness, security, testing, performance and deployment qualification",
+  "summary": {
+    "pass": 19,
+    "blocked": 5,
+    "deferred": 2,
+    "total": 26
+  },
+  "tasks": [
+    { "id": "REL-001", "title": "Baseline inventory & release snapshot", "status": "PASS", "artifact": "docs/phase-7/baseline-inventory.md" },
+    { "id": "QA-001", "title": "Route, role & tenant isolation matrix", "status": "PASS", "artifact": "docs/phase-7/route-role-tenant-matrix.md" },
+    { "id": "QA-002", "title": "API contract regression verification", "status": "PASS", "artifact": "docs/phase-7/api-contract-regression.md" },
+    { "id": "QA-003", "title": "Financial integrity & BigInt paisa verification", "status": "PASS", "artifact": "docs/phase-7/financial-integrity-report.md" },
+    { "id": "QA-004", "title": "Payment gateway qualification matrix", "status": "BLOCKED", "notes": "Local adapters PASS; live merchant credentials required", "artifact": "docs/phase-7/gateway-qualification-matrix.md" },
+    { "id": "QA-005", "title": "Offline sync queue qualification", "status": "PASS", "artifact": "docs/phase-7/offline-and-printer-qualification.md" },
+    { "id": "QA-006", "title": "58mm/80mm thermal printer qualification", "status": "BLOCKED", "notes": "Physical thermal printer hardware required", "artifact": "docs/phase-7/offline-and-printer-qualification.md" },
+    { "id": "QA-007", "title": "Responsive UI & Order History Drawer fix", "status": "PASS", "artifact": "docs/phase-7/accessibility-responsive-report.md" },
+    { "id": "QA-008", "title": "Automated Playwright & axe-core CI gate", "status": "DEFERRED", "notes": "Deferred to staging CI runner", "artifact": "docs/phase-7/accessibility-responsive-report.md" },
+    { "id": "SEC-006", "title": "Helmet headers & strict CORS enforcement", "status": "PASS", "artifact": "docs/phase-7/security-asvs-matrix.md" },
+    { "id": "SEC-007", "title": "Unauthenticated route protection (401)", "status": "PASS", "artifact": "docs/phase-7/security-asvs-matrix.md" },
+    { "id": "SEC-008", "title": "Non-owner DB role & FORCE RLS + npm audit", "status": "PASS", "artifact": "docs/phase-7/dependency-and-secrets-audit.md" },
+    { "id": "SEC-009", "title": "Source secret scan & .dockerignore hygiene", "status": "PASS", "artifact": "docs/phase-7/dependency-and-secrets-audit.md" },
+    { "id": "PERF-001", "title": "Frontend bundle & chunk budget verification", "status": "PASS", "artifact": "docs/phase-7/performance-benchmarks.md" },
+    { "id": "PERF-002", "title": "Staging k6 load testing", "status": "DEFERRED", "notes": "Requires hosted staging environment", "artifact": "docs/phase-7/performance-benchmarks.md" },
+    { "id": "OPS-001", "title": "Health & DB readiness endpoints", "status": "PASS", "artifact": "docs/phase-7/monitoring-and-incident-runbook.md" },
+    { "id": "OPS-002", "title": "Production Dockerfiles, Nginx & Compose", "status": "PASS", "artifact": "docs/phase-7/deployment-and-ci-runbook.md" },
+    { "id": "OPS-003", "title": "Database migration & schema verification", "status": "PASS", "artifact": "docs/phase-7/database-migration-and-query-report.md" },
+    { "id": "OPS-004", "title": "GitHub Actions CI/CD workflow", "status": "PASS", "artifact": ".github/workflows/ci.yml" },
+    { "id": "OPS-005", "title": "Encrypted PostgreSQL backup script", "status": "PASS", "artifact": "infra/backup/backup-postgres.sh" },
+    { "id": "OPS-006", "title": "Isolated backup restore drill execution", "status": "BLOCKED", "notes": "Script ready; requires isolated staging DB target", "artifact": "docs/phase-7/backup-and-restore-report.md" },
+    { "id": "OPS-007", "title": "Graceful SIGTERM/SIGINT shutdown & drain", "status": "PASS", "artifact": "backend/src/server.ts" },
+    { "id": "OPS-008", "title": "Production env validation & feature flags", "status": "PASS", "artifact": "docs/phase-7/environment-and-feature-flags.md" },
+    { "id": "OPS-009", "title": "Monitoring & incident triage runbook", "status": "PASS", "artifact": "docs/phase-7/monitoring-and-incident-runbook.md" },
+    { "id": "REL-002", "title": "Hosted DNS/TLS provisioning", "status": "BLOCKED", "notes": "Requires infrastructure operator", "artifact": "docs/phase-7/pilot-and-release-checklist.md" },
+    { "id": "REL-003", "title": "Legal & pilot owner go-live sign-off", "status": "BLOCKED", "notes": "Requires external stakeholder approval", "artifact": "docs/phase-7/pilot-and-release-checklist.md" }
+  ]
+}

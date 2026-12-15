@@ -1,0 +1,35 @@
+{
+  "qualificationId": "BREZZA-HQ-001",
+  "canonicalRoute": "/multi-outlet",
+  "generatedAt": "2026-12-13T21:30:00Z",
+  "summary": {
+    "total": 22,
+    "COMPLETE_VERIFIED": 16,
+    "PARTIAL": 5,
+    "EXTERNAL_BLOCKER": 1
+  },
+  "tasks": [
+    { "id": "HQ-001", "name": "Existing Multi-Outlet workspace audit", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-002", "name": "Navigation and outlet scope", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-003", "name": "Consolidated dashboard", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-004", "name": "Outlet onboarding and lifecycle", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-005", "name": "Central menu catalog", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-006", "name": "Pricing inheritance and overrides", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-007", "name": "Menu publication and versioning", "status": "PARTIAL", "note": "Immediate overrides live; scheduled future publication & version rollback pending" },
+    { "id": "HQ-008", "name": "Cross-outlet staff allocation", "status": "PARTIAL", "note": "Primary outlet assignment live on /staff; temporary date-bounded transfers pending" },
+    { "id": "HQ-009", "name": "Consolidated inventory", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-010", "name": "Transfer orchestration", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-011", "name": "Centralized purchasing", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-012", "name": "Branch targets", "status": "PARTIAL", "note": "Consolidated actuals live; effective-dated target table pending" },
+    { "id": "HQ-013", "name": "Consolidated financial reports", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-014", "name": "Export functionality", "status": "PARTIAL", "note": "PDF/Excel exports live; exceljs transitive audit fix pending" },
+    { "id": "HQ-015", "name": "Multi-Outlet approval center", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-016", "name": "Subscription entitlements", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-017", "name": "API, RBAC and tenant isolation", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-018", "name": "Real-time and offline consistency", "status": "PARTIAL", "note": "Sync health & freshness pill live; Socket.IO push planned" },
+    { "id": "HQ-019", "name": "Shared performance and accessibility verification", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-020", "name": "Interactive preview", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-021", "name": "Multi-outlet workflow tests", "status": "COMPLETE_VERIFIED" },
+    { "id": "HQ-022", "name": "Final qualification", "status": "EXTERNAL_BLOCKER", "note": "Local GO; production gated on PROD-QUALIFICATION-001" }
+  ]
+}

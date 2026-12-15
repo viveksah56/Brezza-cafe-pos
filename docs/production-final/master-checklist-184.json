@@ -1,0 +1,1953 @@
+{
+  "program": "BREZZA-PRODUCTION-FINAL-001",
+  "executedAt": "2026-12-14T18:34:37.268Z",
+  "totalRequirements": 194,
+  "statusCounts": {
+    "LOCAL_VERIFIED": 159,
+    "EXTERNAL_BLOCKER": 24,
+    "MOCK_VERIFIED": 9,
+    "DEFERRED": 2
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-002",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-003",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-004",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-005",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-006",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-007",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-008",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-009",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-010",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-011",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-012",
+      "categoryId": "CAT-01",
+      "category": "Architecture and code quality",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/backend-final/02-module-architecture-audit.md; docs/frontend-final/05-duplicate-component-audit.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-013",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-014",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-015",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-016",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-017",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-018",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-019",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-020",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-021",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-022",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-023",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-024",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-025",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-026",
+      "categoryId": "CAT-02",
+      "category": "Authentication and security",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "backend/tests/integration/phase1-foundation.test.ts (4/4 PASS); docs/backend-final/07-security-and-tenant-isolation.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-027",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-028",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-029",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-030",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-031",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-032",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-033",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-034",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-035",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-036",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-037",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-038",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-039",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-040",
+      "categoryId": "CAT-03",
+      "category": "Database and tenant isolation",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/database-final/05-rls-and-tenant-isolation.md (89/89 FORCE RLS); docs/database-final/rls-coverage.json",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-041",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-042",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-043",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-044",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-045",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-046",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-047",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-048",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-049",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-050",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-051",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "EXT-06 (Paid SaaS merchant checkout)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-052",
+      "categoryId": "CAT-04",
+      "category": "Platform administration and SaaS",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "subscription-master.test.ts (3/3 PASS); platform-admin-master.spec.ts (PASS)",
+      "blocker": "EXT-06 (Paid SaaS merchant checkout)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-053",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-054",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-055",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-056",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-057",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-058",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-059",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-060",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-061",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-062",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-063",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-064",
+      "categoryId": "CAT-05",
+      "category": "Owner, manager and Multi-Outlet",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "manager-master.test.ts (3/3 PASS); manager-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-065",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-066",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-067",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-068",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-069",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-070",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-071",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-072",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-073",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-074",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-075",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-076",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-077",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-078",
+      "categoryId": "CAT-06",
+      "category": "POS and order management",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase2-foundation.test.ts; fe-integration.spec.ts; cafe-operating-day.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-079",
+      "categoryId": "CAT-07",
+      "category": "Kitchen and waiter operations",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "waiter-master.test.ts (2/2 PASS); waiter-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-080",
+      "categoryId": "CAT-07",
+      "category": "Kitchen and waiter operations",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "waiter-master.test.ts (2/2 PASS); waiter-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-081",
+      "categoryId": "CAT-07",
+      "category": "Kitchen and waiter operations",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "waiter-master.test.ts (2/2 PASS); waiter-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-082",
+      "categoryId": "CAT-07",
+      "category": "Kitchen and waiter operations",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "waiter-master.test.ts (2/2 PASS); waiter-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-083",
+      "categoryId": "CAT-07",
+      "category": "Kitchen and waiter operations",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "waiter-master.test.ts (2/2 PASS); waiter-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-084",
+      "categoryId": "CAT-07",
+      "category": "Kitchen and waiter operations",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "waiter-master.test.ts (2/2 PASS); waiter-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-085",
+      "categoryId": "CAT-07",
+      "category": "Kitchen and waiter operations",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "waiter-master.test.ts (2/2 PASS); waiter-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-086",
+      "categoryId": "CAT-07",
+      "category": "Kitchen and waiter operations",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "waiter-master.test.ts (2/2 PASS); waiter-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-087",
+      "categoryId": "CAT-07",
+      "category": "Kitchen and waiter operations",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "waiter-master.test.ts (2/2 PASS); waiter-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-088",
+      "categoryId": "CAT-07",
+      "category": "Kitchen and waiter operations",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "waiter-master.test.ts (2/2 PASS); waiter-master.spec.ts (PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-089",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-090",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-091",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-092",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-093",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-094",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-095",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-096",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-097",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-098",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-099",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-100",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-101",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-102",
+      "categoryId": "CAT-08",
+      "category": "Menu, inventory and purchasing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "inventory-concurrency.test.ts (2/2 PASS); inventory-staff-master.test.ts (3/3 PASS); phase5-saas-inventory.test.ts",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-103",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-104",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-105",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-106",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-107",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-108",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-109",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-110",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-111",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "MOCK_VERIFIED",
+      "environment": "LOCAL_MOCK",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Engineering / Payment Providers"
+    },
+    {
+      "id": "REQ-112",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "MOCK_VERIFIED",
+      "environment": "LOCAL_MOCK",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Engineering / Payment Providers"
+    },
+    {
+      "id": "REQ-113",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "MOCK_VERIFIED",
+      "environment": "LOCAL_MOCK",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Engineering / Payment Providers"
+    },
+    {
+      "id": "REQ-114",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "MOCK_VERIFIED",
+      "environment": "LOCAL_MOCK",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Engineering / Payment Providers"
+    },
+    {
+      "id": "REQ-115",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "MOCK_VERIFIED",
+      "environment": "LOCAL_MOCK",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Engineering / Payment Providers"
+    },
+    {
+      "id": "REQ-116",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "MOCK_VERIFIED",
+      "environment": "LOCAL_MOCK",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Engineering / Payment Providers"
+    },
+    {
+      "id": "REQ-117",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "MOCK_VERIFIED",
+      "environment": "LOCAL_MOCK",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Engineering / Payment Providers"
+    },
+    {
+      "id": "REQ-118",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "MOCK_VERIFIED",
+      "environment": "LOCAL_MOCK",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Engineering / Payment Providers"
+    },
+    {
+      "id": "REQ-119",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "MOCK_VERIFIED",
+      "environment": "LOCAL_MOCK",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Engineering / Payment Providers"
+    },
+    {
+      "id": "REQ-120",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-121",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-122",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-123",
+      "categoryId": "CAT-09",
+      "category": "Payments and checkout",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "26/26 payment unit tests + phase3-payments-pos.test.ts (3/3 PASS)",
+      "blocker": "EXT-04..EXT-05 (Live Fonepay/eSewa/Khalti/NEPALPAY UAT & credentials)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-124",
+      "categoryId": "CAT-10",
+      "category": "Customers, loyalty and Udharo",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase6-sync-crm-loyalty.test.ts (3/3 PASS); list-optimization.test.ts (2/2 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-125",
+      "categoryId": "CAT-10",
+      "category": "Customers, loyalty and Udharo",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase6-sync-crm-loyalty.test.ts (3/3 PASS); list-optimization.test.ts (2/2 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-126",
+      "categoryId": "CAT-10",
+      "category": "Customers, loyalty and Udharo",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase6-sync-crm-loyalty.test.ts (3/3 PASS); list-optimization.test.ts (2/2 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-127",
+      "categoryId": "CAT-10",
+      "category": "Customers, loyalty and Udharo",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase6-sync-crm-loyalty.test.ts (3/3 PASS); list-optimization.test.ts (2/2 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-128",
+      "categoryId": "CAT-10",
+      "category": "Customers, loyalty and Udharo",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase6-sync-crm-loyalty.test.ts (3/3 PASS); list-optimization.test.ts (2/2 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-129",
+      "categoryId": "CAT-10",
+      "category": "Customers, loyalty and Udharo",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase6-sync-crm-loyalty.test.ts (3/3 PASS); list-optimization.test.ts (2/2 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-130",
+      "categoryId": "CAT-10",
+      "category": "Customers, loyalty and Udharo",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase6-sync-crm-loyalty.test.ts (3/3 PASS); list-optimization.test.ts (2/2 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-131",
+      "categoryId": "CAT-10",
+      "category": "Customers, loyalty and Udharo",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase6-sync-crm-loyalty.test.ts (3/3 PASS); list-optimization.test.ts (2/2 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-132",
+      "categoryId": "CAT-10",
+      "category": "Customers, loyalty and Udharo",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase6-sync-crm-loyalty.test.ts (3/3 PASS); list-optimization.test.ts (2/2 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-133",
+      "categoryId": "CAT-10",
+      "category": "Customers, loyalty and Udharo",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "phase6-sync-crm-loyalty.test.ts (3/3 PASS); list-optimization.test.ts (2/2 PASS)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-134",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-135",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-136",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-137",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-138",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-139",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-140",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-141",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-142",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-143",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-144",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-145",
+      "categoryId": "CAT-11",
+      "category": "Finance and reporting",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "expenses-and-finance.spec.ts; accountant-master.spec.ts; live PDF/XLSX export verified",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-146",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-147",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-148",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-149",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-150",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-151",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-152",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-153",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-154",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-155",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-156",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-157",
+      "categoryId": "CAT-12",
+      "category": "Global UI/UX and reusable components",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/design-audit/ (138/138 contrast, 14/14 viewports, 26/26 Axe 0 violations)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-158",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-159",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-160",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-161",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-162",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-163",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-164",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-165",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-166",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-167",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-168",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "EXT-07 (Hosted 15m/60m k6 load & cross-browser CI)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-169",
+      "categoryId": "CAT-13",
+      "category": "Performance and testing",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "docs/frontend-final/06-performance-results.md; docs/backend-final/12-performance-results.md",
+      "blocker": "EXT-07 (Hosted 15m/60m k6 load & cross-browser CI)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-170",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-171",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-172",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-173",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-174",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-175",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "EXT-01..EXT-03, EXT-09..EXT-10 (Cloud hosting, Docker runtime, TLS, WAL PITR, Sentry)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-176",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "EXT-01..EXT-03, EXT-09..EXT-10 (Cloud hosting, Docker runtime, TLS, WAL PITR, Sentry)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-177",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "EXT-01..EXT-03, EXT-09..EXT-10 (Cloud hosting, Docker runtime, TLS, WAL PITR, Sentry)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-178",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "EXT-01..EXT-03, EXT-09..EXT-10 (Cloud hosting, Docker runtime, TLS, WAL PITR, Sentry)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-179",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "EXT-01..EXT-03, EXT-09..EXT-10 (Cloud hosting, Docker runtime, TLS, WAL PITR, Sentry)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-180",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "EXT-01..EXT-03, EXT-09..EXT-10 (Cloud hosting, Docker runtime, TLS, WAL PITR, Sentry)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-181",
+      "categoryId": "CAT-14",
+      "category": "Production infrastructure",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "docs/infrastructure-final/ (local backup/restore 1s PASS; static Docker/Nginx/CI audited)",
+      "blocker": "EXT-01..EXT-03, EXT-09..EXT-10 (Cloud hosting, Docker runtime, TLS, WAL PITR, Sentry)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-182",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-183",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "LOCAL_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "NONE",
+      "responsibleParty": "Engineering"
+    },
+    {
+      "id": "REQ-184",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "EXT-08 & Legal/Pilot sign-off (Hardware printers, IRD/CBMS legal, live merchant pilot)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-185",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "EXT-08 & Legal/Pilot sign-off (Hardware printers, IRD/CBMS legal, live merchant pilot)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-186",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "EXT-08 & Legal/Pilot sign-off (Hardware printers, IRD/CBMS legal, live merchant pilot)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-187",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "EXT-08 & Legal/Pilot sign-off (Hardware printers, IRD/CBMS legal, live merchant pilot)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-188",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "EXT-08 & Legal/Pilot sign-off (Hardware printers, IRD/CBMS legal, live merchant pilot)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-189",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "EXT-08 & Legal/Pilot sign-off (Hardware printers, IRD/CBMS legal, live merchant pilot)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-190",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "EXT-08 & Legal/Pilot sign-off (Hardware printers, IRD/CBMS legal, live merchant pilot)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-191",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "EXT-08 & Legal/Pilot sign-off (Hardware printers, IRD/CBMS legal, live merchant pilot)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-192",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "EXTERNAL_BLOCKER",
+      "environment": "NOT_EXECUTED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "EXT-08 & Legal/Pilot sign-off (Hardware printers, IRD/CBMS legal, live merchant pilot)",
+      "responsibleParty": "Business / DevOps / Providers"
+    },
+    {
+      "id": "REQ-193",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "DEFERRED",
+      "environment": "DEFERRED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "Native mobile apps deferred from web-first commercial launch",
+      "responsibleParty": "Product Owner"
+    },
+    {
+      "id": "REQ-194",
+      "categoryId": "CAT-15",
+      "category": "Pilot, legal and commercial launch",
+      "status": "DEFERRED",
+      "environment": "DEFERRED",
+      "evidence": "Synthetic pilot & reconciliation PASS; mobile/ deferred from web-first launch",
+      "blocker": "Native mobile apps deferred from web-first commercial launch",
+      "responsibleParty": "Product Owner"
+    }
+  ]
+}

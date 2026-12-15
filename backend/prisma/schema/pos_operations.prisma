@@ -1,0 +1,241 @@
+enum OrderType {
+  dine_in
+  takeaway
+  delivery
+}
+
+enum OrderStatus {
+  open
+  preparing
+  ready
+  paid
+  voided
+  refunded
+}
+
+enum OrderLifecycleStatus {
+  draft
+  held
+  confirmed
+  completed
+  cancelled
+  voided
+}
+
+enum FulfillmentStatus {
+  queued
+  preparing
+  ready
+  served
+}
+
+enum OrderPaymentStatus {
+  unpaid
+  paid
+  refunded
+}
+
+enum PosPaymentMethod {
+  cash
+  fonepay
+  card
+  esewa
+  khalti
+}
+
+enum TableStatus {
+  available
+  occupied
+  reserved
+}
+
+model CafeTable {
+  tableId  String      @id @default(uuid()) @map("table_id") @db.Uuid
+  slug     String      @unique
+  tenantId String      @map("tenant_id") @db.Uuid
+  outletId String      @map("outlet_id") @db.Uuid
+  name     String
+  capacity Int         @default(4)
+  status   TableStatus @default(available)
+
+  tenant Tenant      @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet Outlet      @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  orders CafeOrder[]
+
+  @@index([tenantId, outletId])
+  @@map("cafe_tables")
+}
+
+model Shift {
+  shiftId           String    @id @default(uuid()) @map("shift_id") @db.Uuid
+  slug              String    @unique
+  tenantId          String    @map("tenant_id") @db.Uuid
+  outletId          String    @map("outlet_id") @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  openingFloat      Int       @default(0) @map("opening_float")
+  countedCash       Int?      @map("counted_cash")
+  expectedCash      Int?      @map("expected_cash")
+  openingFloatPaisa BigInt    @default(0) @map("opening_float_paisa")
+  countedCashPaisa  BigInt?   @map("counted_cash_paisa")
+  expectedCashPaisa BigInt?   @map("expected_cash_paisa")
+  variancePaisa     BigInt?   @map("variance_paisa")
+  registerId        String?   @map("register_id") @db.Uuid
+  openedAt          DateTime  @default(now()) @map("opened_at") @db.Timestamptz(6)
+  closedAt          DateTime? @map("closed_at") @db.Timestamptz(6)
+  approvedById      String?   @map("approved_by_id") @db.Uuid
+
+  tenant        Tenant         @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet        Outlet         @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  user          User           @relation("ShiftOperator", fields: [userId], references: [userId], onDelete: Cascade)
+  cashMovements CashMovement[]
+
+  @@index([tenantId, outletId, userId])
+  @@map("shifts")
+}
+
+model CafeOrder {
+  orderId            String               @id @default(uuid()) @map("order_id") @db.Uuid
+  slug               String               @unique
+  tenantId           String               @map("tenant_id") @db.Uuid
+  outletId           String               @map("outlet_id") @db.Uuid
+  tableId            String?              @map("table_id") @db.Uuid
+  createdById        String               @map("created_by_id") @db.Uuid
+  clientUuid         String?              @map("client_uuid") @db.Uuid
+  orderNumber        String               @map("order_number")
+  orderType          OrderType            @default(dine_in) @map("order_type")
+  status             OrderStatus          @default(open)
+  lifecycleStatus    OrderLifecycleStatus @default(confirmed) @map("lifecycle_status")
+  fulfillmentStatus  FulfillmentStatus    @default(queued) @map("fulfillment_status")
+  paymentStatus      OrderPaymentStatus   @default(unpaid) @map("payment_status")
+  quoteId            String?              @map("quote_id") @db.Uuid
+  items              Json                 @default("[]")
+  subtotalNpr        Int                  @default(0) @map("subtotal_npr")
+  discountNpr        Int                  @default(0) @map("discount_npr")
+  discountPercent    Int                  @default(0) @map("discount_percent")
+  vatNpr             Int                  @default(0) @map("vat_npr")
+  totalNpr           Int                  @default(0) @map("total_npr")
+  subtotalPaisa      BigInt               @default(0) @map("subtotal_paisa")
+  discountPaisa      BigInt               @default(0) @map("discount_paisa")
+  serviceChargePaisa BigInt               @default(0) @map("service_charge_paisa")
+  taxableBasePaisa   BigInt               @default(0) @map("taxable_base_paisa")
+  vatPaisa           BigInt               @default(0) @map("vat_paisa")
+  roundingPaisa      BigInt               @default(0) @map("rounding_paisa")
+  totalPaisa         BigInt               @default(0) @map("total_paisa")
+  taxMode            String               @default("exclusive") @map("tax_mode")
+  vatBp              Int                  @default(1300) @map("vat_bp")
+  serviceChargeBp    Int                  @default(0) @map("service_charge_bp")
+  pricingSnapshot    Json?                @map("pricing_snapshot")
+  approvedById       String?              @map("approved_by_id") @db.Uuid
+  cancelledReason    String?              @map("cancelled_reason")
+  cancelledById      String?              @map("cancelled_by_id") @db.Uuid
+  voidedById         String?              @map("voided_by_id") @db.Uuid
+  paymentMethod      PosPaymentMethod?    @map("payment_method")
+  paidAt             DateTime?            @map("paid_at") @db.Timestamptz(6)
+  refundReason       String?              @map("refund_reason")
+  refundedById       String?              @map("refunded_by_id") @db.Uuid
+  version            BigInt               @default(1)
+  createdAt          DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant         Tenant          @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet         Outlet          @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+  table          CafeTable?      @relation(fields: [tableId], references: [tableId], onDelete: SetNull)
+  createdBy      User            @relation("OrderCreator", fields: [createdById], references: [userId], onDelete: Cascade)
+  orderItems     OrderItem[]
+  bills          Bill[]
+  paymentIntents PaymentIntent[]
+  payments       Payment[]
+  refunds        Refund[]
+  kitchenTickets KitchenTicket[]
+  receipts       Receipt[]
+
+  @@unique([tenantId, outletId, clientUuid])
+  @@unique([tenantId, orderId])
+  @@index([tenantId, outletId, status])
+  @@index([tenantId, outletId, lifecycleStatus])
+  @@index([tenantId, createdAt])
+  @@map("cafe_orders")
+}
+
+model OrderItem {
+  orderItemId            String   @id @default(uuid()) @map("order_item_id") @db.Uuid
+  tenantId               String   @map("tenant_id") @db.Uuid
+  orderId                String   @map("order_id") @db.Uuid
+  menuItemId             String?  @map("menu_item_id") @db.Uuid
+  variantId              String?  @map("variant_id") @db.Uuid
+  itemNameSnapshot       String   @map("item_name_snapshot")
+  variantNameSnapshot    String?  @map("variant_name_snapshot")
+  taxCategorySnapshot    String   @default("taxable") @map("tax_category_snapshot")
+  quantity               Int
+  unitPricePaisa         BigInt   @map("unit_price_paisa")
+  modifiersUnitPaisa     BigInt   @default(0) @map("modifiers_unit_paisa")
+  lineSubtotalPaisa      BigInt   @map("line_subtotal_paisa")
+  lineDiscountPaisa      BigInt   @default(0) @map("line_discount_paisa")
+  lineServiceChargePaisa BigInt   @default(0) @map("line_service_charge_paisa")
+  lineVatPaisa           BigInt   @default(0) @map("line_vat_paisa")
+  lineTotalPaisa         BigInt   @map("line_total_paisa")
+  catalogVersionSnapshot BigInt?  @map("catalog_version_snapshot")
+  createdAt              DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant    Tenant              @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  order     CafeOrder           @relation(fields: [orderId], references: [orderId], onDelete: Cascade)
+  modifiers OrderItemModifier[]
+
+  @@unique([tenantId, orderItemId])
+  @@index([tenantId, orderId])
+  @@map("order_items")
+}
+
+model OrderItemModifier {
+  orderItemModifierId String   @id @default(uuid()) @map("order_item_modifier_id") @db.Uuid
+  tenantId            String   @map("tenant_id") @db.Uuid
+  orderItemId         String   @map("order_item_id") @db.Uuid
+  modifierId          String?  @map("modifier_id") @db.Uuid
+  titleSnapshot       String   @map("title_snapshot")
+  priceDeltaPaisa     BigInt   @map("price_delta_paisa")
+  quantity            Int      @default(1)
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant    Tenant    @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  orderItem OrderItem @relation(fields: [orderItemId], references: [orderItemId], onDelete: Cascade)
+
+  @@index([tenantId, orderItemId])
+  @@map("order_item_modifiers")
+}
+
+model OrderSequence {
+  sequenceId   String   @id @default(uuid()) @map("sequence_id") @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  outletId     String   @map("outlet_id") @db.Uuid
+  businessDate String   @map("business_date")
+  lastValue    Int      @default(0) @map("last_value")
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet Outlet @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+
+  @@unique([tenantId, outletId, businessDate])
+  @@map("order_sequences")
+}
+
+model IdempotencyRecord {
+  idempotencyId  String   @id @default(uuid()) @map("idempotency_id") @db.Uuid
+  tenantId       String   @map("tenant_id") @db.Uuid
+  outletId       String   @map("outlet_id") @db.Uuid
+  actorId        String   @map("actor_id") @db.Uuid
+  operation      String
+  idempotencyKey String   @map("idempotency_key")
+  requestHash    String   @map("request_hash")
+  responseStatus Int      @map("response_status")
+  responseBody   Json     @map("response_body")
+  resourceId     String?  @map("resource_id") @db.Uuid
+  expiresAt      DateTime @map("expires_at") @db.Timestamptz(6)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  outlet Outlet @relation(fields: [outletId], references: [outletId], onDelete: Cascade)
+
+  @@unique([tenantId, outletId, actorId, operation, idempotencyKey])
+  @@index([tenantId, expiresAt])
+  @@map("idempotency_records")
+}

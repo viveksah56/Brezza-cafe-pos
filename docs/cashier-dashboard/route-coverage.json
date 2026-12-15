@@ -1,0 +1,18 @@
+{
+  "auditId": "BREZZA-CASHIER-MASTER-001",
+  "cashierAccessibleRoutesCount": 12,
+  "routes": [
+    { "path": "/", "component": "LoginPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pin-login", "component": "PinLoginPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/cashier", "component": "CashierDashboardPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/dashboard/cashier", "component": "CashierDashboardPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/cashier/register", "component": "CashierRegisterPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pos/terminal", "component": "PosTerminalPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pos/orders/:orderId", "component": "OrderDetailPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pos/tables", "component": "TablesPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/pos/kds", "component": "KdsPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/customers", "component": "CustomersUdharoPage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/printing/queue", "component": "PrintQueuePage", "status": "COMPLETE_VERIFIED" },
+    { "path": "/reports", "component": "ReportsPage", "status": "COMPLETE_VERIFIED" }
+  ]
+}

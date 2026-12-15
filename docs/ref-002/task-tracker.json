@@ -1,0 +1,27 @@
+{
+  "initiative": "REF-002",
+  "title": "Global Reusable Component Architecture, Generic Refactoring, Performance and Accessibility",
+  "completionPercent": 80,
+  "statusCounts": {
+    "pass": 11,
+    "partial": 2,
+    "deferred": 2
+  },
+  "items": [
+    { "id": "REF2-AUDIT", "title": "Repository-wide duplicate & hex color audit", "status": "PASS", "artifact": "docs/ref-002/01-duplicate-code-audit.md" },
+    { "id": "REF2-TABLE", "title": "Generic DataTable<TData> with a11y caption & aria-sort", "status": "PASS", "artifact": "frontend/src/components/shared/saas/data-table.tsx" },
+    { "id": "REF2-STATES", "title": "Shared LoadingState, ErrorState & OfflineBanner", "status": "PASS", "artifact": "docs/ref-002/02-reusable-component-inventory.md" },
+    { "id": "REF2-LAYOUTS", "title": "Shared PageContainer, SectionCard & DashboardGrid", "status": "PASS", "artifact": "docs/ref-002/02-reusable-component-inventory.md" },
+    { "id": "REF2-FORMS", "title": "FilterBar, RowActions<TData>, FormDialog & generic StatusBadge<TStatus>", "status": "PASS", "artifact": "docs/ref-002/03-generic-component-contracts.md" },
+    { "id": "REF2-HOOKS", "title": "useDebounce, useDisclosure, useOnlineStatus & usePagination", "status": "PASS", "artifact": "docs/ref-002/04-shared-hooks-and-utilities.md" },
+    { "id": "REF2-QUERY", "title": "Tenant- & outlet-scoped queryKeys factory & PaginatedResponse<TData>", "status": "PASS", "artifact": "frontend/src/lib/api/query-keys.ts" },
+    { "id": "REF2-BACKEND", "title": "Shared backend parsePagination & buildPaginationMeta + unit tests", "status": "PASS", "artifact": "backend/src/utils/pagination.ts" },
+    { "id": "REF2-MIGRATE", "title": "Feature consumer migration (audit-security-page done; 8 tables queued)", "status": "PARTIAL", "artifact": "frontend/src/features/audit/pages/audit-security-page.tsx" },
+    { "id": "REF2-BUILD", "title": "Frontend lint/build (0 errors, 0 warnings, 308ms) & backend typecheck/build", "status": "PASS", "artifact": "docs/ref-002/13-test-results.md" },
+    { "id": "REF2-TESTS", "title": "Backend unit & Phase 7 integration suites", "status": "PASS", "artifact": "docs/ref-002/13-test-results.md" },
+    { "id": "REF2-DESIGN", "title": "Breeze v2 token & 0-hex compliance", "status": "PASS", "artifact": "docs/ref-002/07-design-consistency-audit.md" },
+    { "id": "REF2-BUNDLE", "title": "Production bundle analysis (pos-terminal-page 10.96 kB gzip)", "status": "PASS", "artifact": "docs/ref-002/11-bundle-analysis.md" },
+    { "id": "REF2-RESP", "title": "Multi-viewport (320px-2560px) automated Playwright sweep", "status": "DEFERRED", "artifact": "docs/ref-002/08-responsive-coverage.md" },
+    { "id": "REF2-A11Y", "title": "Automated axe-core & Lighthouse browser audit", "status": "DEFERRED", "artifact": "docs/ref-002/09-accessibility-report.md" }
+  ]
+}

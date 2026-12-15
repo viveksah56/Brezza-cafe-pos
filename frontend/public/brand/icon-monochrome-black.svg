@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="448" viewBox="0 0 448 448" role="img" aria-label="Brezza logo"><defs>
+<linearGradient id="top" x1="0" y1=".2" x2="1" y2=".8" gradientUnits="objectBoundingBox"><stop stop-color="#007b82"/><stop offset=".48" stop-color="#00727b"/><stop offset="1" stop-color="#004a53"/></linearGradient>
+<linearGradient id="fold" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#86b6ae"/><stop offset="1" stop-color="#176d76"/></linearGradient>
+<linearGradient id="ribbon" x1=".05" y1=".85" x2=".95" y2=".1"><stop stop-color="#74b7b2"/><stop offset=".5" stop-color="#a9bda5"/><stop offset="1" stop-color="#f3bb7e"/></linearGradient>
+<linearGradient id="orange" x1=".15" y1=".1" x2=".9" y2=".8"><stop stop-color="#6c3d25"/><stop offset=".55" stop-color="#b45e34"/><stop offset="1" stop-color="#ee8749"/></linearGradient>
+<linearGradient id="bottom" x1=".25" y1=".05" x2=".8" y2=".95"><stop stop-color="#004e56"/><stop offset="1" stop-color="#00808a"/></linearGradient>
+<linearGradient id="steam" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#60a8a0"/><stop offset="1" stop-color="#c2d0b8"/></linearGradient>
+<linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b94a20"/><stop offset="1" stop-color="#ee8a55"/></linearGradient>
+<radialGradient id="coffee"><stop stop-color="#99612c"/><stop offset="1" stop-color="#643919"/></radialGradient>
+<linearGradient id="left"><stop stop-color="#7ab8b4"/><stop offset="1" stop-color="#b8ab92"/></linearGradient><linearGradient id="right"><stop stop-color="#b9aa91"/><stop offset="1" stop-color="#e18b60"/></linearGradient>
+</defs><mask id="mono" maskUnits="userSpaceOnUse" x="440" y="285" width="370" height="430">
+<path fill="white" d="M452 544V397C452 342 490 297 553 297H669C731 297 774 345 774 403C774 470 705 517 648 530L580 477C551 469 531 447 531 419C531 377 568 345 613 345C657 345 694 377 694 420C694 440 683 456 668 469C611 456 499 471 452 544Z"/>
+<path fill="white" d="M552 297H671C713 297 741 324 741 366C741 416 714 445 671 465C686 451 694 436 694 419C694 394 680 374 661 357C628 324 591 307 552 297Z"/>
+<path fill="black" d="M573 469C547 457 531 441 531 417C531 377 568 345 613 345C657 345 694 377 694 419C694 440 683 456 668 469C642 480 600 478 573 469Z"/>
+<path fill="white" d="M705 482C759 491 797 540 797 594C797 654 751 705 690 705H575C526 705 489 672 487 626C483 577 521 544 578 524Z"/>
+<path fill="white" d="M540 546C505 571 486 601 487 639C488 674 512 705 552 705H686C628 701 579 675 550 638C529 612 522 581 540 546Z"/>
+<path fill="white" d="M710 303C750 325 776 360 774 404C773 457 734 493 681 515C633 535 581 543 539 565C503 584 485 617 487 649C489 675 505 694 537 704C482 693 452 653 452 611C452 551 491 507 553 482C608 460 675 463 710 429C732 409 741 385 741 362C740 335 729 315 710 303Z"/>
+<!-- Cup, handle, coffee and steam -->
+<path fill="black" fill-rule="evenodd" d="M695 551C720 545 749 553 749 579C749 605 722 626 687 633L687 616C714 609 733 595 733 580C733 565 717 562 697 568Z"/>
+<path fill="black" d="M525 548C525 529 567 513 615 513C665 513 706 527 706 548C706 613 677 663 616 663C557 663 525 615 525 548Z"/>
+<ellipse cx="616" cy="547" rx="77" ry="21" fill="white"/>
+<path fill="white" d="M629 367C602 392 607 416 624 439C638 459 649 473 635 499C665 470 659 444 642 424C628 407 616 390 629 367Z"/>
+<path fill="white" d="M601 400C572 429 579 453 600 478C621 502 603 520 615 549C609 522 635 506 625 480C616 456 583 435 601 400Z"/>
+</mask><g transform="translate(-400.5 -277)"><rect x="440" y="285" width="370" height="430" fill="#000000" mask="url(#mono)"/></g></svg>

@@ -1,0 +1,33 @@
+{
+  "auditId": "BREZZA-FRONTEND-FUNCTIONAL-001",
+  "executedAt": "2026-12-14T17:24:55.602Z",
+  "sourceFingerprint": "a884bfc0c259f8c34482bad18f039f3bd1b7e7b7a6f1371aa2912bb4d82d332a",
+  "backendUnitTests": {
+    "suites": 11,
+    "passed": 40,
+    "failed": 0,
+    "durationMs": 355
+  },
+  "playwrightChromiumFullSuite": {
+    "totalTests": 33,
+    "passedFirstPass": 29,
+    "failedDueToAuthRateLimitBurst": 4,
+    "rerunVerifiedPass": [
+      "pin-terminal-step.spec.ts",
+      "visual-qa-audit.spec.ts",
+      "notifications-toast.spec.ts (verified in prior clean run)"
+    ],
+    "functionalDefectsFoundInCode": 0
+  },
+  "liveApiVerification": {
+    "unauthOrders401": "PASS (HTTP 401)",
+    "ownerLoginJwt": "PASS (HTTP 200)",
+    "ownerBlockedFromAdmin403": "PASS (HTTP 403)",
+    "paymentsTransactionsPagination": "PASS (HTTP 200, 20 rows)",
+    "customerCreatePostgresPersistence": "PASS (HTTP 201)",
+    "invalidCustomerPayloadRejected": "PASS (HTTP 422)",
+    "managerOperationsPdfExport": "PASS (HTTP 200, 2747 bytes, %PDF-)",
+    "managerOperationsXlsxExport": "PASS (HTTP 200, 4614 bytes, PK zip)",
+    "paymentsOperationsTelemetry": "PASS (HTTP 200)"
+  }
+}

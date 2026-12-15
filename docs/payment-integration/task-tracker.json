@@ -1,0 +1,28 @@
+{
+  "workstream": "BREZZA-PAYMENT-001",
+  "generatedAt": "2026-12-14T03:45:00+05:45",
+  "summary": {
+    "total": 35,
+    "verified": 28,
+    "blockedExternal": 7,
+    "failed": 0
+  },
+  "providerReadiness": {
+    "CASH": "GO_LOCAL",
+    "UDHARO": "GO_LOCAL",
+    "MANUAL_CARD": "CONDITIONAL_GO_LOCAL",
+    "KHALTI": "NO_GO_EXTERNAL_CREDENTIALS_REQUIRED",
+    "ESEWA": "NO_GO_EXTERNAL_CREDENTIALS_REQUIRED",
+    "FONEPAY": "NO_GO_EXTERNAL_SPEC_AND_CREDENTIALS_REQUIRED",
+    "NEPALPAY_QR": "NO_GO_EXTERNAL_NCHL_CONTRACT_REQUIRED"
+  },
+  "blockedTasks": [
+    { "id": "PAY-004", "task": "Fonepay live/sandbox qualification", "blocker": "Official Fonepay acquiring merchant spec & test credentials required" },
+    { "id": "PAY-005", "task": "eSewa live/sandbox qualification", "blocker": "Authorized eSewa merchant credentials & HTTPS callback host required" },
+    { "id": "PAY-006", "task": "Khalti live/sandbox qualification", "blocker": "Authorized Khalti sandbox/live secret key & HTTPS callback host required" },
+    { "id": "PAY-007", "task": "NEPALPAY QR qualification", "blocker": "Approved NCHL acquiring partner specification & merchant credentials required" },
+    { "id": "PAY-032", "task": "Provider sandbox qualification", "blocker": "Requires hosted HTTPS callback URL + authorized sandbox merchant accounts" },
+    { "id": "PAY-034", "task": "Production integration qualification", "blocker": "Requires live merchant credentials, legal/NRB approval, and hosted TLS production environment" },
+    { "id": "PAY-031", "task": "Live provider checkout browser preview", "blocker": "Cash/manual/split flows verified locally; external gateway hosted flows require sandbox credentials" }
+  ]
+}

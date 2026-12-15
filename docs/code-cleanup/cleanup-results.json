@@ -1,0 +1,23 @@
+{
+  "auditId": "BREZZA-CODE-CLEANUP-001",
+  "date": "2026-12-15",
+  "baselineCommit": "184ab7a",
+  "status": "QUALIFIED",
+  "removedFiles": [
+    "frontend/src/components/shared/theme-toogle.tsx",
+    "frontend/src/components/shared/data-table/table-row-actions.tsx"
+  ],
+  "hygieneChecks": {
+    "rootEnvOnly": true,
+    "tsIgnoreOrDebugger": 0,
+    "frontendConsoleLogs": 0,
+    "missingFlutterControllerDispose": 0,
+    "backendProdVulnerabilities": 0,
+    "frontendProdVulnerabilities": 0
+  },
+  "verification": {
+    "backend": { "build": "PASS", "unitTests": "22/22" },
+    "frontend": { "lint": "0 errors", "build": "PASS", "contrast": "138/138" },
+    "mobile": { "analyze": "0 errors/warnings", "tests": "33/33" }
+  }
+}

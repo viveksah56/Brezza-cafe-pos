@@ -60,6 +60,9 @@ const PaymentSettingsPage = lazy(
 const CafeBrandingSettingsPage = lazy(
   () => import("@/features/tenant/pages/cafe-branding-settings-page"),
 );
+const NotificationCenterPage = lazy(
+  () => import("@/features/notifications/pages/notification-center-page"),
+);
 const PaymentsWorkspacePage = lazy(
   () => import("@/features/payments/pages/payments-workspace-page"),
 );
@@ -423,6 +426,10 @@ export function RouteConfig() {
               <PlatformSettingsPage />
             </RoleRouteGuard>
           }
+        />
+        <Route
+          path="/notifications"
+          element={<NotificationCenterPage />}
         />
         <Route
           path="/settings/branding"

@@ -19,6 +19,7 @@ import '../../features/kitchen/presentation/pages/kds_page.dart';
 import '../../features/manager/presentation/pages/manager_workspace_page.dart';
 import '../../features/menu/presentation/pages/menu_management_page.dart';
 import '../../features/multi_outlet/presentation/pages/multi_outlet_page.dart';
+import '../../features/notifications/presentation/pages/notifications_inbox_page.dart';
 import '../../features/onboarding/presentation/pages/welcome_onboarding_page.dart';
 import '../../features/orders/presentation/pages/order_history_page.dart';
 import '../../features/payments/presentation/pages/merchant_gateways_page.dart';
@@ -122,6 +123,10 @@ final GoRouter appRouter = GoRouter(
         GoRoute(path: '/subscription', builder: (_, __) => const SubscriptionPage()),
         GoRoute(path: '/sync', builder: (_, __) => const SyncDevicesPage()),
         GoRoute(path: '/admin', builder: (_, __) => const PlatformAdminPage()),
+        GoRoute(
+          path: '/notifications',
+          builder: (_, __) => const NotificationsInboxPage(),
+        ),
         GoRoute(
           path: '/settings/branding',
           builder: (_, __) => const BrandingSettingsPage(),

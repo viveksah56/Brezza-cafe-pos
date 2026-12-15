@@ -8,6 +8,8 @@ import 'package:brezza_pos_mobile/features/compliance/presentation/pages/tax_com
 import 'package:brezza_pos_mobile/features/kitchen/presentation/pages/kds_page.dart';
 import 'package:brezza_pos_mobile/features/menu/presentation/pages/menu_management_page.dart';
 import 'package:brezza_pos_mobile/features/multi_outlet/presentation/pages/multi_outlet_page.dart';
+import 'package:brezza_pos_mobile/features/notifications/data/notifications_repository.dart';
+import 'package:brezza_pos_mobile/features/notifications/presentation/pages/notifications_inbox_page.dart';
 import 'package:brezza_pos_mobile/features/operations/data/repositories/mobile_modules_repository.dart';
 import 'package:brezza_pos_mobile/features/operations/data/repositories/operations_repository.dart';
 import 'package:brezza_pos_mobile/features/payments/presentation/pages/payment_operations_page.dart';
@@ -350,5 +352,35 @@ void main() {
       find.text('© 2026 Bibek Sah · Brezza Café POS. All rights reserved.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('NotificationsInboxPage renders unread count and notification items',
+      (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          notificationsInboxProvider.overrideWith(
+            (_) async => const MobileNotificationsPageData(
+              unreadCount: 1,
+              items: [
+                MobileNotificationItem(
+                  id: 'n-1',
+                  category: 'KITCHEN',
+                  priority: 'HIGH',
+                  titleEn: 'Order ORD-204 Ready to Serve',
+                  bodyEn: 'Kitchen marked ORD-204 ready for pickup.',
+                  readAt: null,
+                  createdAt: '2026-12-15T14:00:00Z',
+                ),
+              ],
+            ),
+          ),
+        ],
+        child: MaterialApp(theme: AppTheme.light, home: const NotificationsInboxPage()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Notifications & Alerts'), findsOneWidget);
+    expect(find.text('Order ORD-204 Ready to Serve'), findsOneWidget);
   });
 }

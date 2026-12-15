@@ -162,6 +162,12 @@ class SettingsMorePage extends ConsumerWidget {
             child: Column(
               children: [
                 _NavRow(
+                  icon: Icons.notifications_outlined,
+                  title: 'Notifications & Alerts',
+                  onTap: () => context.go('/notifications'),
+                ),
+                const Divider(height: 1),
+                _NavRow(
                   icon: Icons.palette_outlined,
                   title: 'Café Branding & Logo',
                   onTap: () => context.go('/settings/branding'),

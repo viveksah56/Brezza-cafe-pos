@@ -15,6 +15,7 @@ import 'package:brezza_pos_mobile/features/payments/presentation/pages/payment_t
 import 'package:brezza_pos_mobile/features/pos/data/repositories/pos_repository.dart';
 import 'package:brezza_pos_mobile/features/pos/presentation/pages/pos_terminal_page.dart';
 import 'package:brezza_pos_mobile/features/reports/presentation/pages/reports_analytics_page.dart';
+import 'package:brezza_pos_mobile/features/settings/presentation/pages/branding_settings_page.dart';
 import 'package:brezza_pos_mobile/features/settings/presentation/pages/settings_more_page.dart';
 import 'package:brezza_pos_mobile/features/shifts/presentation/pages/shift_management_page.dart';
 import 'package:brezza_pos_mobile/features/tables/presentation/pages/tables_page.dart';
@@ -309,5 +310,45 @@ void main() {
     expect(find.text('IRD VAT Summary'), findsOneWidget);
     expect(find.text('NPR 2,000'), findsOneWidget);
     expect(find.text('NPR 260'), findsOneWidget);
+  });
+
+  testWidgets('BrandingSettingsPage renders tenant details and locked platform copyright',
+      (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          tenantProfileProvider.overrideWith(
+            (_) async => const TenantProfileRecord(
+              slug: 'himalayan-brew',
+              name: 'Himalayan Brew House',
+              panVatNo: '601234567',
+              logoUrl: null,
+              tagline: 'Fresh Nepali Coffee',
+              address: 'Jhamsikhel, Lalitpur',
+              phone: '+977-9800000000',
+              email: 'hello@himalayanbrew.np',
+              receiptHeader: 'Welcome!',
+              receiptFooter: 'See you soon!',
+              cloudinaryConfigured: true,
+              platformCopyright: '© 2026 Bibek Sah · Brezza Café POS. All rights reserved.',
+            ),
+          ),
+        ],
+        child: MaterialApp(theme: AppTheme.light, home: const BrandingSettingsPage()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Café Branding & Logo'), findsOneWidget);
+    expect(find.text('Cloudinary Ready'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Protected Platform Copyright'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Protected Platform Copyright'), findsOneWidget);
+    expect(
+      find.text('© 2026 Bibek Sah · Brezza Café POS. All rights reserved.'),
+      findsOneWidget,
+    );
   });
 }

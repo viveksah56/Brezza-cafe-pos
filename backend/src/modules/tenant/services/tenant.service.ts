@@ -9,16 +9,48 @@ import { AppError } from "@/error/app-error.js";
 import { assertQuotaInTx, ensureDefaultPlanCatalog } from "@/modules/subscription/index.js";
 import { withScopedTenantTx } from "@/lib/tenant-tx.js";
 import * as auditService from "@/modules/audit/services/audit.service.js";
+import {
+  isCloudinaryConfigured,
+  uploadTenantImageToCloudinary,
+} from "@/shared/services/cloudinary.service.js";
 import { hashSecret } from "@/utils/password.js";
 import { generateSlug } from "@/utils/slug.js";
-import type { UserRole } from "../../../../generated/prisma/client.js";
+import type { Prisma, UserRole } from "../../../../generated/prisma/client.js";
 import type {
   AssignStaffOutletInput,
   CreateStaffInput,
   ResetStaffPinInput,
+  TenantBrandingInput,
   UpdateStaffStatusInput,
   UpdateTenantInput,
+  UploadTenantMediaInput,
 } from "../schema/tenant.schema.js";
+
+/** Immutable platform copyright — tenants may customize their logo & café details, never override platform copyright. */
+export const PLATFORM_COPYRIGHT =
+  "© 2026 Bibek Sah · Brezza Café POS. All rights reserved.";
+
+function extractBranding(settings: unknown): TenantBrandingInput {
+  if (!settings || typeof settings !== "object" || Array.isArray(settings)) {
+    return {};
+  }
+  const raw = (settings as Record<string, unknown>).branding;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return {};
+  }
+  const b = raw as Record<string, unknown>;
+  return {
+    logoUrl: typeof b.logoUrl === "string" ? b.logoUrl : null,
+    logoPublicId: typeof b.logoPublicId === "string" ? b.logoPublicId : null,
+    tagline: typeof b.tagline === "string" ? b.tagline : null,
+    address: typeof b.address === "string" ? b.address : null,
+    phone: typeof b.phone === "string" ? b.phone : null,
+    email: typeof b.email === "string" ? b.email : null,
+    website: typeof b.website === "string" ? b.website : null,
+    receiptHeader: typeof b.receiptHeader === "string" ? b.receiptHeader : null,
+    receiptFooter: typeof b.receiptFooter === "string" ? b.receiptFooter : null,
+  };
+}
 
 export async function getTenant(tenantId: string) {
   return withScopedTenantTx(tenantId, tenantId, async (tx) => {
@@ -32,6 +64,7 @@ export async function getTenant(tenantId: string) {
         status: true,
         trialEndsAt: true,
         subscriptionEndsAt: true,
+        settings: true,
         createdAt: true,
       },
     });
@@ -40,7 +73,19 @@ export async function getTenant(tenantId: string) {
       throw new AppError("Café not found", 404, "TENANT_NOT_FOUND");
     }
 
-    return tenant;
+    return {
+      slug: tenant.slug,
+      name: tenant.name,
+      panVatNo: tenant.panVatNo,
+      planId: tenant.planId,
+      status: tenant.status,
+      trialEndsAt: tenant.trialEndsAt,
+      subscriptionEndsAt: tenant.subscriptionEndsAt,
+      createdAt: tenant.createdAt,
+      branding: extractBranding(tenant.settings),
+      cloudinaryConfigured: isCloudinaryConfigured(),
+      platformCopyright: PLATFORM_COPYRIGHT,
+    };
   });
 }
 
@@ -58,11 +103,25 @@ export async function updateTenant(
       throw new AppError("Café not found", 404, "TENANT_NOT_FOUND");
     }
 
+    const existingSettings =
+      existing.settings && typeof existing.settings === "object" && !Array.isArray(existing.settings)
+        ? (existing.settings as Record<string, unknown>)
+        : {};
+    const currentBranding = extractBranding(existingSettings);
+    const nextBranding = input.branding
+      ? { ...currentBranding, ...input.branding }
+      : currentBranding;
+    const nextSettings: Prisma.InputJsonValue = {
+      ...existingSettings,
+      branding: nextBranding,
+    } as Prisma.InputJsonValue;
+
     const updated = await tx.tenant.update({
       where: { tenantId },
       data: {
         ...(input.name !== undefined ? { name: input.name } : {}),
         ...(input.panVatNo !== undefined ? { panVatNo: input.panVatNo } : {}),
+        ...(input.branding !== undefined ? { settings: nextSettings } : {}),
       },
       select: {
         slug: true,
@@ -72,6 +131,7 @@ export async function updateTenant(
         status: true,
         trialEndsAt: true,
         subscriptionEndsAt: true,
+        settings: true,
       },
     });
 
@@ -83,15 +143,80 @@ export async function updateTenant(
         entity: "tenant",
         entityId: tenantId,
         entitySlug: updated.slug,
-        before: { name: existing.name, panVatNo: existing.panVatNo },
-        after: { name: updated.name, panVatNo: updated.panVatNo },
+        before: {
+          name: existing.name,
+          panVatNo: existing.panVatNo,
+          branding: currentBranding,
+        },
+        after: {
+          name: updated.name,
+          panVatNo: updated.panVatNo,
+          branding: nextBranding,
+        },
         severity: "notice",
       },
       tx,
     );
 
-    return updated;
+    return {
+      slug: updated.slug,
+      name: updated.name,
+      panVatNo: updated.panVatNo,
+      planId: updated.planId,
+      status: updated.status,
+      trialEndsAt: updated.trialEndsAt,
+      subscriptionEndsAt: updated.subscriptionEndsAt,
+      branding: extractBranding(updated.settings),
+      cloudinaryConfigured: isCloudinaryConfigured(),
+      platformCopyright: PLATFORM_COPYRIGHT,
+    };
   });
+}
+
+export async function uploadTenantMedia(
+  tenantId: string,
+  userId: string,
+  input: UploadTenantMediaInput,
+) {
+  const tenant = await withScopedTenantTx(tenantId, userId, async (tx) => {
+    const found = await tx.tenant.findUnique({
+      where: { tenantId },
+      select: { slug: true },
+    });
+    if (!found) {
+      throw new AppError("Café not found", 404, "TENANT_NOT_FOUND");
+    }
+    return found;
+  });
+
+  const uploaded = await uploadTenantImageToCloudinary({
+    tenantSlug: tenant.slug,
+    category: input.category,
+    imageDataUri: input.imageDataUri,
+  });
+
+  await withScopedTenantTx(tenantId, userId, async (tx) => {
+    await auditService.recordAuditEvent(
+      {
+        tenantId,
+        userId,
+        action: "tenant.media_uploaded",
+        entity: "tenant",
+        entityId: tenantId,
+        entitySlug: tenant.slug,
+        after: {
+          category: input.category,
+          publicId: uploaded.publicId,
+          format: uploaded.format,
+          bytes: uploaded.bytes,
+        },
+        severity: "info",
+      },
+      tx,
+    );
+  });
+
+  return uploaded;
 }
 
 const STAFF_SORT_FIELDS = {

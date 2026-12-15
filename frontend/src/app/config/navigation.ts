@@ -145,6 +145,7 @@ export function getWorkspaceNavGroups(
         items: [
           navItem("Staff & Roles", "/staff", "staff"),
           navItem("Audit & Security", "/audit", "security"),
+          navItem("Café Branding & Logo", "/settings/branding", "outlet"),
           navItem("Payment Gateways", "/settings/payments", "payments"),
           navItem("Café & Branch Setup", "/setup", "outlet"),
           navItem("Staff PIN Access", "/pin-login", "pinPad"),

@@ -50,6 +50,8 @@ app.use(
 );
 
 app.use(cookieParser());
+// Scoped 8MB JSON limit exclusively for Cloudinary base64 image uploads; keep 256kb globally
+app.use("/api/v1/tenant/media/upload", express.json({ limit: "8mb" }));
 app.use(express.json({ limit: "256kb" }));
 app.use(standardizeApiResponseMiddleware);
 

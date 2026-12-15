@@ -57,6 +57,9 @@ const MenuManagementPage = lazy(
 const PaymentSettingsPage = lazy(
   () => import("@/features/payments/pages/payment-settings-page"),
 );
+const CafeBrandingSettingsPage = lazy(
+  () => import("@/features/tenant/pages/cafe-branding-settings-page"),
+);
 const PaymentsWorkspacePage = lazy(
   () => import("@/features/payments/pages/payments-workspace-page"),
 );
@@ -418,6 +421,14 @@ export function RouteConfig() {
               allowedRoles={[UserRole.PLATFORM_ADMIN]}
             >
               <PlatformSettingsPage />
+            </RoleRouteGuard>
+          }
+        />
+        <Route
+          path="/settings/branding"
+          element={
+            <RoleRouteGuard allowedRoles={[UserRole.OWNER, UserRole.ADMIN]}>
+              <CafeBrandingSettingsPage />
             </RoleRouteGuard>
           }
         />

@@ -209,6 +209,36 @@ class ActiveShiftRecord {
   final String openedAt;
 }
 
+class TenantProfileRecord {
+  const TenantProfileRecord({
+    required this.slug,
+    required this.name,
+    required this.panVatNo,
+    required this.logoUrl,
+    required this.tagline,
+    required this.address,
+    required this.phone,
+    required this.email,
+    required this.receiptHeader,
+    required this.receiptFooter,
+    required this.cloudinaryConfigured,
+    required this.platformCopyright,
+  });
+
+  final String slug;
+  final String name;
+  final String? panVatNo;
+  final String? logoUrl;
+  final String? tagline;
+  final String? address;
+  final String? phone;
+  final String? email;
+  final String? receiptHeader;
+  final String? receiptFooter;
+  final bool cloudinaryConfigured;
+  final String platformCopyright;
+}
+
 class MobileModulesRepository {
   const MobileModulesRepository(this._client);
 
@@ -490,6 +520,59 @@ class MobileModulesRepository {
       data: {'email': email},
     );
   }
+
+  Future<TenantProfileRecord> fetchTenantProfile() async {
+    final res = await _client.raw.get<Map<String, dynamic>>('/api/v1/tenant');
+    final data = (res.data?['data'] as Map<String, dynamic>?) ?? const {};
+    final b = (data['branding'] as Map<String, dynamic>?) ?? const {};
+    return TenantProfileRecord(
+      slug: (data['slug'] ?? '').toString(),
+      name: (data['name'] ?? '').toString(),
+      panVatNo: data['panVatNo'] as String?,
+      logoUrl: b['logoUrl'] as String?,
+      tagline: b['tagline'] as String?,
+      address: b['address'] as String?,
+      phone: b['phone'] as String?,
+      email: b['email'] as String?,
+      receiptHeader: b['receiptHeader'] as String?,
+      receiptFooter: b['receiptFooter'] as String?,
+      cloudinaryConfigured: data['cloudinaryConfigured'] == true,
+      platformCopyright: (data['platformCopyright'] ??
+              '© 2026 Bibek Sah · Brezza Café POS. All rights reserved.')
+          .toString(),
+    );
+  }
+
+  Future<void> updateTenantBranding({
+    required String name,
+    String? panVatNo,
+    String? logoUrl,
+    String? tagline,
+    String? address,
+    String? phone,
+    String? email,
+    String? receiptHeader,
+    String? receiptFooter,
+  }) async {
+    await _client.raw.patch<Map<String, dynamic>>(
+      '/api/v1/tenant',
+      data: {
+        'name': name,
+        'panVatNo': panVatNo?.trim().isEmpty == true ? null : panVatNo?.trim(),
+        'branding': {
+          'logoUrl': logoUrl?.trim().isEmpty == true ? null : logoUrl?.trim(),
+          'tagline': tagline?.trim().isEmpty == true ? null : tagline?.trim(),
+          'address': address?.trim().isEmpty == true ? null : address?.trim(),
+          'phone': phone?.trim().isEmpty == true ? null : phone?.trim(),
+          'email': email?.trim().isEmpty == true ? null : email?.trim(),
+          'receiptHeader':
+              receiptHeader?.trim().isEmpty == true ? null : receiptHeader?.trim(),
+          'receiptFooter':
+              receiptFooter?.trim().isEmpty == true ? null : receiptFooter?.trim(),
+        },
+      },
+    );
+  }
 }
 
 final mobileModulesRepositoryProvider = Provider<MobileModulesRepository>((ref) {
@@ -534,4 +617,8 @@ final merchantConfigsProvider = FutureProvider<List<MerchantConfigRecord>>((ref)
 
 final activeShiftProvider = FutureProvider<ActiveShiftRecord?>((ref) {
   return ref.watch(mobileModulesRepositoryProvider).fetchActiveShift();
+});
+
+final tenantProfileProvider = FutureProvider<TenantProfileRecord>((ref) {
+  return ref.watch(mobileModulesRepositoryProvider).fetchTenantProfile();
 });

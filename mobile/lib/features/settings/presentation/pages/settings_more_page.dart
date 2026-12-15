@@ -162,6 +162,12 @@ class SettingsMorePage extends ConsumerWidget {
             child: Column(
               children: [
                 _NavRow(
+                  icon: Icons.palette_outlined,
+                  title: 'Café Branding & Logo',
+                  onTap: () => context.go('/settings/branding'),
+                ),
+                const Divider(height: 1),
+                _NavRow(
                   icon: Icons.storefront_outlined,
                   title: 'Multi-Outlet Management',
                   onTap: () => context.go('/multi-outlet'),
@@ -201,6 +207,16 @@ class SettingsMorePage extends ConsumerWidget {
                   onTap: () => context.go('/sync'),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Center(
+            child: Text(
+              '© 2026 Bibek Sah · Brezza Café POS. All rights reserved.',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+              textAlign: TextAlign.center,
             ),
           ),
         ],

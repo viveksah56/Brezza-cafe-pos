@@ -46,7 +46,8 @@
 - **Unified Financial Workspace:** Sales & revenue, operating expenses, COGS, Profit & Loss (P&L), cash flow, cash/bank accounts, receivables, payables, financial periods, and transaction ledger.
 - **Reports & Nepal IRD VAT (13%):** Authoritative 10% Service Charge + 13% VAT reporting, revenue composition charts, and PDF/XLSX exports.
 
-### 6. Multi-Outlet, Staff, Security & Platform Administration
+### 6. Multi-Outlet, Tenant Branding, Staff, Security & Platform Administration
+- **Tenant Café Branding & Cloudinary Media (`/settings/branding`):** Café owners upload their own logo via **Cloudinary** (signed SHA-1 uploads to tenant-scoped folders, PNG/JPEG/WebP up to 5 MB) and customize business name, PAN/VAT number, address, phone, email, tagline, and receipt headers/footers — while the **immutable platform copyright** (`© 2026 Bibek Sah · Brezza Café POS. All rights reserved.`) remains locked across web, mobile, and thermal receipts.
 - **Multi-Outlet Management:** Centralized branch directory, outlet performance comparison, branch switcher, and cross-outlet inventory transfers (strictly scoped to one café tenant).
 - **Branch Manager Workspace:** Operational control center for shifts, cash registers, and pending discount/void/refund approval requests.
 - **Staff, Roles & PIN Unlock:** Role-based access control (Owner, Manager, Cashier, Waiter, Kitchen, Accountant) and fast 4-digit Staff PIN terminal unlock.
@@ -86,7 +87,7 @@ brezza-cafe-pos/
 - **Flutter SDK** `>= 3.24` (for mobile development)
 
 ### 1. Environment Configuration
-Brezza uses a **single canonical root `.env` file** (`brezza-cafe-pos/.env`, gitignored). See [docs/code-standards/env-schema.md](docs/code-standards/env-schema.md) for all required variables (`DATABASE_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `PAYMENT_CREDENTIAL_MASTER_KEY`, `VITE_API_BASE_URL`, etc.).
+Brezza uses a **single canonical root `.env` file** (`brezza-cafe-pos/.env`, gitignored). See [docs/code-standards/env-schema.md](docs/code-standards/env-schema.md) for all required variables (`DATABASE_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `MERCHANT_SECRET_KEY`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_UPLOAD_FOLDER`, `VITE_API_BASE_URL`, etc.).
 
 ### 2. Backend Setup & Run
 ```bash

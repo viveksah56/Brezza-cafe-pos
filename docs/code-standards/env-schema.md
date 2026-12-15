@@ -15,3 +15,12 @@ Brezza uses **one single canonical root `.env` file** (`brezza-cafe-pos/.env`, m
 | **Feature & Safety Guards** | `ALLOW_UNSAFE_LOCAL_PRICING`, `ALLOW_UNVERIFIED_DIGITAL_SETTLEMENT`, `FEATURE_LOYALTY_ENABLED`, `FEATURE_OFFLINE_SYNC_ENABLED`, `FEATURE_DIGITAL_PAYMENTS_ENABLED`, `FEATURE_MULTI_OUTLET_ENABLED` | Backend | Unsafe bypass flags must be `false` in production (enforced by Zod `superRefine`) |
 | **Observability** | `SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE` | Backend | Optional; never expose Sentry auth tokens in frontend bundles |
 | **Backup & DR** | `BACKUP_PASSPHRASE`, `OFFHOST_SYNC_CMD` | Ops / Cron | Required only when executing `infra/backup/backup-postgres.sh` / `restore-drill.sh` |
+
+## Cloudinary Image Storage (Optional in Local Dev; Required for Logo & Media Uploads)
+
+| Variable | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `CLOUDINARY_CLOUD_NAME` | Optional | `""` | Cloudinary cloud name for signed tenant image uploads (`POST /api/v1/tenant/media/upload`) |
+| `CLOUDINARY_API_KEY` | Optional | `""` | Cloudinary API key (backend-only, never exposed to frontend bundles) |
+| `CLOUDINARY_API_SECRET` | Optional | `""` | Cloudinary API secret used for SHA-1 signed uploads (backend-only) |
+| `CLOUDINARY_UPLOAD_FOLDER` | Optional | `brezza-cafe-pos` | Root Cloudinary folder prefix; tenant uploads are isolated under `<folder>/<tenantSlug>/<category>` |

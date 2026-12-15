@@ -7,6 +7,7 @@ import type {
   ResetStaffPinInput,
   UpdateStaffStatusInput,
   UpdateTenantInput,
+  UploadTenantMediaInput,
 } from "../schema/tenant.schema.js";
 import * as tenantService from "../services/tenant.service.js";
 
@@ -34,6 +35,21 @@ export async function updateTenantHandler(
     const body = res.locals.validatedBody as UpdateTenantInput;
     const data = await tenantService.updateTenant(tenantId, userId, body);
     res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function uploadTenantMediaHandler(
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const { tenantId, userId } = res.locals.auth as AuthContext;
+    const body = res.locals.validatedBody as UploadTenantMediaInput;
+    const data = await tenantService.uploadTenantMedia(tenantId, userId, body);
+    res.status(201).json({ success: true, data });
   } catch (error) {
     next(error);
   }

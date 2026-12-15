@@ -372,6 +372,9 @@ function AppSidebarInner({
         >
           {children}
         </div>
+        <footer className="border-t border-border/60 bg-background/80 px-6 py-3 text-center text-xs text-muted-foreground">
+          © 2026 Bibek Sah · Brezza Café POS. All rights reserved.
+        </footer>
       </SidebarInset>
 
       <ConfirmDialog

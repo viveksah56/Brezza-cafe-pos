@@ -21,6 +21,7 @@ class ReceiptPrinter {
       'Total: $totalNpr',
       '--------------------------------',
       'Thank you for visiting!',
+      '© 2026 Bibek Sah · Brezza Cafe POS',
       '\n\n\n',
     ].join('\n');
     return utf8.encode(text);

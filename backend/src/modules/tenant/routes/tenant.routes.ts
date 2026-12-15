@@ -11,6 +11,7 @@ import {
   resetStaffPinHandler,
   updateStaffStatusHandler,
   updateTenantHandler,
+  uploadTenantMediaHandler,
 } from "../controller/tenant.controller.js";
 import {
   assignStaffOutletSchema,
@@ -19,6 +20,7 @@ import {
   staffSlugParamsSchema,
   updateStaffStatusSchema,
   updateTenantSchema,
+  uploadTenantMediaSchema,
 } from "../schema/tenant.schema.js";
 
 export const tenantRouter = Router();
@@ -32,6 +34,13 @@ tenantRouter.patch(
   requireRoles(...ROLE_GROUPS.OWNER_AND_ADMIN),
   validateRequest({ body: updateTenantSchema }),
   updateTenantHandler,
+);
+
+tenantRouter.post(
+  "/media/upload",
+  requireRoles(...ROLE_GROUPS.OWNER_AND_ADMIN),
+  validateRequest({ body: uploadTenantMediaSchema }),
+  uploadTenantMediaHandler,
 );
 
 tenantRouter.get(

@@ -26,6 +26,7 @@ import '../../features/payments/presentation/pages/payment_operations_page.dart'
 import '../../features/payments/presentation/pages/payment_terminal_page.dart';
 import '../../features/pos/presentation/pages/pos_terminal_page.dart';
 import '../../features/reports/presentation/pages/reports_analytics_page.dart';
+import '../../features/settings/presentation/pages/branding_settings_page.dart';
 import '../../features/settings/presentation/pages/settings_more_page.dart';
 import '../../features/shifts/presentation/pages/shift_management_page.dart';
 import '../../features/staff/presentation/pages/staff_roles_page.dart';
@@ -121,6 +122,10 @@ final GoRouter appRouter = GoRouter(
         GoRoute(path: '/subscription', builder: (_, __) => const SubscriptionPage()),
         GoRoute(path: '/sync', builder: (_, __) => const SyncDevicesPage()),
         GoRoute(path: '/admin', builder: (_, __) => const PlatformAdminPage()),
+        GoRoute(
+          path: '/settings/branding',
+          builder: (_, __) => const BrandingSettingsPage(),
+        ),
         GoRoute(
           path: '/settings/payments',
           builder: (_, __) => const MerchantGatewaysPage(),

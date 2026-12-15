@@ -168,6 +168,12 @@ class SettingsMorePage extends ConsumerWidget {
                 ),
                 const Divider(height: 1),
                 _NavRow(
+                  icon: Icons.tune_outlined,
+                  title: 'System & POS Settings',
+                  onTap: () => context.go('/settings/system'),
+                ),
+                const Divider(height: 1),
+                _NavRow(
                   icon: Icons.palette_outlined,
                   title: 'Café Branding & Logo',
                   onTap: () => context.go('/settings/branding'),

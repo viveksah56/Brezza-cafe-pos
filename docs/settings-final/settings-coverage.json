@@ -1,0 +1,22 @@
+{
+  "auditId": "BREZZA-SETTINGS-FINAL-001",
+  "date": "2026-12-15",
+  "status": "INTERNAL_QUALIFIED",
+  "backend": {
+    "build": "PASS",
+    "unitTests": { "passed": 22, "failed": 0, "suites": 8 },
+    "registeredKeys": 13,
+    "scopes": ["SYSTEM", "PLATFORM", "TENANT", "OUTLET", "DEVICE", "USER"]
+  },
+  "frontend": {
+    "lintErrors": 0,
+    "build": "PASS",
+    "route": "/settings"
+  },
+  "mobile": {
+    "analyzeErrors": 0,
+    "analyzeWarnings": 0,
+    "tests": { "passed": 33, "failed": 0 },
+    "route": "/settings/system"
+  }
+}

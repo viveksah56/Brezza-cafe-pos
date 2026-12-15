@@ -28,6 +28,7 @@ import '../../features/payments/presentation/pages/payment_terminal_page.dart';
 import '../../features/pos/presentation/pages/pos_terminal_page.dart';
 import '../../features/reports/presentation/pages/reports_analytics_page.dart';
 import '../../features/settings/presentation/pages/branding_settings_page.dart';
+import '../../features/settings/presentation/pages/effective_settings_page.dart';
 import '../../features/settings/presentation/pages/settings_more_page.dart';
 import '../../features/shifts/presentation/pages/shift_management_page.dart';
 import '../../features/staff/presentation/pages/staff_roles_page.dart';
@@ -126,6 +127,10 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: '/notifications',
           builder: (_, __) => const NotificationsInboxPage(),
+        ),
+        GoRoute(
+          path: '/settings/system',
+          builder: (_, __) => const EffectiveSettingsPage(),
         ),
         GoRoute(
           path: '/settings/branding',

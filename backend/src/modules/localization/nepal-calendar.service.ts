@@ -142,21 +142,33 @@ export function bsToAd(year: number, month: number, day: number): string {
 
 /**
  * Computes half-open [startUtc, endUtc) bounds for the Nepal business date in Asia/Kathmandu.
+ * Supports configurable overnight business-day cutoffHour (0..6, default 0 = midnight).
+ * Example: with cutoffHour = 4, a timestamp at 2026-07-17 01:30 +05:45 belongs to
+ * operational business date 2026-07-16 [2026-07-16T04:00+05:45, 2026-07-17T04:00+05:45).
  */
-export function getKathmanduDayBounds(refDate = new Date()) {
+export function getKathmanduDayBounds(refDate = new Date(), cutoffHour = 0) {
+  const safeCutoff =
+    Number.isInteger(cutoffHour) && cutoffHour >= 0 && cutoffHour <= 6
+      ? cutoffHour
+      : 0;
+
+  // Shift backward by cutoffHour so [00:00, cutoffHour) maps to previous operational date
+  const shiftedRef = new Date(refDate.getTime() - safeCutoff * 3_600_000);
   const ktmString = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kathmandu",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(refDate);
+  }).format(shiftedRef);
 
+  const hh = String(safeCutoff).padStart(2, "0");
   // Asia/Kathmandu is UTC+05:45 (no DST)
-  const startUtc = new Date(`${ktmString}T00:00:00.000+05:45`);
+  const startUtc = new Date(`${ktmString}T${hh}:00:00.000+05:45`);
   const endUtc = new Date(startUtc.getTime() + MS_PER_DAY);
 
   return {
     businessDateAd: ktmString,
+    cutoffHour: safeCutoff,
     startUtc,
     endUtc,
     bsDate: adToBs(ktmString),

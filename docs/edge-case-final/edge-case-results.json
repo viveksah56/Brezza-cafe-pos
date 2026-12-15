@@ -1,0 +1,25 @@
+{
+  "qualificationId": "BREZZA-EDGE-CASE-FINAL-001",
+  "verifiedAt": "2026-12-15",
+  "hardeningImplemented": [
+    "EDGE-001: Overnight operational business-date cutoff (0..6h) in Asia/Kathmandu with half-open [startUtc, endUtc) bounds",
+    "EDGE-002: Last-active-owner protection guard (409 LAST_OWNER_PROTECTION) in tenant staff deactivation",
+    "EDGE-003: Centralized 14-resource dependency and safe-archival policy evaluator",
+    "EDGE-004: 200-case deterministic property-based financial invariant suite (exclusive/inclusive VAT, zero-value, non-negative payable, split-bill allocation)"
+  ],
+  "testResults": {
+    "backendBuild": "PASS",
+    "backendUnitAndPropertyTests": { "suites": 18, "pass": 68, "fail": 0 },
+    "frontendLintAndBuild": "PASS",
+    "frontendContrast": { "pass": 138, "fail": 0 },
+    "flutterAnalyze": "PASS",
+    "flutterTests": { "pass": 33, "fail": 0 },
+    "postgresForceRlsTables": 89
+  },
+  "releaseDecisions": {
+    "localAndStagingCodebase": "GO",
+    "cashOnlyPilot": "CONDITIONAL_GO",
+    "liveDigitalPayments": "NO_GO_EXTERNALLY_BLOCKED",
+    "publicCommercialLaunch": "NO_GO_EXTERNALLY_BLOCKED"
+  }
+}

@@ -471,6 +471,27 @@ export async function updateStaffStatus(params: {
       );
     }
 
+    // BREZZA-EDGE-CASE-FINAL-001 §2/§3: Never allow deactivating the last active owner
+    if (!params.input.isActive && target.role === "owner") {
+      const remainingOwners = await tx.user.count({
+        where: {
+          tenantId: params.tenantId,
+          deletedAt: null,
+          isActive: true,
+          status: "active",
+          role: "owner",
+          userId: { not: target.userId },
+        },
+      });
+      if (remainingOwners === 0) {
+        throw new AppError(
+          "Cannot deactivate the last active business owner. Transfer ownership or add another owner first.",
+          409,
+          "LAST_OWNER_PROTECTION",
+        );
+      }
+    }
+
     const nextStatus = params.input.isActive ? "active" : "inactive";
 
     const updated = await tx.user.update({

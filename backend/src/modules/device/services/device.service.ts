@@ -68,7 +68,8 @@ export async function listDevices(tenantId: string) {
   return withScopedTenantTx(tenantId, tenantId, (tx) =>
     tx.device.findMany({
       where: { tenantId },
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ createdAt: "desc" }, { deviceId: "asc" }],
+      take: 100,
       select: {
         slug: true,
         name: true,

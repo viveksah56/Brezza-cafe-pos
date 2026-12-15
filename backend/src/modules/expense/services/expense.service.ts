@@ -76,7 +76,8 @@ export async function listExpenseCategories(auth: AuthContext) {
   return withTenantTx(auth, async (tx) => {
     const existing = await tx.expenseCategory.findMany({
       where: { tenantId: auth.tenantId, isActive: true },
-      orderBy: { name: "asc" },
+      orderBy: [{ name: "asc" }, { categoryId: "asc" }],
+      take: 100,
     });
     if (existing.length > 0) {
       return existing;

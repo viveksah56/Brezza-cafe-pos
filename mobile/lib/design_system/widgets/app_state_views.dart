@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/errors/error_normalizer.dart';
 import '../theme/app_theme_extension.dart';
 import '../tokens/app_spacing.dart';
 import 'app_button.dart';
@@ -82,6 +83,7 @@ class AppErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final normalized = normalizeMobileError(error);
     final tt = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final ext = context.brezza;
@@ -103,31 +105,83 @@ class AppErrorState extends StatelessWidget {
                       color: ext.errorBg,
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Icon(Icons.cloud_off_rounded, color: ext.errorFg),
+                    child: Icon(
+                      normalized.kind == AppErrorKind.offline
+                          ? Icons.wifi_off_rounded
+                          : normalized.kind == AppErrorKind.forbidden
+                              ? Icons.shield_outlined
+                              : Icons.cloud_off_rounded,
+                      color: ext.errorFg,
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Text(
-                    title,
+                    title.isNotEmpty ? title : normalized.title,
                     style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    '$error',
+                    normalized.message,
                     style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                     textAlign: TextAlign.center,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: AppSpacing.lg),
-                  AppButton(
-                    label: 'Retry',
-                    icon: Icons.refresh_rounded,
-                    onPressed: onRetry,
-                  ),
+                  if (normalized.isRetryable) ...[
+                    const SizedBox(height: AppSpacing.lg),
+                    AppButton(
+                      label: 'Retry',
+                      icon: Icons.refresh_rounded,
+                      onPressed: onRetry,
+                    ),
+                  ],
                 ],
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class AppSkeletonList extends StatelessWidget {
+  const AppSkeletonList({super.key, this.itemCount = 4});
+
+  final int itemCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final ext = context.brezza;
+    return ListView.separated(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      itemCount: itemCount,
+      separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
+      itemBuilder: (_, __) => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                height: 14,
+                width: 140,
+                decoration: BoxDecoration(
+                  color: ext.mutedSurface,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Container(
+                height: 12,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: ext.mutedSurface.withValues(alpha: 0.7),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+              ),
+            ],
           ),
         ),
       ),

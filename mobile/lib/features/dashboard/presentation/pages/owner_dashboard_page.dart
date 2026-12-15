@@ -72,54 +72,54 @@ class OwnerDashboardPage extends ConsumerWidget {
           const SizedBox(height: AppSpacing.lg),
           LayoutBuilder(
             builder: (context, c) {
-              final cols = c.maxWidth >= 900 ? 4 : c.maxWidth >= 560 ? 2 : 1;
-              return GridView.count(
-                crossAxisCount: cols,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisSpacing: AppSpacing.md,
-                mainAxisSpacing: AppSpacing.md,
-                childAspectRatio: cols == 1 ? 2.4 : 1.65,
+              final cols = c.maxWidth >= 960 ? 4 : c.maxWidth >= 560 ? 2 : 1;
+              final itemWidth = (c.maxWidth - (cols - 1) * AppSpacing.md) / cols;
+              final cards = [
+                AppMetricCard(
+                  title: "Today's Sales",
+                  value: salesText,
+                  icon: Icons.payments_outlined,
+                  subtitle: overviewAsync.hasError
+                      ? 'Pull down to retry live sales'
+                      : 'Synced from backend API',
+                  badgeLabel: overviewAsync.isLoading ? 'Syncing' : 'Live',
+                  badgeKind:
+                      overviewAsync.hasError ? AppStatusKind.warning : AppStatusKind.success,
+                  onTap: () => context.go('/reports'),
+                ),
+                AppMetricCard(
+                  title: 'Average Bill',
+                  value: avgText,
+                  icon: Icons.receipt_long_outlined,
+                  subtitle: 'Across active outlets',
+                  onTap: () => context.go('/orders'),
+                ),
+                AppMetricCard(
+                  title: 'Expected Cash',
+                  value: cashText,
+                  icon: Icons.point_of_sale_outlined,
+                  subtitle: 'Open register float + cash sales',
+                  badgeLabel: 'Shift Open',
+                  badgeKind: AppStatusKind.info,
+                  onTap: () => context.go('/shifts'),
+                ),
+                AppMetricCard(
+                  title: 'Pending Approvals',
+                  value: approvalsText,
+                  icon: Icons.verified_user_outlined,
+                  subtitle: 'Voids, refunds & adjustments',
+                  badgeLabel: (summary?.pendingApprovals ?? 0) > 0 ? 'Action' : 'Clear',
+                  badgeKind: (summary?.pendingApprovals ?? 0) > 0
+                      ? AppStatusKind.warning
+                      : AppStatusKind.neutral,
+                  onTap: () => context.go('/manager'),
+                ),
+              ];
+              return Wrap(
+                spacing: AppSpacing.md,
+                runSpacing: AppSpacing.md,
                 children: [
-                  AppMetricCard(
-                    title: "Today's Sales",
-                    value: salesText,
-                    icon: Icons.payments_outlined,
-                    subtitle: overviewAsync.hasError
-                        ? 'Pull down to retry live sales'
-                        : 'Synced from backend API',
-                    badgeLabel: overviewAsync.isLoading ? 'Syncing' : 'Live',
-                    badgeKind:
-                        overviewAsync.hasError ? AppStatusKind.warning : AppStatusKind.success,
-                    onTap: () => context.go('/reports'),
-                  ),
-                  AppMetricCard(
-                    title: 'Average Bill',
-                    value: avgText,
-                    icon: Icons.receipt_long_outlined,
-                    subtitle: 'Across active outlets',
-                    onTap: () => context.go('/orders'),
-                  ),
-                  AppMetricCard(
-                    title: 'Expected Cash',
-                    value: cashText,
-                    icon: Icons.point_of_sale_outlined,
-                    subtitle: 'Open register float + cash sales',
-                    badgeLabel: 'Shift Open',
-                    badgeKind: AppStatusKind.info,
-                    onTap: () => context.go('/shifts'),
-                  ),
-                  AppMetricCard(
-                    title: 'Pending Approvals',
-                    value: approvalsText,
-                    icon: Icons.verified_user_outlined,
-                    subtitle: 'Voids, refunds & adjustments',
-                    badgeLabel: (summary?.pendingApprovals ?? 0) > 0 ? 'Action' : 'Clear',
-                    badgeKind: (summary?.pendingApprovals ?? 0) > 0
-                        ? AppStatusKind.warning
-                        : AppStatusKind.neutral,
-                    onTap: () => context.go('/manager'),
-                  ),
+                  for (final card in cards) SizedBox(width: itemWidth, child: card),
                 ],
               );
             },

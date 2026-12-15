@@ -39,37 +39,43 @@ class AppMetricCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+              Wrap(
+                spacing: AppSpacing.xs,
+                runSpacing: AppSpacing.xs,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                alignment: WrapAlignment.spaceBetween,
                 children: [
-                  if (icon != null) ...[
-                    Container(
-                      width: 34,
-                      height: 34,
-                      decoration: BoxDecoration(
-                        color: cs.secondary,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: ext.borderSubtle),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (icon != null) ...[
+                        Container(
+                          width: 30,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            color: cs.secondary,
+                            borderRadius: BorderRadius.circular(9),
+                            border: Border.all(color: ext.borderSubtle),
+                          ),
+                          child: Icon(icon, size: 16, color: cs.onSecondary),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                      ],
+                      Flexible(
+                        child: Text(
+                          title,
+                          style: tt.bodyMedium?.copyWith(
+                            color: cs.onSurfaceVariant,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      child: Icon(icon, size: 18, color: cs.onSecondary),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                  ],
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: tt.bodyMedium?.copyWith(
-                        color: cs.onSurfaceVariant,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    ],
                   ),
-                  if (badgeLabel != null) ...[
-                    const SizedBox(width: AppSpacing.xs),
+                  if (badgeLabel != null)
                     AppStatusBadge(label: badgeLabel!, kind: badgeKind),
-                  ],
                 ],
               ),
               const SizedBox(height: AppSpacing.sm),

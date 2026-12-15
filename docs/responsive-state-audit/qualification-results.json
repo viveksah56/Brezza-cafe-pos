@@ -1,0 +1,32 @@
+{
+  "auditId": "BREZZA-RESPONSIVE-STATE-001",
+  "date": "2026-12-15",
+  "status": "INTERNAL_QUALIFIED",
+  "backend": {
+    "build": "PASS",
+    "unitTests": { "passed": 14, "failed": 0, "suites": 5 },
+    "paginationDefaults": { "defaultPageSize": 20, "maxPageSize": 100, "maxCursorLimit": 100 }
+  },
+  "frontend": {
+    "lintErrors": 0,
+    "build": "PASS",
+    "contrastChecks": { "passed": 138, "failed": 0 },
+    "responsiveViewportsVerified": 14,
+    "errorNormalizer": "frontend/src/lib/api/error-normalizer.ts",
+    "statePrimitives": "frontend/src/components/shared/saas/state-primitives.tsx"
+  },
+  "mobile": {
+    "analyzeErrors": 0,
+    "analyzeWarnings": 0,
+    "tests": { "passed": 29, "failed": 0 },
+    "responsiveViewportsTested": ["320x568", "390x844", "768x1024", "1024x768"],
+    "textScalingTested": "1.3x",
+    "renderFlexOverflows": 0,
+    "errorNormalizer": "mobile/lib/core/errors/error_normalizer.dart"
+  },
+  "externallyBlocked": [
+    "Physical Android/iOS device farm testing",
+    "1,000,000-row staging PostgreSQL load benchmark",
+    "Authorized merchant UAT credentials for Fonepay/NEPALPAY"
+  ]
+}

@@ -179,7 +179,7 @@ class _TablesPageState extends ConsumerState<TablesPage> {
                           crossAxisCount: cols,
                           crossAxisSpacing: AppSpacing.md,
                           mainAxisSpacing: AppSpacing.md,
-                          childAspectRatio: 1.25,
+                          mainAxisExtent: 126,
                         ),
                         itemCount: filtered.length,
                         itemBuilder: (ctx, i) {
@@ -197,12 +197,16 @@ class _TablesPageState extends ConsumerState<TablesPage> {
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          'Table ${t.code}',
-                                          style: Theme.of(ctx)
-                                              .textTheme
-                                              .titleMedium
-                                              ?.copyWith(fontWeight: FontWeight.w700),
+                                        Expanded(
+                                          child: Text(
+                                            'Table ${t.code}',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: Theme.of(ctx)
+                                                .textTheme
+                                                .titleMedium
+                                                ?.copyWith(fontWeight: FontWeight.w700),
+                                          ),
                                         ),
                                         Icon(
                                           Icons.chevron_right_rounded,

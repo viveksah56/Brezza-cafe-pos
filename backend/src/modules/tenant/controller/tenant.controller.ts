@@ -10,6 +10,7 @@ import type {
   UploadTenantMediaInput,
 } from "../schema/tenant.schema.js";
 import * as tenantService from "../services/tenant.service.js";
+import { getTenantEffectiveAccessForClient } from "@/modules/platform-admin/lifecycle/lifecycle.service.js";
 
 export async function getTenantHandler(
   _req: Request,
@@ -19,6 +20,28 @@ export async function getTenantHandler(
   try {
     const { tenantId } = res.locals.auth as AuthContext;
     const data = await tenantService.getTenant(tenantId);
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getTenantEffectiveAccessHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const auth = res.locals.auth as AuthContext;
+    const outletId =
+      typeof req.query.outletId === "string"
+        ? req.query.outletId
+        : auth.assignedOutletId;
+    const data = await getTenantEffectiveAccessForClient({
+      tenantId: auth.tenantId,
+      userSlug: auth.userSlug,
+      outletId,
+    });
     res.status(200).json({ success: true, data });
   } catch (error) {
     next(error);

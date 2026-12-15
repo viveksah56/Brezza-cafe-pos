@@ -6,6 +6,7 @@ import { validateRequest } from "@/middleware/validate.middleware.js";
 import {
   assignStaffOutletHandler,
   createStaffHandler,
+  getTenantEffectiveAccessHandler,
   getTenantHandler,
   listStaffHandler,
   resetStaffPinHandler,
@@ -28,6 +29,7 @@ export const tenantRouter = Router();
 tenantRouter.use(requireAuth);
 
 tenantRouter.get("/", getTenantHandler);
+tenantRouter.get("/effective-access", getTenantEffectiveAccessHandler);
 
 tenantRouter.patch(
   "/",

@@ -17,6 +17,14 @@ import {
 import { withScopedTenantTx } from "@/lib/tenant-tx.js";
 import * as authService from "@/modules/auth/services/auth.service.js";
 import type { Role } from "@/modules/auth/enums/role.enum.js";
+import {
+  deriveMembershipLifecycleState,
+  deriveTenantLifecycleState,
+} from "@/modules/platform-admin/lifecycle/lifecycle.service.js";
+import {
+  isSecurityOrLegalReason,
+  LifecycleState,
+} from "@/modules/platform-admin/lifecycle/lifecycle.enums.js";
 import type { TenantStatus, UserRole } from "../../generated/prisma/client.js";
 
 export interface AuthContext {
@@ -61,6 +69,7 @@ async function resolveServerAuthContext(
               slug: true,
               planId: true,
               status: true,
+              settings: true,
             },
           },
         },
@@ -72,6 +81,50 @@ async function resolveServerAuthContext(
 
       if (user.tenant.status === "cancelled") {
         throw new AppError("Tenant subscription is cancelled", 403, "TENANT_CANCELLED");
+      }
+
+      // BREZZA-BUSINESS-LOGIC-FINAL-001 §7: Live lifecycle enforcement (blocks stale JWTs)
+      const canonicalRole = normalizeRole(user.role);
+      if (canonicalRole !== "platform_admin") {
+        const tenantLc = deriveTenantLifecycleState(
+          user.tenant.status,
+          user.tenant.settings,
+        );
+        if (tenantLc.state === LifecycleState.ARCHIVED) {
+          throw new AppError(
+            "This workspace has been archived. Contact support for historical record requests.",
+            403,
+            "TENANT_ARCHIVED",
+          );
+        }
+        if (
+          tenantLc.state === LifecycleState.BLOCKED ||
+          isSecurityOrLegalReason(tenantLc.policy?.reason)
+        ) {
+          throw new AppError(
+            tenantLc.policy?.publicMessage ??
+              "Access is temporarily paused pending a security or compliance review.",
+            403,
+            "TENANT_SECURITY_BLOCKED",
+          );
+        }
+
+        const membershipLc = deriveMembershipLifecycleState(
+          user.slug,
+          user.tenant.settings,
+        );
+        if (
+          membershipLc.state === LifecycleState.SUSPENDED ||
+          membershipLc.state === LifecycleState.BLOCKED ||
+          membershipLc.state === LifecycleState.ARCHIVED
+        ) {
+          throw new AppError(
+            membershipLc.policy?.publicMessage ??
+              "Your workspace membership is suspended.",
+            403,
+            "MEMBERSHIP_SUSPENDED",
+          );
+        }
       }
 
       if (payload.deviceId) {
@@ -88,7 +141,6 @@ async function resolveServerAuthContext(
         }
       }
 
-      const canonicalRole = normalizeRole(user.role);
       const capabilities = getPlanCapabilities(
         user.tenant.planId,
         user.tenant.status,

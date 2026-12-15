@@ -7,6 +7,7 @@ import {
 import { AppError } from "@/error/app-error.js";
 import { prisma } from "@/lib/dbConnect.js";
 import * as auditService from "@/modules/audit/services/audit.service.js";
+import { hasActiveSecurityOrLegalBlock } from "../lifecycle/lifecycle.service.js";
 import { hashSecret } from "@/utils/password.js";
 import { generateSlug } from "@/utils/slug.js";
 import type { Prisma, UserRole } from "../../../../generated/prisma/client.js";
@@ -371,11 +372,19 @@ export async function recordCafePayment(params: {
       },
     });
 
+    // BREZZA-BUSINESS-LOGIC-FINAL-001 §5: Never automatically lift security/legal blocks
+    // or manualSecurityHold when a subscription payment succeeds.
+    const activeSecurityHold =
+      hasActiveSecurityOrLegalBlock(tenant.settings) ||
+      (await tx.subscription.count({
+        where: { tenantId: tenant.tenantId, manualSecurityHold: true },
+      })) > 0;
+
     const updatedTenant = await tx.tenant.update({
       where: { tenantId: tenant.tenantId },
       data: {
         planId: params.body.planId,
-        status: "active",
+        ...(activeSecurityHold ? {} : { status: "active" }),
         subscriptionEndsAt: periodEnd,
       },
     });

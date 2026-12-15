@@ -2,6 +2,7 @@ import { Router } from "express";
 import { requireAuth, requireRoles } from "@/middleware/auth.middleware.js";
 import { Role } from "@/modules/auth/enums/role.enum.js";
 import { validateRequest } from "@/middleware/validate.middleware.js";
+import { cafeLifecycleRouter } from "../lifecycle/lifecycle.routes.js";
 import {
   addCafeBranchHandler,
   createAnnouncementHandler,
@@ -87,6 +88,8 @@ platformAdminRouter.get(
   validateRequest({ params: adminDeviceSlugParamsSchema }),
   getAdminCafeDetailHandler,
 );
+
+platformAdminRouter.use("/cafes/:slug/lifecycle", cafeLifecycleRouter);
 
 platformAdminRouter.post(
   "/cafes/:slug/branches",

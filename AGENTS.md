@@ -77,7 +77,7 @@ Select skills based on the actual task; do not load every skill for every operat
 
 ## 6. Enum, Constants & Static Data Governance (`BREZZA-ENUM-STANDARD-001`)
 - **Single Source of Truth:** Persisted domain enums are owned by Prisma (`backend/prisma/schema/*.prisma`, `70` enums). Backend modules re-export generated Prisma enums; frontend consumes browser-safe readonly `as const` mirrors in `frontend/src/lib/enums/domain.enum.ts` (never import `@prisma/client` into browser bundles).
-- **Automated Sync Gate:** Run `cd backend && npx tsx --test tests/unit/enum-contract-sync.test.ts` whenever adding or modifying any Prisma or frontend domain enum (`28/28` core domain enums verified at exact value parity).
+- **Automated Sync Gate:** Run `cd backend && npx tsx --test tests/unit/enum-contract-sync.test.ts` whenever adding or modifying any Prisma, frontend (`frontend/src/lib/enums/domain.enum.ts`), or Flutter mobile (`mobile/lib/core/enums/domain_enums.dart`) domain enum (`28/28` Prisma↔Frontend + `19/19` Frontend↔Flutter Mobile verified at exact value parity).
 - **UI Labels & Dropdowns:** Never display raw enum keys directly to end users; use localized `Record<Enum, { en, ne }>` maps and `enumToSelectOptions()` from `frontend/src/lib/enums/enum-labels.ts`.
 - **Constants vs Dynamic Data:** Use `backend/src/shared/constants/app.constants.ts`, `frontend/src/lib/constants/app.constants.ts`, and `pagination.constants.ts` for fixed system defaults; keep prices, tax rates, menus, suppliers, outlets, and merchant credentials database-driven.
 
@@ -85,3 +85,8 @@ Select skills based on the actual task; do not load every skill for every operat
 - **Single Root `.env`:** Maintain only one canonical root `.env` file (`brezza-cafe-pos/.env`, excluded from Git and Docker build contexts) for local development, and securely injected runtime variables for CI, staging, and production. Do not add separate `frontend/.env`, `backend/.env`, `mobile/.env`, or `.env.example` files.
 - **Loaders & Exposure:** Backend (`backend/src/config/env.ts`) and Prisma (`backend/prisma.config.ts`) load root `.env` with `override: false` and validate via Zod. Frontend (`frontend/vite.config.ts`, `envDir: '..'`, `envPrefix: 'VITE_'`) exposes only approved `VITE_*` variables via `frontend/src/lib/config/env.ts`.
 - **Documentation:** Document required variable names without secret values in `docs/code-standards/env-schema.md`.
+
+## 8. Lifecycle, Effective-Access & Operational Governance (`BREZZA-BUSINESS-LOGIC-FINAL-001` / `BREZZA-EDGE-CASE-FINAL-001`)
+- **Centralized Lifecycle Engine:** Evaluate tenant, outlet, user, membership, subscription, device, feature, and payment-provider gates via `backend/src/modules/platform-admin/lifecycle/effective-access.service.ts` and `lifecycle.service.ts`. Parent restrictions always win over child activations; billing payments never auto-lift security or legal blocks; never allow deactivating the last active business owner (`409 LAST_OWNER_PROTECTION`).
+- **Safe Archival & Overnight Dates:** Enforce `evaluateResourceDisposition()` (`resource-dependency.guard.ts`) to archive rather than hard-delete historically referenced resources, and use `getKathmanduDayBounds(refDate, cutoffHour)` (`nepal-calendar.service.ts`) for `Asia/Kathmandu` overnight operational business-day boundaries.
+- **Release Qualification Gate:** Authoritative release decisions and verified baseline metrics live in `docs/ultimate-final/00-executive-summary.md` and `docs/ultimate-final/release-decisions.json`.

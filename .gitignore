@@ -46,3 +46,4 @@ mobile/ios/Flutter/flutter_export_environment.sh
 mobile/macos/Flutter/ephemeral/
 mobile/linux/flutter/ephemeral/
 mobile/windows/flutter/ephemeral/
+.idea/

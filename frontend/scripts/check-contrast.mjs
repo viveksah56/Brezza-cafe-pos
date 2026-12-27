@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const css = readFileSync(
-  new URL("../src/styles/tokens.css", import.meta.url),
+  new URL("../src/index.css", import.meta.url),
   "utf8"
 );
 

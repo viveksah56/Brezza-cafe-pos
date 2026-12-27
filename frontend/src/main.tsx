@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { AppProvider } from "@/app/providers/app-provider";
 import { RouteConfig } from "@/app/router/route-config";
 import "@/lib/i18n";
-import "./styles/globals.css";
+import "./index.css";
 
 if (typeof window !== "undefined" && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
